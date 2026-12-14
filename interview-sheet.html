@@ -1,0 +1,2420 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#C1272D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="面接シート" />
+    <meta name="application-name" content="面接シート" />
+    <link rel="manifest" href="interview-sheet.webmanifest" />
+    <link rel="apple-touch-icon" href="interview-icon-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAVGUlEQVR4nO2deZRcVZnAf/e+V1XdXV29ZOt0lk5CAlkMWRiQZWA0gw7HQQRi0AFGXHDDGeWM4z7qjI5yHJfjHHU8jqDoDIwOHkWOo3BkHMQFBcMWAVnCmpA96XR1V3VX1Xv3mz9edTCQ7iZJLa/yvt85nXPSqVS9qvp+d3v3fp+5femJgqIkFNvsC1CUZqICKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqi8Zt9AccyYkxNnseI5i6rFypAHRBjMCL4lYCjVUCA0PcOPKdSW1SAGiPG4FcCnO8xOKuHwLNHLIEAfujo3jeMVwkIUr5KUGNUgBoyHvx7587gqVNXkFo0j3RbOyIOc5gaCIIxlvLYKE88uZWFdz7E9Gf3qAQ1RgWoEWIMqXKFncf18/QFL2PVipXM6u7Fsx5RW364/UD0f0IXsmvZIJsW9BP+8Hb6nthOJZ1SCWqEClAjrHOUsm08c+ZqTlm1lpk9vZQqFSphcFTPa4xh3oxZZFatZeOe/fTsHMQvVWo2wU46ugxaA8Qa/CBk17yZdC9ZxIyuHkZLJSAK4KP5ARgtlZjR1UP3kkXsmjcTPwgRqwLUgub3AMZgrIFWbtGswQRCqbOdXC4HhgPBWwuMMWAgl8tR6GzHeD7G9zCuhYdBIogTaPJQrnkCGIOxFleuEI6N4ioh0bi39RBrMaMl3EhfXYcmYgxupEBl9x7K7RmMc3V7rfpisCkP29aOTacQ55omQlMEMJ6Hq1QI9g+R6e8j96cvpWvNSzD+kU4Ym4sg+KHH4NgeRkfHwNRhZGks4egY0152OovOOY/ACw97Zan5RN+tBCH5+x5keNODlLbvxMt1YlMpJAwbfkUNF8B4HsHwCKmeLhb87dvof935ZGbPAVK0WuA/Rwh4PPmbn1B49DGMrb0Axlrc6Bi9f3Ya807/ywOv2ZoIUKG0Yxvbb7iJrdf8B5X9efxcZ8MlaKgAxvMIRwrkTlzKss9dReeKVUABcYWoC2zNERDOOazNEhZH6zuXMYawOIoEozhXwNZBtIZgAGPIzJ7JwvdcyYxXrOPh93+EkQcexevMNlSChglgrCUsFGlfNMCa716Ln+tBgj3RhK5Vv8gqxhmM9bFe/Vtk63kY38c4r+U/N6SChHvoXLGcNd+9lrvPu5jRp7bgdbRH84IG0JhP0IA4h0mnWPGlT1WDP4/xU629+vM8wjCs6erP8zHGEDZhnFw3jMH4KSTI4+d6WPGlT2HGJ8UNCouGCGA8jyA/TP9F55FbdVo1+Ju/AltbhJ6eHoaH84AgNVzViJ5LGB7O09PTQ8uOFSfA+D4S5MmtOo3+i84jyA9jGtCbQqN6gNBhMxn6Lz4fpFyfVZImErX6JZYuP5FypcLOnTvoyGaBKHiP5gegI5tl584dlCsVli4/ESjVtadpCsaClOm/+HxsJgNhY4ZA9W+GrSEcK9O+aIDs4sXAWHTjayrkwB+xxwDOVejo6OLsV57Dj2/6AatXr6W/fw7W96tr3EewF8gYXBjy9JNPcP/993Lu+evp6OjCuSLW2KbfRHrxmCnffhQTY2QXL6Z90QCjT23BtqWhzjf76i6AMQYpl2lfMBfb3o24wpSTNwlDjOdXL681vuTI6QrLVpxMW7aTn/30Zh594nHSqdQRD4eMMZQrFTKZDK+95DIWLlgGjGFtupaXXmcMECJhMPmwxhjEhdj2btoXzKX46OOY9gxS5++/cQPxF2VytBRqvF7E7SfID1VlaQ0JAET2s7BvNm98/aVs3fIM5VIpat0O9y0YECekMxnmzR/AT6epDO1osaGPQZzD7+rEeL0gQ9WeYIr30MAtHvGZiYoAFkyKp7/6b+y88X8IBofAs60U/wDR/n9jSafTRx2wIsK2cvnAc7YUBggdfm83fRe+mgXvuhykArjYrP7FRgARMCbNY/90FU9/6Rr8nq6oy2yx4H8OoVyjMXokUTwC5rAxUN43yGMfvYryrl0c/48fQWQsLvEfDwEkdBgvS/7eu9jy9evI9PdFuwVbZpJ3aGLyHTcdm0rh9bez5evX0Xf+X9C19qVIWMB4ze/RYiFANPxJM3jH3YhEN0GkQctgSv0REYzvIeIYvONuutaeCTLS7MsC4nYgRpq/P1ypIzH8fuMlgKI0GBVASTQqgJJoVAAl0agASqJRAZREowIoiUYFUBKNCqAkGhVASTTxEiAuWwSV+hGz7zhWAkgQ6BbKYxlT/Y5jRIwEENrm9oGY1jv4oUyJMRbERN9xjA55xGI7tPEsSIHpZ6+jY+E8xrbtxO/uAtEt0ccExlIZytOxcB7Tz14HEo+zABATAaID0RVSvTNYefUX+f1b/46xp7dW24n4tBbKkRCl8G1bMI+VV3+RVO8MxBVjk9UuHgIQpU5EiuROXMUpt/w3e//3Nsa27YgSaKkDrUl1zN82ZzbTX7GOVO8MkPgEP8RIACBKjuSKpHq7mX3RJcRqiqIcBQ4ogitCjIIf4iYARB+QBIjbry3/sYKp9vAxC36IowAQJU1tUG5IJdnET0lFaSAqgJJoVAAl0agASqJRAZREowIoiUYFUBKNCqAkGhVASTQqgJJoYrkVQpybvEyOAWM9PT2mHDXxE0AEY9vBtk3yoBAoEO0yVAuUIydeAoiAaaO4+RF23/J/1V+OB7hEuwnDkLb5c5l57jlY3wPCSQ5aj1eZSbYkrVVYr7HERoCoTFIn+++8g/suuYKwUCAK3GrlSBtVHAwLRYznM+fS9az4yheAcJJEAx7GpIl6iiRS/fwokfRGYCJiI0CEYeu138EVi2Rmz0SCsPpri5TLpKb1MufSi3n2W//Jzht/wsC73khu5dpD1JsSwKNcGmPjHT9gaHAvnue1fM2xF4/BGHAuZMXqMxg4bhUiZe0JDkF8BDAADlcoYnw/Cn4ZL5oNlaE8J3z6E8zesJ5Z553Lxlevj8qo8sJzA84J1rbx6IM/557f3Eo214MLw0a/o+ZiLEFQZs+ubbz+zUtIpcd7QpXgj4mPAONYG1WXDwKC4RFSvb1U9u5j4J1vZfaG9QAM3fU7yrt3YdsyHOrYWNTQBUybOY/Orl7CIIhdQqZDE81XTC2C1BisMfTPW4TnZ6p1hlvhM2gssRPAWEslP0xu4QADV7yDJz7zeXrPPIMlH/8HAPL3beKRD38M66cmHNJEeYVKzJl/Ahve+H4KI0NY2wIFt01UUTEMKkcfrFHhZWb1D1RPIupiwKGImQAGVynTcdxCVn7tK3SuWE77/Pl0n/InkRh79/LAO/4meqjvT1FxMJoA+h7kOrMt0QOICKlUhnRbH1CrDGpldOgzMbETQEJHevp0OpYsRpyjb/35UdHsMOTBd11Jadt2Uj3duKH8hEEtIhiTZvf2R3jo7p9We4S4N/9U8yOFLD/plczsX4ZI6ah7As2yNzkx+3RCbCrN/o13c99fvYFwpFpM2Rie+OwX2PvzX+B3d0V3ihnPMzl5gBhjMNZgrMWYGP9U5z7P/c7U5HmVyYlPDyACpMjMnYVNpRm6+x5+/5Z3MHDF2xn5w8NsveZa0jOmA4Irl7GpFJn+PuCF4+Xo7xVm9p9Ax1ndVCpH35I2gvEhULbr0O9LqT2xESBKnlpi4IrLyd/9AIVHH2ffr+5g7223gwheZycuKIAINuWz4Mq307FoGeJGJsk0VqkGU4sMgTBE4/UKOmZvDLERAGtASrQPDHDyzdcxtPH+SIpqKyguBMyBVHvti5ZGSVYnTbZkEKk05PJribb8jSM+AkAU7FLCeD49p57JC1vB8aW8ANzIi8o0psGkTEa8BICqBA5xI5M+JI5p9pTWI34CQDU1orbcSv3RZlRJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJJpbboSWcLOEtUQZpY/RMgHLUxFIA43UTnY091DleIbrsMkjpReb7aYXzwBOh5yLqSbwEEACPHT+4gV033RKdEz7we8BaJAhoH5jL/Le/ifYFA5NLUM2OFr3NVpVANK1hHYmNAFF69C52fP8Gfv/W9+LnOqMAHs/+Vg1+xFEZzDO08X5OuvE6bLuPEXcICQRMCqhQGhtuyRw5IoLvp/D8dqIMbypBrYmNAOPZoXfddAt+LkuqpwsJXTTe9zyCQoHcyhUs/sgHefqrX2Pw9l8x8uAmuk85EwmHDzpCGWWGSzE0uJPbbv4vioU81npTpFKMGeOp/Q2c/vILWLB4dU0yxSkHEx8BgKjVNuAEcS7KAGcMUo5avxM+/Qm61q6ha80q7jj95bjyofPnRAJkeGrz/Wx58g/kuqdV06O3UvAI1noUC8M8eN8vWbB4bbMv6JgkZgJEGGtxpVI0LPJ9wpECy//1c3StXQPAE5/9AqVt27DpidKjG6DEwiWrefLRBygW8lFRvSbPAw4r7Xm1B2jryPKSNWeR3Co39SV2AhjPozw4SN955zL/irfx4DvfTf+bL6P/dRsA2H7D99n6jW/j53LVZFmHeI5qasTu3n4uuPTvqVSKWGuaEv9SvR4RhwunzmV60P89aA6gw596EDMBLGGxSO/pp7HyG/+O197GST/8Hm1z+oFqbYAPfRS/K0dQHJ3iuTzKpSGefPi3BEG1PFAzOoBqzv+FJ5xMNjebqMLl4SBa3qiOxEwAwaR8yrv3MPbMM2SXnkD2+CUAlKu1AYwBvOpwZsL06A5j2tj+zF08s/leMm1Z3AS9Rb2x1lIpj1Epj7Hm9NfiXBD1Ri8ao8FfR2InABjGnn2W+y65jFXfuobciSsBeOR9H6b07Db83h6MSDRRniA9+vgQaPqsRfTOeJwwDJraA6TbsvQPLP+ja9OAjgvxEUCiO7zdJ69i149upbx3H5ve8Bb6Xnshxcc2s+dnt+Fns7hSibBQJD1zOtnjjwcZw7ygRY3yh3Z293HSWRuisXezBEAwxlbH8YG25jEjNgIYa0GKzLv8MkrbdrH3tl8jzrHtuusxKZ/2+XOQaqWYjoXzOe4D7yE9sx9xE2WIjnoBa32sTTX67TwPAam0RJmmpBEbAaLgCPA7O1j6L1cRDO+Mfu151fsC1fToLiTV3Q0mCzI8ZXr0qNmPwQ0wDf5YEh8BgGjJJEDcMH6ue+LHECBufG1fUY6cmAnAc5mhZbIqiUaDX6kJ8RNgHB0yKA2g9bZIKkoNUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJJr47gadNIub0WO1Sk2InwAiiBOMN9ExxvEDMaGeCVCOmpgJIGB8jNdGWNxzIDfmQY9wDr+zE2NzICMwRdJbkZgciWwSrZgUuJHER4BqVoigUGTzP3+CnTfe/IKHGGOQMCAzt5/jP/4Bpp/955MciocoI0MKSHJPUSbJDcBUxEYAcQ7jdbD1mq+x5evXsei978TPdUVHI6unw0QE47Wz+8c/4aF3f5BTf/kj0tOmT5BxQYA0+f07GBkejLJDJ4lqbYRZ/QPVrBitlhy4McRGgCiAHft+/mtmnH0WSz72j7xwDOQAy/SXncRv122guHkz6VPnImH5eenRo8xw27Y8zK03XUvY1LxATcIYwqDMcUtXs+5Vl2GM0VOmhyA+AlQxqWjyK2EZCYcOmuhGRTQ6caUyxvcw9tCVX6LGz2ff7q3k8/vo7OwmdC5h7Z/FibB965OEQYlUOk3UgCTrU5iK2AkwvvxpPBtNiP94fG8MxvOrrfnEk9so9+YYx7/kVPJDg+SH9uJZH4l5F2CIhnkyXtrpiAt6RK29cyErVp9BKt2hCXYnIH4C1AQDhGQyOc5Yt6FaR6wVVkPGCwCmgcNLpX5oxhODaWr1iYinAFO1fFP8e1QhxmdkaBsP3XsrLgyj8W+cO4Bqg+95PsvWnE1ndx+1kQAN/kmIpQDGjy5L3MFVUaKSSVHVmMkntQKk2LvrKfL7tpPOZBGJf4UVYyzlUoF9u58m1zMfEU2mW2/iJ4AxBPlhwGD9g9MjGuuANEF+GAmCg1Z+Dn4KC5SZs2Alo4U8QXkMY23cO4DoJl+6jTkLVgJlvYnVAOIjgAAY+i++kE1vupKNr3oNXjaHSHhg+U4EjJdi6Hf30L12FZ0rTkSkeIj06ACOVLqDZWvOId5jn+cTzV+0JlhjiI0AxrMgI8y+8DwAtn/nhyBhdQhQXRmyFlceZfaGV7Pg3W/DtrdNUS3eIdKcyjBHgw57GkdsBACq872Q2etfx+z1F03yQAuUpgj+6lNqMCmTEC8Bqkg4NHlgi0SBPWltAEWZmlgKYLyE7dtRmoY2oUqiUQGURKMCKIlGBVASTcMEiHZ16pKkMhVmisqftaUxr2QtQaGIhGWt/aVMjDFIWCYoFBu2xF33VxEn2LY2Co9sprJvB8akj2Kfu3LMIoIxaSr7dlB4ZDO2rQ1x9Y8Ta4gGJnX7EcFL+ZR372XwF3cC7Uio+1yUg4liop3BX9xJefdevJSPEalvbAJ+2IjWWBykUjx19fX0XfCa6HDK+KknRRGJYiIs8NTV10MqRSCuISMFf2upVPcXidL9WMp33YP36c9y8sc/iQv2YT2rEiQdEVzosP40Nn7y4zx01z2ke7uRwmhD1kwa0wMABCFeV45NX/4mueMWsvSv3wIUcEG0V183rSULEUGcw/ptWD/LI9d9k01f/iZ+V44gqO7gbUBomm8PLGncjLS6tbk8NMyKyy/lpA+9j7YZ/URH/0o8lwZFJ8nHJuPfrQEygM/Ynu3c85nP89A3rifdnePA2dBGXVFDBYAos4MxlIby5ObPYfFFFzJ33RlMW74kOhOgHPNI6Nj3h808e9sdPP69Gxneso1Md1eUDaPBK4SNF2D8hT2PsFSiMlLAy2RonzUjugEiovfLjlWEaK3fOUZ37SEslUh1ZvEyGSRszsGlpm2HljDEplK0zZgGTijvH6omstXoP7aJznKksh2kclkkdE0Lfmj2eQARpDrhMb6voZ8gxLlYHHuOz4EYvTusNAGddSqJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCSa/we3FY1JHu7VOwAAAABJRU5ErkJggg==" />
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEnklEQVR4nMWWz2tcVRTHP+fc9+ZnkkliYtKfkpZiSyhtMP0hbRCkCpaiFt240a0uRYobwY3golQ3CroS3FlR8Q+IIF2oYBZVSvpD+0NJk7ZJ28mPmcnMm3tdvJeZzryZJE0LHniLx733nO/3nO8958rPT+91/I+m/2dwAG+jB50KICt/iN1YIlsCENW67/gqWIspLIOLgopg00lQBdoAceCsXQcAgWBxCVpsDlE58H3uj+4hSCdCJ8Uy3ROTUKnU9zSbKiabji01AnAOV7V0HxxB0xmgEYQTwQscMynIvnmSwYEBAGZu3aL69Q8MliDwBHHNABRbLDB//kKU3Xp6awDEKJX8AkPvvc3Qu6dasK/bQGGK38Z/Iq8GgPLCIoc++5j+zJZVz1379DTXznyBn+vEVW1TBhyICH3HxggW57h46gOq+XnE83BNjEQUb3qKuWIRgFQ6zfS349x0tmmf4IIAk+ti9+mP6Ds2xvVPvmwoQ0MJwkBC4eoVpr/5ET/X1VI44Oj0E+Q0vMXW3mPu8nVaKVdUqeTn2f7OWyGgJjItRNiqhrFNLJfLDbdApO21iU7QUPuWAEQEWyqR3T3M5jdOEkQlYE1A7aKGJfByXaR37GLp4oUYUK/lgY5ehj8/Q71RWsLCrc4yctK0b+WcjwuCWBZaliAMWMVVC6CKSBIw6wgOuCKuSYwusKjftXYJcA5RxVWLXHr/Q3KHDrDp1Ze48tev3J+7jfF8Yp3EgXUWnEXVMDxylGQqC1TrmTC0DB4HAKCKLRd44vkXQA3BfJ78/Slu/3sJL5FqYucwns/OPUdQ4yMKxnisv1xtNGBSPfSM7ac8O4vp7mD02RNw+HgLpy5iliHUiwNKtJ0HawJ4AIjJJMgM7QCCsEW30oAQrrlCLcMiDzfh24xjQUwHNTaSQGoMm7IgikgFKMfXNgRABGcrzJw9S/fhg6Sf2sKd21cpFhZRbcyCrQYEQYXu3n56+7biXLBmQ1odgHOoMdhiHrSD/MRF/Gyavy9PMH11Ej+5IkLBWsuTm3egJonxPHr7tj80+zgAEWy1iqZyJDflqMzOop1ZDo+9DEdPNGIFRDKAD1SA0kOzjwOAsBcYn96xA0ASWI5Yx0VobQHnHCISic8+LhECJFh53YgkIgDNYxnirfdRr6EI2ICZ779DVBl45Tizd/+hFInQPeA8uoUElTBLosqWbbvw/MS6QcRFmEhQuXeThT8nQZXeQ6NMXj7H1KU/8FPpxnnuHOp5bB3ah6qHqjC4eQjPTxLOk7U14T2I00Xj2OvZROfePYhRvIF+RnteZGTkuXBONI1mVSXTuY16iYptgzsb5m/lA/BMpFwRCR+dqSSiPoOvvwYozhVIZ3og005cDhss1P5E4/uctYiCn05iABPFAvDuVirhQaOUSyVujJ9jeP8RYJlQgBnWqqd6yVXXRR3gcWP8HLPLyyTSydqjVL7atjP0LqGgpFql/5l9+NksOLuR7tpoDhClsrTEnYnzOGPC2xNxqpWgBsL3ufXL720eoxs3UcXLZurvzSisF0uuc/gd2UdnHvMbaqE5XstG9LjZr2b/AR1qwEMD3YNiAAAAAElFTkSuQmCC" />
+    <title>デジタル面接シート ブラウザ版</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f2df;
+        --surface: #fffff0;
+        --text: #1c1c1e;
+        --dim: #6b7280;
+        --border: #e0d7ba;
+        --red: #c1272d;
+        --ink: #33302a;
+        --inkdim: #4a3f28;
+        --inkfaint: #6b5f3e;
+        --line: #c9b98a;
+        --line2: #b7a678;
+        --hair: #d8c99a;
+        --band: #f1e5c3;
+        --cellbg: #fdf6de;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141310;
+          --surface: #1e1c16;
+          --text: #f0eee6;
+          --dim: #a39e8d;
+          --border: #3a372c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", YuGothic, sans-serif;
+        font-size: 16px;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      button { font-family: inherit; cursor: pointer; }
+      input, textarea { font-family: inherit; }
+      main { padding: 0 16px 40px; max-width: 1180px; margin: 0 auto; }
+
+      /* ---------- toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        margin: 0 -16px 12px; padding: 8px 16px;
+        background: color-mix(in srgb, var(--bg) 94%, transparent);
+        backdrop-filter: blur(6px);
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 40px; padding: 0 14px; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        font-size: 14px; text-decoration: none;
+      }
+      .btn-red { background: var(--red); border-color: var(--red); color: #fffff0; font-weight: 700; }
+      .btn:disabled { opacity: .5; }
+      .status { font-size: 13px; color: var(--dim); }
+
+      /* ---------- bars (PDF / pen settings) ---------- */
+      .bar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        max-width: 1100px; margin: 0 auto 12px; padding: 10px 12px;
+        border: 1px solid var(--line); border-radius: 10px; background: #fffff0; color: var(--ink);
+      }
+      .bar .bar-title { font-size: 13px; font-weight: 700; color: var(--red); white-space: nowrap; }
+      .bar .hint { font-size: 12px; color: var(--inkfaint); }
+      .bar .note { width: 100%; font-size: 12.5px; font-weight: 700; color: var(--red); }
+      .bar .fname { font-size: 14px; font-weight: 700; color: var(--inkdim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
+      .btn-line { background: #06c755; border-color: #06c755; color: #fff; font-weight: 700; }
+      .btn-line svg { width: 16px; height: 16px; flex: none; }
+      .btn-ivory { background: #fff; border-color: var(--line); color: var(--inkdim); }
+      .bar input[type="range"] { width: 128px; accent-color: var(--red); }
+      .bar input[type="range"]:disabled { opacity: .4; }
+      .pen-toggle {
+        min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+        border: 1px solid var(--line); background: #fffff0; color: var(--inkdim);
+      }
+      .pen-toggle.on { border-color: var(--red); background: var(--red); color: #fffff0; }
+      .range-lab { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--inkdim); }
+      .range-lab .sub { font-size: 11px; color: var(--inkfaint); }
+
+      /* ---------- sheet ---------- */
+      .sheet {
+        max-width: 1100px; margin: 0 auto;
+        background: #fffff0; color: var(--ink);
+        border: 1px solid var(--line2); border-radius: 8px;
+        padding: 16px; box-shadow: 0 1px 4px rgba(60,50,20,.12);
+      }
+      @media (min-width: 640px) { .sheet { padding: 20px 24px; } }
+      .sheet-title {
+        background: var(--red); color: #fffff0; text-align: center;
+        font-size: 22px; font-weight: 700; letter-spacing: .35em; text-indent: .35em;
+        padding: 8px 4px; border-radius: 3px;
+      }
+      table.head { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      table.head td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; background: var(--cellbg); }
+      table.head td.lab {
+        background: var(--band); text-align: center; font-weight: 700; color: var(--inkdim);
+        font-size: 15px; vertical-align: middle; white-space: nowrap;
+      }
+      .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .chip {
+        min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 14px;
+        border: 1px solid var(--line2); background: #fffff0; color: var(--inkdim);
+      }
+      .chip.big { min-height: 40px; padding: 0 14px; font-size: 15px; }
+      .chip.on { background: var(--red); border-color: var(--red); color: #fffff0; font-weight: 700; }
+      .chip:disabled { opacity: .4; }
+      .chip-lab { font-size: 13px; font-weight: 500; color: var(--inkdim); }
+      .chip-note { font-size: 12px; color: var(--inkfaint); }
+      .txt-in {
+        width: 100%; border: none; border-bottom: 1px solid var(--hair); background: transparent;
+        padding: 6px 4px; font-size: 16px; color: var(--ink); outline: none;
+      }
+      .txt-in::placeholder { color: #b4a77f; }
+      .txt-in:focus { border-bottom-color: var(--red); }
+      .txt-in.narrow { max-width: 420px; font-size: 14px; padding: 4px; }
+      .num-in {
+        height: 44px; width: 64px; border-radius: 8px; border: 1px solid var(--line);
+        background: #fff; padding: 0 4px; text-align: center; font-size: 16px; color: var(--ink); outline: none;
+      }
+      .num-in:focus { border-color: var(--red); }
+      .wage-in {
+        height: 44px; width: 120px; border-radius: 8px; border: 1px solid var(--line);
+        background: #fff; padding: 0 8px; text-align: right; font-size: 16px; font-weight: 500; color: var(--ink); outline: none;
+      }
+      .wage-in:focus { border-color: var(--red); }
+      .mode-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .mode-btn {
+        min-height: 32px; padding: 0 10px; border-radius: 5px; font-size: 11px; white-space: nowrap;
+        border: 1px solid var(--line); background: transparent; color: var(--inkdim);
+      }
+      .mode-btn.big { min-height: 36px; padding: 0 12px; font-size: 13px; font-weight: 500; background: #fffff0; }
+      .mode-btn.on { background: var(--red); border-color: var(--red); color: #fffff0; }
+      textarea.long-in {
+        width: 100%; border: 1px solid #e3d9be; border-radius: 3px; background: #fffff0;
+        padding: 8px; font-size: 16px; line-height: 1.6; color: var(--ink); outline: none; resize: vertical;
+      }
+      textarea.long-in:focus { border-color: var(--red); }
+      textarea.long-in.ruled {
+        background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #e3d9be 31px, #e3d9be 32px);
+        line-height: 32px;
+      }
+      .ink-wrap {
+        position: relative; width: 100%; overflow: hidden;
+        border: 1px solid #e3d9be; border-radius: 3px; background: #fffff0;
+      }
+      .ink-wrap.ruled { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #e3d9be 31px, #e3d9be 32px); }
+      .ink-wrap canvas { display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .ink-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .tool-btn {
+        min-height: 36px; padding: 0 10px; border-radius: 6px; font-size: 13px; font-weight: 500;
+        border: 1px solid var(--line); background: #fffff0; color: var(--inkdim);
+      }
+      .tool-btn.on { border-color: var(--red); background: var(--red); color: #fffff0; }
+      .tool-btn:disabled { opacity: .45; }
+
+      /* calendar */
+      .cal {
+        width: 100%; max-width: 320px; border: 1px solid var(--line); border-radius: 8px;
+        background: #fffff0; padding: 8px; margin-top: 8px;
+      }
+      .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+      .cal-head b { font-size: 14px; color: var(--inkdim); }
+      .cal-nav {
+        width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line);
+        background: #fffff0; color: var(--inkdim); font-size: 15px;
+      }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+      .cal-dow { text-align: center; font-size: 11px; color: var(--inkfaint); padding: 2px 0; }
+      .cal-day {
+        height: 36px; border-radius: 8px; border: 1px solid #e3d9be; background: #fffff0;
+        color: var(--ink); font-size: 14px; padding: 0;
+      }
+      .cal-day.on { border-color: var(--red); background: var(--red); color: #fffff0; font-weight: 700; }
+      .date-badge {
+        display: inline-block; border: 1px solid var(--hair); background: #fffff0; border-radius: 5px;
+        padding: 4px 8px; font-size: 16px; font-weight: 500; color: var(--ink);
+      }
+      .cal-btn {
+        min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 700;
+        border: 1px solid var(--red); background: #fffff0; color: var(--red);
+      }
+      .clear-btn {
+        min-height: 36px; padding: 0 10px; border-radius: 8px; font-size: 13px;
+        border: 1px solid var(--line); background: #fffff0; color: var(--inkdim);
+      }
+
+      /* checklist */
+      .cols { display: grid; gap: 0; margin-top: 12px; }
+      @media (min-width: 820px) { .cols { grid-template-columns: 1fr 1fr; gap: 12px; } }
+      .sec {
+        border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+        background: #fffff0; margin-bottom: 8px;
+      }
+      .sec-head { background: var(--red); color: #fffff0; font-size: 15px; font-weight: 700; padding: 6px 10px; }
+      .sec ul { list-style: none; margin: 0; padding: 4px 6px; }
+      .sec li { border-radius: 5px; padding: 3px 6px; }
+      .sec li.checked { background: #fbeaea; }
+      .check-row {
+        display: flex; align-items: flex-start; gap: 8px; width: 100%;
+        background: none; border: none; padding: 4px 0; text-align: left; min-height: 0;
+      }
+      .box {
+        flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 3px;
+        border: 1px solid var(--line2); background: #fffff0; color: #fffff0;
+        display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; line-height: 1;
+      }
+      li.checked .box { border-color: var(--red); background: var(--red); }
+      .item-text { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+      .item-extra { padding: 0 0 6px 28px; }
+      .choice-group { margin-top: 4px; }
+      .shift-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: var(--ink); margin-top: 6px; }
+      .wage-block { border-top: 1px solid #e3d9be; padding: 4px 10px 8px; }
+      .wage-block .wlab { font-size: 13px; font-weight: 700; color: var(--inkdim); }
+
+      /* 記入欄 */
+      .write-box { border: 1.6px solid var(--red); border-radius: 6px; overflow: hidden; margin-top: 12px; background: #fffff0; }
+      .write-head { background: var(--red); color: #fffff0; font-size: 17px; font-weight: 700; letter-spacing: .12em; padding: 6px 12px; }
+      .write-row { border-bottom: 1px solid var(--hair); }
+      .write-row:last-child { border-bottom: none; }
+      .write-lab { background: var(--cellbg); padding: 8px; font-size: 15px; font-weight: 700; color: var(--inkdim); }
+      .write-body { padding: 8px; }
+      .write-split { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); }
+      @media (min-width: 640px) {
+        .write-split4 { grid-template-columns: 8.5rem minmax(0,1fr) 6.5rem minmax(0,1fr); }
+      }
+      .write-split .write-lab { display: flex; align-items: center; }
+      .eval-wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+      .eval-item { display: flex; align-items: center; gap: 6px; }
+      .eval-item .ename { font-size: 15px; font-weight: 500; color: var(--ink); }
+      .eval-btns { display: flex; gap: 4px; }
+      .eval-btn {
+        width: 40px; height: 40px; border-radius: 8px; font-size: 16px;
+        border: 1px solid var(--line2); background: #fffff0; color: var(--inkdim);
+      }
+      .eval-btn.on { background: var(--red); border-color: var(--red); color: #fffff0; font-weight: 700; }
+      .eval-note { margin: 6px 0 0; font-size: 13px; color: var(--inkfaint); }
+
+      /* preview */
+      .preview-wrap {
+        max-width: 820px; margin: 16px auto 0; border: 1px solid var(--line2); border-radius: 8px;
+        background: #fff; padding: 8px; box-shadow: 0 1px 4px rgba(60,50,20,.12); overflow-x: auto;
+      }
+      .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; }
+      .preview-bar p { margin: 0; font-size: 13px; color: var(--inkfaint); }
+
+      /* list view */
+      .list-wrap { max-width: 1100px; margin: 0 auto; padding-top: 16px; }
+      .new-btn {
+        display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center;
+        border: none; border-radius: 12px; background: var(--red); color: #fffff0; font-size: 16px; font-weight: 700;
+      }
+      .list-wrap h2 { font-size: 15px; margin: 24px 0 8px; }
+      .sheet-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+      .sheet-list li { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); }
+      .sheet-list li:last-child { border-bottom: none; }
+      .open-btn {
+        flex: 1; min-height: 56px; display: flex; flex-direction: column; justify-content: center;
+        padding: 8px 16px; background: none; border: none; text-align: left; color: var(--text);
+      }
+      .open-btn .lab { font-size: 15px; font-weight: 500; }
+      .open-btn .sub { font-size: 12px; color: var(--dim); }
+      .del-btn { width: 44px; background: none; border: none; color: var(--dim); font-size: 15px; }
+      .del-confirm { display: flex; align-items: center; gap: 4px; padding-right: 8px; }
+      .empty-msg { padding: 32px 0; text-align: center; font-size: 14px; color: var(--dim); }
+      .err-msg { font-size: 14px; color: #b3261e; margin: 0 0 8px; }
+      .howto {
+        margin-top: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+        padding: 12px 16px; font-size: 13.5px; line-height: 1.7; color: var(--text);
+      }
+      .howto b { color: var(--red); }
+
+      /* ---------- install / app-like ---------- */
+      html { -webkit-tap-highlight-color: transparent; }
+      @media (display-mode: standalone) {
+        html { overscroll-behavior-y: none; }
+        .toolbar { padding-top: max(8px, env(safe-area-inset-top, 0px)); }
+        main { padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); }
+      }
+      .install-card {
+        margin-bottom: 16px; border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface); padding: 14px 16px; color: var(--text);
+      }
+      .install-head { display: flex; align-items: center; gap: 12px; }
+      .install-head img {
+        width: 52px; height: 52px; border-radius: 12px; flex: none;
+        box-shadow: 0 1px 3px rgba(60,50,20,.25);
+      }
+      .install-head .t1 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+      .install-head .t2 { font-size: 12.5px; color: var(--dim); margin-top: 2px; line-height: 1.5; }
+      .install-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: ist; }
+      .install-steps li {
+        counter-increment: ist; display: flex; gap: 10px; align-items: flex-start;
+        font-size: 14px; line-height: 1.6; padding: 5px 0;
+      }
+      .install-steps li::before {
+        content: counter(ist); flex: none; width: 22px; height: 22px; margin-top: 1px;
+        border-radius: 50%; background: var(--red); color: #fffff0;
+        font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      }
+      .install-steps .share-ic {
+        display: inline-flex; width: 22px; height: 22px; vertical-align: -5px;
+        align-items: center; justify-content: center; color: var(--red);
+      }
+      .install-steps .share-ic svg { width: 19px; height: 19px; }
+      .install-btn {
+        display: flex; width: 100%; min-height: 48px; margin-top: 12px;
+        align-items: center; justify-content: center; border: none; border-radius: 12px;
+        background: var(--red); color: #fffff0; font-size: 15.5px; font-weight: 700;
+      }
+      .install-note { font-size: 12.5px; color: var(--dim); line-height: 1.6; margin: 10px 0 0; }
+      .install-done {
+        display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6;
+      }
+      .install-done .ok {
+        flex: none; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
+        background: var(--red); color: #fffff0; font-size: 14px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+      }
+
+      /* ---------- print sheet (.ps-*) ---------- */
+      .print-sheet { display: none; }
+      .ps-root {
+        background: #fffef6; color: #111111;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        font-size: 10pt; line-height: 1.45;
+      }
+      .ps-title { font-size: 14pt; font-weight: 700; letter-spacing: .35em; text-align: center; color: #222; border-bottom: 2.2px solid #b7a678; padding-bottom: 1.2mm; margin-bottom: 2mm; }
+      .ps-head { width: 100%; border-collapse: collapse; margin-bottom: 2.6mm; }
+      .ps-head td { border: 1px solid #c9b98a; background: #fffef6; color: #111; font-size: 10.5pt; padding: 1.2mm 2mm; vertical-align: middle; }
+      .ps-head td.ps-lab { background: #f1e5c3; font-weight: 700; text-align: center; color: #222; white-space: nowrap; }
+      .ps-cols { display: flex; gap: 3mm; align-items: flex-start; }
+      .ps-col { flex: 1; min-width: 0; }
+      .ps-sec { border: 1.2px solid #c9b98a; border-radius: 1.4mm; overflow: hidden; margin-bottom: 1.6mm; background: #fffef6; }
+      .ps-sec-head { background: #f1e5c3; color: #222; font-weight: 700; font-size: 9.8pt; padding: 1.1mm 2.2mm; border-bottom: .8px solid #c9b98a; }
+      .ps-sec ul { list-style: none; margin: 0; padding: 1.2mm 2mm 1.4mm; }
+      .ps-sec li { font-size: 8.6pt; line-height: 1.4; color: #111; padding-left: 4.8mm; text-indent: -4.8mm; margin-bottom: .7mm; line-break: strict; }
+      .ps-sec li .ps-box-mark { font-size: 10pt; color: #111; }
+      .ps-sec li.ps-checked { font-weight: 600; }
+      .ps-detail { display: block; padding-left: 4.8mm; text-indent: 0; font-size: 8.6pt; font-weight: 600; color: #111; }
+      .ps-detail::before { content: "→ "; }
+      .ps-wage { border-top: .8px solid #d8c99a; padding: 1.2mm 2.2mm; font-size: 9.5pt; font-weight: 700; color: #111; }
+      .ps-box { border: 1.6px solid #b7a678; border-radius: 1.6mm; overflow: hidden; margin-top: 2.6mm; background: #fffef6; }
+      .ps-box-head { background: #f1e5c3; color: #222; font-weight: 700; font-size: 11pt; padding: 1.1mm 2.6mm; border-bottom: 1.2px solid #b7a678; letter-spacing: .12em; }
+      .ps-write { width: 100%; border-collapse: collapse; }
+      .ps-write td { border-top: .8px solid #d8c99a; font-size: 9.8pt; color: #111; padding: 1mm 2.2mm; vertical-align: middle; }
+      .ps-write tr:first-child td { border-top: none; }
+      .ps-write td.ps-lab { width: 26mm; background: #fbf3dc; font-weight: 700; color: #222; white-space: nowrap; }
+      .ps-write td.ps-lab2 { border-left: .8px solid #d8c99a; }
+      .ps-eval-sel { display: inline-block; border: 1.6px solid #111; border-radius: 50%; width: 5.2mm; height: 5.2mm; line-height: 5.2mm; text-align: center; font-weight: 700; color: #111; }
+      .ps-eval-dim { color: #555; }
+      .ps-ink { display: block; width: 100%; }
+
+      @page { size: A4 portrait; margin: 9mm 8mm; }
+      @media print {
+        .no-print { display: none !important; }
+        body { background: #fff !important; }
+        main { padding: 0 !important; max-width: none; }
+        .print-sheet { display: block !important; }
+        .ps-root { background: #fffef6 !important; color: #111 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+    <script>
+    "use strict";
+    /* ================= data model ================= */
+    var STORES = ["岸和田店", "松原店", "天神橋店"];
+    var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+    var SHIFT_TYPES = ["早番", "遅番", "終日"];
+    var EVAL_ITEMS = ["印象", "笑顔", "受け答え", "条件", "姿勢", "やる気"];
+    var EVAL_GRADES = ["E", "A", "P"];
+    var FIELD_KEYS = ["date","staff","applicantName","store","start","commute","wantStore","wage","oneop","verdict","contact"];
+
+    var SECTIONS = [
+      { title: "1. 自己紹介と応募理由", items: [
+        "現在の状況：学生／フリーター／在職中／その他（　）",
+        "応募理由：修理に興味／接客が好き／家近い／特に無し／その他（　）",
+        "スマホ・修理への関心、接客・販売・修理経験",
+        "他の応募理由",
+        "履歴書がない場合は、直近の勤務先と辞めた理由を聞いた" ] },
+      { title: "2. 仕事内容の説明", items: [
+        "スマホ修理",
+        "ネジ目視",
+        "ケース等販売、接客・電話対応、SNS更新、チラシ配布",
+        "受付時の料金・修理リスク説明、会計、開閉作業、清掃、日報記入",
+        "お客様の端末・データ・個人情報を扱う仕事であること",
+        "LINEのグループが多くなり、メンションや返信、報告も多い。対応できるか",
+        "ネジの目視確認　OK／NG" ] },
+      { title: "3. 試用期間と研修の説明", items: [
+        "試用期間は3か月。研修で接客・受付、CT受付・実践、修理基礎、会計、開閉作業を学び、修理ができるようになる",
+        "他店舗（岸和田・松原・天神橋）へ研修に行けるか確認した",
+        "3か月の習得次第でワンオペになる" ] },
+      { title: "4. 勤務とシフトの確認", items: [
+        "開始可能日・希望勤務期間を確認した",
+        "週の日数・時間帯（早番／遅番／終日）を確認した",
+        "土日祝の可否、出られない曜日、長期休み、兼業との重複",
+        "ダブルバイト（掛け持ち）か確認した",
+        "正社員希望か確認した",
+        "結婚・扶養があるか確認した",
+        "喫煙するか確認した",
+        "通勤は交通機関のみ（車通勤なし）を確認した",
+        "シフト提出は毎月10日・25日",
+        "研修後の配属の確認" ] },
+      { title: "5. ワンオペ勤務の説明と質問", items: [
+        "1人勤務への不安・確認事項、体調不良時の連絡、休憩・緊急時対応を説明",
+        "「勤務する上で気をつけてほしいことや困っていることはありますか？持病など」" ] },
+      { title: "6. 給与と雇用条件の説明", items: [
+        "月末締め・翌月25日払い。交通費は給料に振り込む会社規定（上限・研修中の扱いも説明）",
+        "早番で10:00〜15:00（休憩30分）",
+        "遅番15:00〜20:00（休憩30分）",
+        "終日10:00〜20:00（休憩90分）",
+        "アルバイトは雇用保険のみ勤務時間の多いバイトも社保",
+        "社員は社保。",
+        "契約期間・更新、勤務場所・時間・休憩、保険の適用等を説明" ] },
+      { title: "7. 質問受付と面接終了", items: [
+        "応募者から質問の有無や不安を聞いた",
+        "結果は3日以内に連絡する。3日以内に連絡がなければ、ご縁がなかったものとすると案内した" ] }
+    ];
+
+    var ITEM_META = {
+      "0-0": { choices: [ { key: "status", label: "現在の状況", options: ["学生","フリーター","在職中","その他"], noteKey: "statusNote", notePlaceholder: "その他の内容" } ] },
+      "0-1": { choices: [ { key: "reason", label: "応募理由", options: ["修理に興味","接客が好き","家近い","特に無し","その他"], multi: true, noteKey: "reasonNote", notePlaceholder: "その他の内容" } ] },
+      "0-2": { choices: [
+        { key: "customerExp", label: "接客経験", options: ["あり","なし"] },
+        { key: "salesExp", label: "販売経験", options: ["あり","なし"] },
+        { key: "repairExp", label: "修理経験", options: ["あり","なし"] } ] },
+      "1-5": { choices: [ { key: "lineOk", label: "LINE対応", options: ["OK","NO"] } ] },
+      "1-6": { choices: [ { key: "screw", label: "ネジの目視確認", options: ["OK","NG"] } ] },
+      "2-1": { choices: [ { key: "trainingTrip", label: "他店舗研修", options: ["OK","NO"] } ], extra: "trainingStores" },
+      "3-0": { extra: "startDate" },
+      "3-1": { extra: "shift" },
+      "3-2": { choices: [
+        { key: "weekend", label: "土日祝", options: ["OK","NO"] },
+        { key: "offDays", label: "出られない曜日", options: ["月","火","水","木","金","土","日"], multi: true } ] },
+      "3-3": { choices: [ { key: "doubleJob", label: "ダブルバイト", options: ["OK","NO"] } ] },
+      "3-4": { choices: [ { key: "fulltime", label: "正社員希望", options: ["OK","NO"] } ] },
+      "3-5": { choices: [ { key: "dependents", label: "結婚・扶養", options: ["OK","NO"] } ] },
+      "3-6": { choices: [ { key: "smoking", label: "喫煙", options: ["OK","NO"] } ] },
+      "3-7": { choices: [ { key: "noCarCommute", label: "車通勤なし", options: ["OK","NO"] } ], extra: "commute" },
+      "3-9": { extra: "storeAssignment" },
+      "4-0": { choices: [ { key: "oneop", label: "ワンオペ", options: ["OK","NO"] } ] },
+      "4-1": { choices: [ { key: "concerns", label: "困っていること・持病", options: ["OK","NO"] } ] },
+      "6-0": { choices: [ { key: "applicantQuestions", label: "質問・不安", options: ["OK","NO"] } ] }
+    };
+
+    function emptyField() { return { mode: "text", text: "", strokes: [] }; }
+    function parseFieldVal(raw) {
+      if (Array.isArray(raw)) return { mode: raw.length > 0 ? "pen" : "text", text: "", strokes: raw };
+      if (raw && typeof raw === "object") {
+        return {
+          mode: raw.mode === "pen" ? "pen" : "text",
+          text: typeof raw.text === "string" ? raw.text : "",
+          strokes: Array.isArray(raw.strokes) ? raw.strokes : []
+        };
+      }
+      return emptyField();
+    }
+    function parseISODate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+      if (!m) return null;
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function toISODate(y, m, d) {
+      return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    }
+    function todayISO() {
+      var d = new Date();
+      return toISODate(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+    function jpFullDateLabel(iso) {
+      var d = parseISODate(iso);
+      if (!d) return iso;
+      return d.getFullYear() + "年 " + (d.getMonth() + 1) + "月 " + d.getDate() + "日（" + (WEEKDAYS[d.getDay()] || "") + "）";
+    }
+    function todayText() {
+      var d = new Date();
+      return d.getFullYear() + "年 " + (d.getMonth() + 1) + "月 " + d.getDate() + "日（" + (WEEKDAYS[d.getDay()] || "") + "）";
+    }
+    function formatWage(raw) {
+      var digits = String(raw || "").replace(/[^\d]/g, "");
+      if (!digits) return "";
+      return Number(digits).toLocaleString("ja-JP");
+    }
+    function wageLabel(raw) {
+      var f = formatWage(raw);
+      return f ? f + "円" : "未入力";
+    }
+
+    function emptySheet() {
+      var fields = {};
+      FIELD_KEYS.forEach(function (k) { fields[k] = emptyField(); });
+      fields["date"] = { mode: "text", text: todayText(), strokes: [] };
+      return {
+        fields: fields,
+        shiftDays: "", shiftDaysTo: "", shiftFrom: "", shiftTo: "",
+        shiftTypes: [], shiftCounts: {}, weekend: "",
+        choices: {}, choiceNotes: {},
+        appliedStore: "", interviewDate: todayISO(),
+        trainingStores: [], mainStore: "", otherStores: [], otherStoreCounts: {},
+        wantStores: [], commuteModes: [], commuteOther: "",
+        wage: "1290", startDate: "", workDates: [],
+        checks: {}, evals: {}, memo: emptyField(), reason: emptyField()
+      };
+    }
+
+    function parseSheet(raw) {
+      var base = emptySheet();
+      try {
+        var parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (!parsed || typeof parsed !== "object") return base;
+        var fields = {};
+        FIELD_KEYS.forEach(function (k) {
+          var f = parsed.fields && parsed.fields[k];
+          fields[k] = f ? parseFieldVal(f) : emptyField();
+        });
+        var storeText = (fields["store"] && fields["store"].text) || "";
+        var wantText = (fields["wantStore"] && fields["wantStore"].text) || "";
+        function matchStore(text) {
+          for (var i = 0; i < STORES.length; i++) {
+            if (text.indexOf(STORES[i].replace("店", "")) >= 0) return STORES[i];
+          }
+          return "";
+        }
+        var legacyOkNo = {
+          doubleJob: { "あり": "OK", "なし": "NO" },
+          fulltime: { "あり": "OK", "なし": "NO" },
+          dependents: { "あり": "OK", "なし": "NO" },
+          smoking: { "する": "OK", "しない": "NO" },
+          oneop: { "可": "OK", "不可": "NO" }
+        };
+        var choices = {};
+        Object.keys(parsed.choices || {}).forEach(function (key) {
+          var values = parsed.choices[key];
+          var map = legacyOkNo[key];
+          choices[key] = Array.isArray(values) ? values.map(function (v) { return (map && map[v]) || v; }) : [];
+        });
+        var legacyWantStores = Array.isArray(parsed.wantStores)
+          ? parsed.wantStores
+          : STORES.filter(function (s) { return wantText.indexOf(s.replace("店", "")) >= 0; });
+        var migratedInterviewDate = "";
+        if (typeof parsed.interviewDate === "string" && parsed.interviewDate) {
+          migratedInterviewDate = parsed.interviewDate;
+        } else {
+          var dateText = (fields["date"] && fields["date"].text) || "";
+          var dm = /(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/.exec(dateText);
+          if (dm) migratedInterviewDate = toISODate(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]));
+        }
+        var migratedMainStore = (typeof parsed.mainStore === "string" && parsed.mainStore) ? parsed.mainStore : (legacyWantStores[0] || "");
+        var migratedOtherStores = Array.isArray(parsed.otherStores)
+          ? parsed.otherStores
+          : legacyWantStores.filter(function (s) { return s !== migratedMainStore; });
+        var migratedShiftDays = typeof parsed.shiftDays === "string" ? parsed.shiftDays : "";
+        var migratedShiftDaysTo = typeof parsed.shiftDaysTo === "string" ? parsed.shiftDaysTo : "";
+        if (!migratedShiftDaysTo) {
+          var range = /^([1-7])0([1-7])$/.exec(migratedShiftDays);
+          if (range) { migratedShiftDays = range[1]; migratedShiftDaysTo = range[2]; }
+        }
+        return {
+          fields: fields,
+          shiftDays: migratedShiftDays, shiftDaysTo: migratedShiftDaysTo,
+          shiftFrom: typeof parsed.shiftFrom === "string" ? parsed.shiftFrom : "",
+          shiftTo: typeof parsed.shiftTo === "string" ? parsed.shiftTo : "",
+          shiftTypes: Array.isArray(parsed.shiftTypes) ? parsed.shiftTypes : [],
+          shiftCounts: (parsed.shiftCounts && typeof parsed.shiftCounts === "object") ? parsed.shiftCounts : {},
+          weekend: (parsed.weekend === "OK" || parsed.weekend === "可") ? "OK" : (parsed.weekend === "NO" || parsed.weekend === "不可") ? "NO" : "",
+          choices: choices,
+          choiceNotes: (parsed.choiceNotes && typeof parsed.choiceNotes === "object") ? parsed.choiceNotes : {},
+          appliedStore: (typeof parsed.appliedStore === "string" && parsed.appliedStore) ? parsed.appliedStore : matchStore(storeText),
+          interviewDate: migratedInterviewDate,
+          trainingStores: Array.isArray(parsed.trainingStores) ? parsed.trainingStores : [],
+          mainStore: migratedMainStore,
+          otherStores: migratedOtherStores,
+          otherStoreCounts: (parsed.otherStoreCounts && typeof parsed.otherStoreCounts === "object") ? parsed.otherStoreCounts : {},
+          wantStores: legacyWantStores,
+          commuteModes: Array.isArray(parsed.commuteModes) ? parsed.commuteModes : [],
+          commuteOther: typeof parsed.commuteOther === "string" ? parsed.commuteOther : "",
+          wage: typeof parsed.wage === "string" ? parsed.wage : "1290",
+          startDate: typeof parsed.startDate === "string" ? parsed.startDate : "",
+          workDates: Array.isArray(parsed.workDates) ? parsed.workDates : [],
+          checks: (parsed.checks && typeof parsed.checks === "object") ? parsed.checks : {},
+          evals: (parsed.evals && typeof parsed.evals === "object") ? parsed.evals : {},
+          memo: parseFieldVal(parsed.memo),
+          reason: parseFieldVal(parsed.reason)
+        };
+      } catch (e) { return base; }
+    }
+
+    function sheetLabel(data) {
+      var name = ((data.fields["applicantName"] || {}).text || "").trim();
+      var date = data.interviewDate ? jpFullDateLabel(data.interviewDate) : (((data.fields["date"] || {}).text || "").trim());
+      var store = data.appliedStore || ((data.fields["store"] || {}).text || "").trim();
+      var parts = [name, date, store].filter(function (s) { return s.length > 0; });
+      return parts.length > 0 ? parts.join("　") : "面接シート";
+    }
+
+    /* ================= storage (this browser only) ================= */
+    var STORE_KEY = "dezitarumian-browser-sheets-v1";
+    var INK_KEY = "dezitarumian-ink-settings";
+    function loadStore() {
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return { nextId: 1, sheets: [] };
+        var parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.sheets)) return { nextId: 1, sheets: [] };
+        return { nextId: typeof parsed.nextId === "number" ? parsed.nextId : parsed.sheets.length + 1, sheets: parsed.sheets };
+      } catch (e) { return { nextId: 1, sheets: [] }; }
+    }
+    function saveStore(store) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
+      catch (e) { return false; }
+    }
+    function listSheets() {
+      return loadStore().sheets.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+    }
+    function getSheet(id) {
+      var s = loadStore().sheets;
+      for (var i = 0; i < s.length; i++) if (s[i].id === id) return s[i];
+      return null;
+    }
+    function upsertSheet(id, data) {
+      var store = loadStore();
+      var label = sheetLabel(data);
+      var body = JSON.stringify(data);
+      var now = Date.now();
+      if (id == null) {
+        var nid = store.nextId;
+        store.sheets.push({ id: nid, label: label, data: body, updatedAt: now });
+        store.nextId = nid + 1;
+        if (!saveStore(store)) return { error: "保存できませんでした（ブラウザの空き容量不足の可能性があります）" };
+        return { id: nid };
+      }
+      for (var i = 0; i < store.sheets.length; i++) {
+        if (store.sheets[i].id === id) {
+          store.sheets[i] = { id: id, label: label, data: body, updatedAt: now };
+          if (!saveStore(store)) return { error: "保存できませんでした（ブラウザの空き容量不足の可能性があります）" };
+          return { id: id };
+        }
+      }
+      return { error: "シートが見つかりませんでした" };
+    }
+    function deleteSheet(id) {
+      var store = loadStore();
+      store.sheets = store.sheets.filter(function (s) { return s.id !== id; });
+      saveStore(store);
+    }
+
+    /* ================= ink settings ================= */
+    var DEFAULT_INK = { pressureOn: true, sensitivity: 1, baseWidth: 2 };
+    function loadInkSettings() {
+      try {
+        var raw = localStorage.getItem(INK_KEY);
+        if (!raw) return { pressureOn: true, sensitivity: 1, baseWidth: 2 };
+        var p = JSON.parse(raw);
+        return {
+          pressureOn: p.pressureOn !== false,
+          sensitivity: (typeof p.sensitivity === "number" && p.sensitivity >= 0.5 && p.sensitivity <= 2) ? p.sensitivity : 1,
+          baseWidth: (typeof p.baseWidth === "number" && p.baseWidth >= 0.8 && p.baseWidth <= 4) ? p.baseWidth : 2
+        };
+      } catch (e) { return { pressureOn: true, sensitivity: 1, baseWidth: 2 }; }
+    }
+    function saveInkSettings(s) {
+      try { localStorage.setItem(INK_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+    function widthForPressure(p, s) {
+      var pe = s.pressureOn ? Math.min(1, Math.max(0, p)) : 0.5;
+      var adjusted = Math.pow(pe, 1 / s.sensitivity);
+      return s.baseWidth * (0.3 + 1.4 * adjusted);
+    }
+    function pointWidth(pt) {
+      return (typeof pt.w === "number" && pt.w > 0) ? pt.w : widthForPressure(pt.p, DEFAULT_INK);
+    }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+</script>
+    <script>
+    "use strict";
+    /* ================= handwriting pad ================= */
+    function distToSegment(px, py, ax, ay, bx, by) {
+      var dx = bx - ax, dy = by - ay;
+      var len2 = dx * dx + dy * dy;
+      var t = len2 === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / len2;
+      t = Math.max(0, Math.min(1, t));
+      var cx = ax + t * dx, cy = ay + t * dy;
+      return Math.hypot(px - cx, py - cy);
+    }
+
+    function InkPad(wrap, opts) {
+      this.wrap = wrap;
+      this.height = opts.height;
+      this.label = opts.label;
+      this.settings = opts.settings;
+      this.onChange = opts.onChange;
+      this.strokes = opts.strokes || [];
+      this.history = [];
+      this.tool = "pen";
+      this.session = null;
+      var self = this;
+      wrap.classList.add("ink-wrap");
+      if (opts.ruled) wrap.classList.add("ruled");
+      var canvas = document.createElement("canvas");
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", opts.label);
+      wrap.appendChild(canvas);
+      this.canvas = canvas;
+      var tools = document.createElement("div");
+      tools.className = "ink-tools no-print";
+      tools.innerHTML =
+        '<button type="button" class="tool-btn pen-btn">ペン</button>' +
+        '<button type="button" class="tool-btn eraser-btn">消しゴム</button>' +
+        '<button type="button" class="tool-btn undo-btn">1つ戻す</button>' +
+        '<button type="button" class="tool-btn clear-btn">クリア</button>';
+      wrap.parentNode.insertBefore(tools, wrap.nextSibling);
+      this.toolsEl = tools;
+      this.penBtn = tools.querySelector(".pen-btn");
+      this.eraserBtn = tools.querySelector(".eraser-btn");
+      this.undoBtn = tools.querySelector(".undo-btn");
+      this.clearBtn = tools.querySelector(".clear-btn");
+      this.penBtn.setAttribute("aria-label", opts.label + "：ペン");
+      this.eraserBtn.setAttribute("aria-label", opts.label + "：消しゴム");
+      this.undoBtn.setAttribute("aria-label", opts.label + "：1つ戻す");
+      this.clearBtn.setAttribute("aria-label", opts.label + "：クリア");
+      this.penBtn.addEventListener("click", function () { self.tool = "pen"; self.syncTools(); });
+      this.eraserBtn.addEventListener("click", function () { self.tool = "eraser"; self.syncTools(); });
+      this.undoBtn.addEventListener("click", function () { self.undo(); });
+      this.clearBtn.addEventListener("click", function () { self.clearAll(); });
+      canvas.addEventListener("pointerdown", function (e) { self.onDown(e); });
+      canvas.addEventListener("pointermove", function (e) { self.onMove(e); });
+      canvas.addEventListener("pointerup", function (e) { self.endSession(e); });
+      canvas.addEventListener("pointercancel", function (e) { self.endSession(e); });
+      this.fit = function () {
+        var w = wrap.clientWidth;
+        if (!w) return;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(self.height * dpr));
+        canvas.style.width = w + "px";
+        canvas.style.height = self.height + "px";
+        self.redraw(self.strokes);
+      };
+      if (typeof ResizeObserver === "function") {
+        this.ro = new ResizeObserver(this.fit);
+        this.ro.observe(wrap);
+      }
+      window.addEventListener("resize", this.fit);
+      this.fit();
+      this.syncTools();
+    }
+    InkPad.prototype.syncTools = function () {
+      this.penBtn.classList.toggle("on", this.tool === "pen");
+      this.eraserBtn.classList.toggle("on", this.tool === "eraser");
+      this.penBtn.setAttribute("aria-pressed", this.tool === "pen" ? "true" : "false");
+      this.eraserBtn.setAttribute("aria-pressed", this.tool === "eraser" ? "true" : "false");
+      this.undoBtn.disabled = this.history.length === 0;
+      this.clearBtn.disabled = this.strokes.length === 0;
+    };
+    InkPad.prototype.redraw = function (list) {
+      var canvas = this.canvas, ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = "#33302A"; ctx.fillStyle = "#33302A";
+      var dpr = window.devicePixelRatio || 1;
+      var cssW = W / dpr;
+      var scale = Math.max(0.7, Math.min(1.3, cssW / 760));
+      for (var si = 0; si < list.length; si++) {
+        var stroke = list[si];
+        var first = stroke[0];
+        if (!first) continue;
+        if (stroke.length === 1) {
+          ctx.beginPath();
+          ctx.arc(first.x * W, first.y * H, (dpr * scale * pointWidth(first)) / 2, 0, Math.PI * 2);
+          ctx.fill();
+          continue;
+        }
+        for (var i = 1; i < stroke.length; i++) {
+          var a = stroke[i - 1], b = stroke[i];
+          if (!a || !b) continue;
+          ctx.beginPath();
+          ctx.lineWidth = dpr * scale * pointWidth(b);
+          ctx.moveTo(a.x * W, a.y * H);
+          ctx.lineTo(b.x * W, b.y * H);
+          ctx.stroke();
+        }
+      }
+    };
+    InkPad.prototype.drawSegment = function (from, to) {
+      var canvas = this.canvas, ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var W = canvas.width, H = canvas.height;
+      var dpr = window.devicePixelRatio || 1;
+      var scale = Math.max(0.7, Math.min(1.3, W / dpr / 760));
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#33302A";
+      ctx.beginPath();
+      ctx.lineWidth = dpr * scale * pointWidth(to);
+      ctx.moveTo(from.x * W, from.y * H);
+      ctx.lineTo(to.x * W, to.y * H);
+      ctx.stroke();
+    };
+    InkPad.prototype.toLocal = function (clientX, clientY) {
+      var rect = this.canvas.getBoundingClientRect();
+      return { nx: (clientX - rect.left) / rect.width, ny: (clientY - rect.top) / rect.height };
+    };
+    InkPad.prototype.eraseAt = function (nx, ny, list) {
+      var rect = this.canvas.getBoundingClientRect();
+      var px = nx * rect.width, py = ny * rect.height, threshold = 16;
+      return list.filter(function (stroke) {
+        for (var i = 0; i < stroke.length; i++) {
+          var a = stroke[i];
+          if (!a) continue;
+          var ax = a.x * rect.width, ay = a.y * rect.height;
+          var b = stroke[i + 1];
+          if (!b) {
+            if (Math.hypot(px - ax, py - ay) < threshold) return false;
+            continue;
+          }
+          var d = distToSegment(px, py, ax, ay, b.x * rect.width, b.y * rect.height);
+          if (d < threshold) return false;
+        }
+        return true;
+      });
+    };
+    InkPad.prototype.commit = function (next) {
+      this.history = this.history.slice(-49).concat([this.strokes]);
+      this.strokes = next;
+      this.syncTools();
+      this.onChange(next);
+    };
+    InkPad.prototype.onDown = function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      var loc = this.toLocal(e.clientX, e.clientY);
+      if (this.tool === "pen") {
+        var p = e.pressure > 0 ? e.pressure : 0.5;
+        var pt = { x: loc.nx, y: loc.ny, p: p, w: widthForPressure(p, this.settings) };
+        this.session = { pointerId: e.pointerId, kind: "pen", pts: [pt], remaining: this.strokes, erased: false };
+        this.drawSegment(pt, pt);
+      } else {
+        var remaining = this.eraseAt(loc.nx, loc.ny, this.strokes);
+        this.session = { pointerId: e.pointerId, kind: "eraser", pts: [], remaining: remaining, erased: remaining.length !== this.strokes.length };
+        if (this.session.erased) this.redraw(remaining);
+      }
+    };
+    InkPad.prototype.onMove = function (e) {
+      var session = this.session;
+      if (!session || session.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      var events = (typeof e.getCoalescedEvents === "function") ? e.getCoalescedEvents() : [e];
+      for (var k = 0; k < events.length; k++) {
+        var ev = events[k];
+        var loc = this.toLocal(ev.clientX, ev.clientY);
+        if (session.kind === "pen") {
+          var p = ev.pressure > 0 ? ev.pressure : 0.5;
+          var pt = { x: loc.nx, y: loc.ny, p: p, w: widthForPressure(p, this.settings) };
+          var prev = session.pts[session.pts.length - 1];
+          session.pts.push(pt);
+          if (prev) this.drawSegment(prev, pt);
+        } else {
+          var next = this.eraseAt(loc.nx, loc.ny, session.remaining);
+          if (next.length !== session.remaining.length) {
+            session.remaining = next;
+            session.erased = true;
+            this.redraw(next);
+          }
+        }
+      }
+    };
+    InkPad.prototype.endSession = function (e) {
+      var session = this.session;
+      if (!session || session.pointerId !== e.pointerId) return;
+      this.session = null;
+      if (session.kind === "pen") {
+        if (session.pts.length > 0) this.commit(this.strokes.concat([session.pts]));
+      } else if (session.erased) {
+        this.commit(session.remaining);
+      }
+    };
+    InkPad.prototype.undo = function () {
+      var prev = this.history[this.history.length - 1];
+      if (!prev) return;
+      this.history = this.history.slice(0, -1);
+      this.strokes = prev;
+      this.redraw(prev);
+      this.syncTools();
+      this.onChange(prev);
+    };
+    InkPad.prototype.clearAll = function () {
+      if (this.strokes.length === 0) return;
+      this.commit([]);
+      this.redraw([]);
+    };
+    InkPad.prototype.setStrokes = function (strokes) {
+      this.strokes = strokes;
+      this.redraw(strokes);
+      this.syncTools();
+    };
+    InkPad.prototype.destroy = function () {
+      if (this.ro) this.ro.disconnect();
+      window.removeEventListener("resize", this.fit);
+    };
+
+    /* ================= print model ================= */
+    function buildPrintModel(data) {
+      function f(key) { return data.fields[key] || emptyField(); }
+      function choice(key) { return (data.choices[key] || []).join("、"); }
+      function note(key) { return data.choiceNotes[key] || ""; }
+      function withNote(main, n) { return main && n ? main + "（" + n + "）" : (main || n); }
+      var startD = data.startDate ? parseISODate(data.startDate) : null;
+      var startLabel = startD
+        ? (startD.getMonth() + 1) + " ／ " + startD.getDate() + " （ " + (WEEKDAYS[startD.getDay()] || "") + " ）"
+        : "＿ ／ ＿ （ ＿ ）";
+      var shiftParts = [];
+      if (data.shiftDays) shiftParts.push(data.shiftDaysTo ? "週 " + data.shiftDays + " 〜 " + data.shiftDaysTo + " 日" : "週 " + data.shiftDays + " 日");
+      if (data.shiftFrom || data.shiftTo) shiftParts.push((data.shiftFrom || "＿") + " 時 〜 " + (data.shiftTo || "＿") + " 時");
+      SHIFT_TYPES.forEach(function (t) {
+        var c = data.shiftCounts[t];
+        if (data.shiftTypes.indexOf(t) >= 0 || c) shiftParts.push(t + (c ? " 週 " + c + " 回" : ""));
+      });
+      if (data.weekend) shiftParts.push("土日祝：" + (data.weekend === "OK" ? "可" : "不可"));
+      var shiftLabel = shiftParts.join("　");
+      var commuteParts = data.commuteModes.slice();
+      if (data.commuteOther) commuteParts.push(data.commuteOther);
+      var commuteLabel = commuteParts.join(" ＋ ");
+      var storeAssignParts = [];
+      if (data.mainStore) storeAssignParts.push("メイン店舗：" + data.mainStore);
+      if (data.otherStores.length > 0) {
+        storeAssignParts.push("他に行ける店舗：" + data.otherStores.map(function (s) {
+          var c = data.otherStoreCounts[s];
+          return c ? s + "（週 " + c + " 回）" : s;
+        }).join("、"));
+      }
+      var storeAssignLabel = storeAssignParts.join("　");
+      function detailFor(secIdx, itemIdx) {
+        var key = secIdx + "-" + itemIdx;
+        switch (key) {
+          case "0-0": return withNote(choice("status"), note("statusNote"));
+          case "0-1": return withNote(choice("reason"), note("reasonNote"));
+          case "0-2": {
+            var parts = [];
+            if (choice("customerExp")) parts.push("接客経験：" + choice("customerExp"));
+            if (choice("salesExp")) parts.push("販売経験：" + choice("salesExp"));
+            if (choice("repairExp")) parts.push("修理経験：" + choice("repairExp"));
+            return parts.join("　");
+          }
+          case "1-5": return choice("lineOk") ? "LINE対応：" + choice("lineOk") : "";
+          case "1-6": return choice("screw") ? "ネジの目視確認：" + choice("screw") : "";
+          case "2-1": {
+            var p2 = [];
+            if (choice("trainingTrip")) p2.push("他店舗研修：" + choice("trainingTrip"));
+            if (data.trainingStores.length > 0) p2.push("研修に行ける店舗：" + data.trainingStores.join("、"));
+            return p2.join("　");
+          }
+          case "3-0": return data.startDate ? "勤務開始日：" + startLabel : "";
+          case "3-1": return shiftLabel;
+          case "3-2": {
+            var p3 = [];
+            if (data.weekend) p3.push("土日祝：" + data.weekend);
+            if (choice("offDays")) p3.push("出られない曜日：" + choice("offDays"));
+            return p3.join("　");
+          }
+          case "3-3": return choice("doubleJob") ? "ダブルバイト：" + choice("doubleJob") : "";
+          case "3-4": return choice("fulltime") ? "正社員希望：" + choice("fulltime") : "";
+          case "3-5": return choice("dependents") ? "結婚・扶養：" + choice("dependents") : "";
+          case "3-6": return choice("smoking") ? "喫煙：" + choice("smoking") : "";
+          case "3-7": {
+            var p4 = [];
+            if (choice("noCarCommute")) p4.push("車通勤なし：" + choice("noCarCommute"));
+            if (commuteLabel) p4.push("通勤方法：" + commuteLabel);
+            return p4.join("　");
+          }
+          case "3-9": return storeAssignLabel;
+          case "4-0": return choice("oneop") ? "ワンオペ：" + choice("oneop") : "";
+          case "4-1": return choice("concerns") ? "困っていること・持病：" + choice("concerns") : "";
+          case "6-0": return choice("applicantQuestions") ? "質問・不安：" + choice("applicantQuestions") : "";
+          default: return "";
+        }
+      }
+      var oneopLabel = [
+        choice("oneop") ? "ワンオペ：" + choice("oneop") : "",
+        choice("concerns") ? "困っていること・持病：" + choice("concerns") : ""
+      ].filter(Boolean).join("　");
+      return {
+        dateLabel: data.interviewDate ? jpFullDateLabel(data.interviewDate) : f("date").text,
+        staff: f("staff"),
+        applicantName: f("applicantName"),
+        appliedStore: data.appliedStore,
+        sections: SECTIONS.map(function (sec, secIdx) {
+          return {
+            title: sec.title,
+            items: sec.items.map(function (text, i) {
+              return { text: text, checked: !!data.checks[secIdx + "-" + i], detail: detailFor(secIdx, i) };
+            })
+          };
+        }),
+        startLabel: startLabel,
+        shiftLabel: shiftLabel,
+        commuteLabel: commuteLabel,
+        storeAssignLabel: storeAssignLabel,
+        wageLabel: wageLabel(data.wage),
+        oneopLabel: oneopLabel,
+        memo: data.memo,
+        reason: data.reason,
+        evals: data.evals,
+        verdict: f("verdict"),
+        contact: f("contact")
+      };
+    }
+
+    /* Ink for the HTML print layout: strokes drawn on a canvas. */
+    function drawInkPrint(canvas, strokes, viewHeight) {
+      var W = 2000, scale = W / 1000;
+      var H = Math.max(2, Math.round(viewHeight * scale));
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = "#111111"; ctx.fillStyle = "#111111";
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      strokes.forEach(function (stroke) {
+        var first = stroke[0];
+        if (!first) return;
+        if (stroke.length === 1) {
+          ctx.beginPath();
+          ctx.arc(first.x * W, first.y * H, Math.max(2, pointWidth(first) * 1.6) * scale, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        for (var i = 1; i < stroke.length; i++) {
+          var a = stroke[i - 1], b = stroke[i];
+          if (!a || !b) continue;
+          ctx.beginPath();
+          ctx.lineWidth = Math.max(1.6, pointWidth(b) * 1.6) * scale;
+          ctx.moveTo(a.x * W, a.y * H);
+          ctx.lineTo(b.x * W, b.y * H);
+          ctx.stroke();
+        }
+      });
+    }
+
+    function printFieldHTML(value, heightMm, label) {
+      if (value.mode === "pen" && value.strokes.length > 0) {
+        return '<canvas class="ps-ink ink-print" data-view-height="90" data-height-mm="' + heightMm + '" style="height:' + heightMm + 'mm" role="img" aria-label="' + esc(label) + '"></canvas>';
+      }
+      return "<span>" + esc(value.text) + "</span>";
+    }
+    function printLongFieldHTML(value, heightMm, viewHeight, label) {
+      if (value.mode === "pen" && value.strokes.length > 0) {
+        return '<canvas class="ps-ink ink-print" data-view-height="' + viewHeight + '" data-height-mm="' + heightMm + '" style="height:' + heightMm + 'mm" role="img" aria-label="' + esc(label) + '"></canvas>';
+      }
+      return '<div aria-label="' + esc(label) + '" style="min-height:' + heightMm + 'mm;white-space:pre-wrap;word-break:break-word;line-height:1.5">' + esc(value.text) + "</div>";
+    }
+
+    function buildPrintSheetHTML(data) {
+      var model = buildPrintModel(data);
+      var inkJobs = [];
+      function fieldHTML(value, heightMm, label) {
+        var html = printFieldHTML(value, heightMm, label);
+        if (value.mode === "pen" && value.strokes.length > 0) inkJobs.push({ strokes: value.strokes, viewHeight: 90 });
+        return html;
+      }
+      function longFieldHTML(value, heightMm, viewHeight, label) {
+        var html = printLongFieldHTML(value, heightMm, viewHeight, label);
+        if (value.mode === "pen" && value.strokes.length > 0) inkJobs.push({ strokes: value.strokes, viewHeight: viewHeight });
+        return html;
+      }
+      function sectionHTML(secIdx) {
+        var sec = model.sections[secIdx];
+        if (!sec) return "";
+        var h = '<div class="ps-sec"><div class="ps-sec-head">' + esc(sec.title) + "</div><ul>";
+        sec.items.forEach(function (item) {
+          h += "<li" + (item.checked ? ' class="ps-checked"' : "") + '><span class="ps-box-mark">' + (item.checked ? "☑ " : "□ ") + "</span>" + esc(item.text);
+          if (item.detail) h += '<span class="ps-detail">' + esc(item.detail) + "</span>";
+          h += "</li>";
+        });
+        h += "</ul>";
+        if (secIdx === 5) h += '<div class="ps-wage">時給　' + esc(model.wageLabel) + "</div>";
+        h += "</div>";
+        return h;
+      }
+      var evalHTML = EVAL_ITEMS.map(function (item, idx) {
+        var grades = EVAL_GRADES.map(function (g) {
+          return model.evals[item] === g
+            ? '<span class="ps-eval-sel">' + g + "</span>"
+            : '<span class="ps-eval-dim">' + g + "</span>";
+        }).join(" ");
+        return (idx > 0 ? "　" : "") + esc(item) + " " + grades;
+      }).join("");
+      var html =
+        '<div class="ps-root">' +
+        '<div class="ps-title">面 接 シ ー ト</div>' +
+        '<table class="ps-head"><tbody>' +
+        '<tr><td class="ps-lab" style="width:30mm">面接日</td><td>' + esc(model.dateLabel) + '</td>' +
+        '<td class="ps-lab" style="width:18mm">担当者</td><td style="width:42mm">' + fieldHTML(model.staff, 7, "担当者") + "</td></tr>" +
+        '<tr><td class="ps-lab">応募者名</td><td colspan="3">' + fieldHTML(model.applicantName, 7, "応募者名") + "</td></tr>" +
+        '<tr><td class="ps-lab">応募店舗・求人</td><td colspan="3">' + esc(model.appliedStore) + "</td></tr>" +
+        "</tbody></table>" +
+        '<div class="ps-cols"><div class="ps-col">' + sectionHTML(0) + sectionHTML(1) + sectionHTML(2) + '</div>' +
+        '<div class="ps-col">' + sectionHTML(3) + sectionHTML(4) + sectionHTML(5) + sectionHTML(6) + "</div></div>" +
+        '<div class="ps-box"><div class="ps-box-head">記 入 欄</div>' +
+        '<table class="ps-write"><tbody>' +
+        "<tr><td class=\"ps-lab\">開始可能日・期間</td><td>" + esc(model.startLabel) + '</td><td class="ps-lab ps-lab2">通勤</td><td>' + esc(model.commuteLabel) + "</td></tr>" +
+        '<tr><td class="ps-lab">希望シフト</td><td colspan="3">' + esc(model.shiftLabel) + "</td></tr>" +
+        '<tr><td class="ps-lab">希望店舗</td><td>' + esc(model.storeAssignLabel) + '</td><td class="ps-lab ps-lab2">適用時給</td><td>' + esc(model.wageLabel) + "</td></tr>" +
+        '<tr><td class="ps-lab">ワンオペ相談</td><td colspan="3">' + esc(model.oneopLabel) + "</td></tr>" +
+        '<tr><td class="ps-lab">メモ</td><td colspan="3">' + longFieldHTML(model.memo, 30, 210, "メモ") + "</td></tr>" +
+        '<tr><td class="ps-lab">評価</td><td colspan="3">' + evalHTML + "<br>（E：とてもよい／A：普通／P：ダメ）</td></tr>" +
+        '<tr><td class="ps-lab">判定</td><td>' + fieldHTML(model.verdict, 7, "判定") + '</td><td class="ps-lab ps-lab2">結果連絡</td><td>' + fieldHTML(model.contact, 7, "結果連絡") + "</td></tr>" +
+        '<tr><td class="ps-lab">判定理由・引き継ぎ</td><td colspan="3">' + longFieldHTML(model.reason, 20, 150, "判定理由・引き継ぎ") + "</td></tr>" +
+        "</tbody></table></div></div>";
+      return { html: html, inkJobs: inkJobs };
+    }
+    function mountPrintSheet(container, data) {
+      var built = buildPrintSheetHTML(data);
+      container.innerHTML = built.html;
+      var canvases = container.querySelectorAll("canvas.ink-print");
+      for (var i = 0; i < canvases.length; i++) {
+        var job = built.inkJobs[i];
+        if (job) drawInkPrint(canvases[i], job.strokes, job.viewHeight);
+      }
+    }
+</script>
+    <script>
+    "use strict";
+    /* ================= canvas renderer for the PDF =================
+       The sheet is drawn directly on a canvas with the device's own
+       fonts — no HTML screenshot — so the text, bands and borders in
+       the file are exactly what is drawn here. Layout mirrors the
+       .ps-* print styles; content comes from the same print model. */
+    var PDF_FONT = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Yu Gothic",YuGothic,sans-serif';
+    var PXMM = 8;
+    function mmf(v) { return v * PXMM; }
+    function ptPx(pt) { return pt * 0.35278 * PXMM; }
+    var C_INK = "#111111", C_HEAD = "#222222", C_PAPER = "#FFFEF6", C_BAND = "#F1E5C3",
+        C_LABBG = "#FBF3DC", C_BORDER = "#C9B98A", C_BORDER_DARK = "#B7A678",
+        C_HAIR = "#D8C99A", C_DIM = "#555555";
+
+    function wrapLines(ctx, text, maxW) {
+      if (!text) return [];
+      var lines = [];
+      var paragraphs = String(text).split("\n");
+      paragraphs.forEach(function (para) {
+        if (para === "") { lines.push(""); return; }
+        var line = "";
+        for (var ci = 0; ci < para.length; ci++) {
+          var ch = para[ci];
+          var next = line + ch;
+          if (line !== "" && ctx.measureText(next).width > maxW) { lines.push(line); line = ch; }
+          else line = next;
+        }
+        if (line !== "") lines.push(line);
+      });
+      return lines.length > 0 ? lines : [""];
+    }
+    function drawInkStrokesPdf(ctx, strokes, x, y, w, h) {
+      if (!strokes.length) return;
+      ctx.save();
+      ctx.strokeStyle = C_INK; ctx.fillStyle = C_INK;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      strokes.forEach(function (stroke) {
+        var first = stroke[0];
+        if (!first) return;
+        if (stroke.length === 1) {
+          ctx.beginPath();
+          ctx.arc(x + first.x * w, y + first.y * h, Math.max(1.2, (pointWidth(first) * 1.6 * w) / 1000), 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        for (var i = 1; i < stroke.length; i++) {
+          var a = stroke[i - 1], b = stroke[i];
+          if (!a || !b) continue;
+          ctx.beginPath();
+          ctx.lineWidth = Math.max(1, (pointWidth(b) * 1.6 * w) / 1000);
+          ctx.moveTo(x + a.x * w, y + a.y * h);
+          ctx.lineTo(x + b.x * w, y + b.y * h);
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
+    }
+    function roundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") { ctx.roundRect(x, y, w, h, r); return; }
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h);
+      ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+
+    function renderSheetCanvas(data) {
+      var model = buildPrintModel(data);
+      var W = mmf(194);
+      var colGap = mmf(3);
+      var colW = (W - colGap) / 2;
+      var scratch = document.createElement("canvas");
+      scratch.width = Math.ceil(W); scratch.height = 16;
+      var sctx = scratch.getContext("2d");
+      if (!sctx) throw new Error("PDFの準備ができていません");
+      function setFont(ctx, weight, pt) { ctx.font = weight + " " + ptPx(pt) + "px " + PDF_FONT; }
+
+      function drawAll(ctx) {
+        ctx.textBaseline = "top"; ctx.textAlign = "left";
+        var y = 0;
+        /* title */
+        setFont(ctx, 700, 14);
+        ctx.fillStyle = C_HEAD; ctx.textAlign = "center";
+        ctx.fillText("面 接 シ ー ト", W / 2, y);
+        ctx.textAlign = "left";
+        y += ptPx(14) * 1.45 + mmf(1.2);
+        ctx.strokeStyle = C_BORDER_DARK; ctx.lineWidth = Math.max(1.5, mmf(0.55));
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        y += mmf(2);
+
+        /* header table */
+        var headPt = 10.5, headLh = ptPx(headPt) * 1.45;
+        var lab1W = mmf(30), lab2W = mmf(18), staffW = mmf(42);
+        var dateW = W - lab1W - lab2W - staffW;
+        var cellPadX = mmf(2), cellPadY = mmf(1.2);
+        function fieldInfo(value, w, pt, inkMm) {
+          if (value.mode === "pen" && value.strokes.length > 0) return { ink: true, lines: [], h: mmf(inkMm) };
+          setFont(ctx, 400, pt);
+          var lines = wrapLines(ctx, value.text, w);
+          return { ink: false, lines: lines, h: Math.max(1, lines.length) * ptPx(pt) * 1.45 };
+        }
+        function drawField(value, info, x, top, w, pt, inkMm) {
+          if (info.ink) { drawInkStrokesPdf(ctx, value.strokes, x, top, w, mmf(inkMm)); return; }
+          setFont(ctx, 400, pt); ctx.fillStyle = C_INK;
+          var lh = ptPx(pt) * 1.45;
+          info.lines.forEach(function (line, i) { ctx.fillText(line, x, top + i * lh + (lh - ptPx(pt)) / 2); });
+        }
+        function drawLabelCell(label, x, top, w, rowH, pt, bg) {
+          ctx.fillStyle = bg; ctx.fillRect(x, top, w, rowH);
+          setFont(ctx, 700, pt);
+          var labelW = ctx.measureText(label).width;
+          var fitPt = labelW > w - mmf(1) ? Math.max(7.5, (pt * (w - mmf(1))) / labelW) : pt;
+          setFont(ctx, 700, fitPt);
+          ctx.fillStyle = C_HEAD; ctx.textAlign = "center";
+          ctx.fillText(label, x + w / 2, top + (rowH - ptPx(fitPt)) / 2);
+          ctx.textAlign = "left";
+        }
+        function strokeHeadGrid(top, r1, r2, r3) {
+          var totalH = r1 + r2 + r3;
+          ctx.strokeStyle = C_BORDER; ctx.lineWidth = Math.max(1, mmf(0.25));
+          ctx.strokeRect(0, top, W, totalH);
+          [top + r1, top + r1 + r2].forEach(function (edgeY) {
+            ctx.beginPath(); ctx.moveTo(0, edgeY); ctx.lineTo(W, edgeY); ctx.stroke();
+          });
+          ctx.beginPath(); ctx.moveTo(lab1W, top); ctx.lineTo(lab1W, top + totalH); ctx.stroke();
+          [lab1W + dateW, lab1W + dateW + lab2W].forEach(function (edgeX) {
+            ctx.beginPath(); ctx.moveTo(edgeX, top); ctx.lineTo(edgeX, top + r1); ctx.stroke();
+          });
+        }
+        {
+          setFont(ctx, 400, headPt);
+          var dateLines = wrapLines(ctx, model.dateLabel, dateW - cellPadX * 2);
+          var staffInfo = fieldInfo(model.staff, staffW - cellPadX * 2, headPt, 7);
+          var nameInfo = fieldInfo(model.applicantName, W - lab1W - cellPadX * 2, headPt, 7);
+          setFont(ctx, 400, headPt);
+          var storeLines = wrapLines(ctx, model.appliedStore, W - lab1W - cellPadX * 2);
+          var r1 = Math.max(dateLines.length * headLh, staffInfo.h, headLh) + cellPadY * 2;
+          var r2 = Math.max(nameInfo.h, headLh) + cellPadY * 2;
+          var r3 = Math.max(1, storeLines.length) * headLh + cellPadY * 2;
+          var top = y;
+          drawLabelCell("面接日", 0, top, lab1W, r1, headPt, C_BAND);
+          drawLabelCell("担当者", lab1W + dateW, top, lab2W, r1, headPt, C_BAND);
+          drawLabelCell("応募者名", 0, top + r1, lab1W, r2, headPt, C_BAND);
+          drawLabelCell("応募店舗・求人", 0, top + r1 + r2, lab1W, r3, headPt, C_BAND);
+          setFont(ctx, 400, headPt); ctx.fillStyle = C_INK;
+          dateLines.forEach(function (line, i) {
+            ctx.fillText(line, lab1W + cellPadX, top + cellPadY + i * headLh + (headLh - ptPx(headPt)) / 2);
+          });
+          drawField(model.staff, staffInfo, lab1W + dateW + lab2W + cellPadX, top + cellPadY, staffW - cellPadX * 2, headPt, 7);
+          drawField(model.applicantName, nameInfo, lab1W + cellPadX, top + r1 + cellPadY, W - lab1W - cellPadX * 2, headPt, 7);
+          setFont(ctx, 400, headPt); ctx.fillStyle = C_INK;
+          storeLines.forEach(function (line, i) {
+            ctx.fillText(line, lab1W + cellPadX, top + r1 + r2 + cellPadY + i * headLh + (headLh - ptPx(headPt)) / 2);
+          });
+          strokeHeadGrid(top, r1, r2, r3);
+          y = top + r1 + r2 + r3 + mmf(2.6);
+        }
+
+        /* checklist sections */
+        var itemPt = 8.6, itemLh = ptPx(itemPt) * 1.4;
+        var secHeadH = ptPx(9.8) * 1.45 + mmf(2.2);
+        var secPadX = mmf(2);
+        var itemTextW = colW - secPadX * 2 - mmf(4.8);
+        function drawSection(secIdx, x, topS) {
+          var sec = model.sections[secIdx];
+          if (!sec) return 0;
+          setFont(ctx, 600, itemPt);
+          var arrowW = ctx.measureText("→ ").width;
+          var laid = sec.items.map(function (item) {
+            setFont(ctx, item.checked ? 600 : 400, itemPt);
+            var lines = wrapLines(ctx, item.text, itemTextW);
+            var detailLines = [];
+            if (item.detail) { setFont(ctx, 600, itemPt); detailLines = wrapLines(ctx, item.detail, itemTextW - arrowW); }
+            return { item: item, lines: lines, detailLines: detailLines };
+          });
+          var bodyH = mmf(1.2) + mmf(1.4);
+          laid.forEach(function (l) { bodyH += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.7); });
+          var wageH = secIdx === 5 ? ptPx(9.5) * 1.45 + mmf(2.4) + mmf(0.2) : 0;
+          var total = secHeadH + bodyH + wageH;
+          roundedRectPath(ctx, x, topS, colW, total, mmf(1.4));
+          ctx.fillStyle = C_PAPER; ctx.fill();
+          ctx.save();
+          roundedRectPath(ctx, x, topS, colW, total, mmf(1.4)); ctx.clip();
+          ctx.fillStyle = C_BAND; ctx.fillRect(x, topS, colW, secHeadH);
+          ctx.restore();
+          roundedRectPath(ctx, x, topS, colW, total, mmf(1.4));
+          ctx.strokeStyle = C_BORDER; ctx.lineWidth = Math.max(1, mmf(0.3)); ctx.stroke();
+          ctx.strokeStyle = C_BORDER;
+          ctx.beginPath(); ctx.moveTo(x, topS + secHeadH); ctx.lineTo(x + colW, topS + secHeadH); ctx.stroke();
+          setFont(ctx, 700, 9.8); ctx.fillStyle = C_HEAD;
+          ctx.fillText(sec.title, x + mmf(2.2), topS + (secHeadH - ptPx(9.8) * 1.45) / 2 + (ptPx(9.8) * 0.45) / 2);
+          var iy = topS + secHeadH + mmf(1.2);
+          var boxSize = ptPx(itemPt) * 0.98;
+          laid.forEach(function (l) {
+            var boxX = x + secPadX, boxY = iy + (itemLh - boxSize) / 2;
+            ctx.save();
+            ctx.strokeStyle = C_INK; ctx.lineWidth = Math.max(1, mmf(0.3));
+            ctx.strokeRect(boxX, boxY, boxSize, boxSize);
+            if (l.item.checked) {
+              ctx.beginPath();
+              ctx.lineWidth = Math.max(1.4, mmf(0.5)); ctx.lineCap = "round"; ctx.lineJoin = "round";
+              ctx.moveTo(boxX + boxSize * 0.18, boxY + boxSize * 0.54);
+              ctx.lineTo(boxX + boxSize * 0.42, boxY + boxSize * 0.78);
+              ctx.lineTo(boxX + boxSize * 0.85, boxY + boxSize * 0.2);
+              ctx.stroke();
+            }
+            ctx.restore();
+            setFont(ctx, l.item.checked ? 600 : 400, itemPt); ctx.fillStyle = C_INK;
+            var textX = x + secPadX + mmf(4.8);
+            l.lines.forEach(function (line, i) { ctx.fillText(line, textX, iy + i * itemLh + (itemLh - ptPx(itemPt)) / 2); });
+            var detailTop = iy + l.lines.length * itemLh;
+            if (l.detailLines.length > 0) {
+              setFont(ctx, 600, itemPt);
+              l.detailLines.forEach(function (line, i) {
+                ctx.fillText(i === 0 ? "→ " + line : line, textX + (i === 0 ? 0 : arrowW), detailTop + i * itemLh + (itemLh - ptPx(itemPt)) / 2);
+              });
+            }
+            iy += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.7);
+          });
+          if (secIdx === 5) {
+            var wageTop = topS + secHeadH + bodyH;
+            ctx.strokeStyle = C_HAIR; ctx.lineWidth = Math.max(1, mmf(0.2));
+            ctx.beginPath(); ctx.moveTo(x, wageTop); ctx.lineTo(x + colW, wageTop); ctx.stroke();
+            setFont(ctx, 700, 9.5); ctx.fillStyle = C_INK;
+            ctx.fillText("時給　" + model.wageLabel, x + mmf(2.2), wageTop + mmf(1.2) + (ptPx(9.5) * 0.45) / 2);
+          }
+          return total;
+        }
+        var colTop = y, leftH = 0, rightH = 0;
+        [0, 1, 2].forEach(function (secIdx, i) { if (i > 0) leftH += mmf(1.6); leftH += drawSection(secIdx, 0, colTop + leftH); });
+        [3, 4, 5, 6].forEach(function (secIdx, i) { if (i > 0) rightH += mmf(1.6); rightH += drawSection(secIdx, colW + colGap, colTop + rightH); });
+        y = colTop + Math.max(leftH, rightH) + mmf(2.6);
+
+        /* 記入欄 */
+        var writePt = 9.8, writeLh = ptPx(writePt) * 1.45;
+        var wLabW = mmf(26), wPadX = mmf(2.2), wPadY = mmf(1);
+        var halfValW = (W - wLabW * 2) / 2;
+        var spanValW = W - wLabW;
+        var boxHeadH = ptPx(11) * 1.45 + mmf(2.2);
+        function textRowH(text, w) {
+          setFont(ctx, 400, writePt);
+          var lines = wrapLines(ctx, text, w - wPadX * 2);
+          return Math.max(1, lines.length) * writeLh + wPadY * 2;
+        }
+        function fieldRowH(value, w, inkMm) {
+          var info = fieldInfo(value, w - wPadX * 2, writePt, inkMm);
+          return Math.max(info.h, writeLh) + wPadY * 2;
+        }
+        function evalLayout(w) {
+          setFont(ctx, 400, writePt);
+          var slot = mmf(5.2), slotGap = mmf(1.4), groupGap = mmf(4.5);
+          var rowH = Math.max(slot, writeLh);
+          var placed = [], cx = 0, row = 0;
+          EVAL_ITEMS.forEach(function (item) {
+            var nameW = ctx.measureText(item).width;
+            var groupW = nameW + mmf(1.6) + EVAL_GRADES.length * slot + (EVAL_GRADES.length - 1) * slotGap;
+            if (cx > 0 && cx + groupW > w) { cx = 0; row += 1; }
+            placed.push({ item: item, x: cx, row: row });
+            cx += groupW + groupGap;
+          });
+          return { rows: placed, height: (row + 1) * rowH + writeLh };
+        }
+        var memoFieldInfo = fieldInfo(model.memo, spanValW - wPadX * 2, writePt, 30);
+        var reasonFieldInfo = fieldInfo(model.reason, spanValW - wPadX * 2, writePt, 20);
+        var memoInfoH = Math.max(mmf(30), memoFieldInfo.h);
+        var reasonInfoH = Math.max(mmf(20), reasonFieldInfo.h);
+        var evalW = spanValW - wPadX * 2;
+        var evalLay = evalLayout(evalW);
+        var rows = [
+          Math.max(textRowH(model.startLabel, halfValW), textRowH(model.commuteLabel, halfValW)),
+          textRowH(model.shiftLabel, spanValW),
+          Math.max(textRowH(model.storeAssignLabel, halfValW), textRowH(model.wageLabel, halfValW)),
+          textRowH(model.oneopLabel, spanValW),
+          memoInfoH + wPadY * 2,
+          evalLay.height + wPadY * 2,
+          Math.max(fieldRowH(model.verdict, halfValW, 7), fieldRowH(model.contact, halfValW, 7)),
+          reasonInfoH + wPadY * 2
+        ];
+        var boxTotal = boxHeadH + rows.reduce(function (a, b) { return a + b; }, 0);
+        var boxTop = y;
+        roundedRectPath(ctx, 0, boxTop, W, boxTotal, mmf(1.6));
+        ctx.fillStyle = C_PAPER; ctx.fill();
+        ctx.save();
+        roundedRectPath(ctx, 0, boxTop, W, boxTotal, mmf(1.6)); ctx.clip();
+        ctx.fillStyle = C_BAND; ctx.fillRect(0, boxTop, W, boxHeadH);
+        ctx.restore();
+        roundedRectPath(ctx, 0, boxTop, W, boxTotal, mmf(1.6));
+        ctx.strokeStyle = C_BORDER_DARK; ctx.lineWidth = Math.max(1.2, mmf(0.4)); ctx.stroke();
+        ctx.strokeStyle = C_BORDER_DARK;
+        ctx.beginPath(); ctx.moveTo(0, boxTop + boxHeadH); ctx.lineTo(W, boxTop + boxHeadH); ctx.stroke();
+        setFont(ctx, 700, 11); ctx.fillStyle = C_HEAD;
+        ctx.fillText("記 入 欄", mmf(2.6), boxTop + (boxHeadH - ptPx(11) * 1.45) / 2 + (ptPx(11) * 0.45) / 2);
+        function drawWriteText(text, x, top, w, rowH) {
+          setFont(ctx, 400, writePt); ctx.fillStyle = C_INK;
+          var lines = wrapLines(ctx, text, w - wPadX * 2);
+          var contentH = lines.length * writeLh;
+          lines.forEach(function (line, i) {
+            ctx.fillText(line, x + wPadX, top + (rowH - contentH) / 2 + i * writeLh + (writeLh - ptPx(writePt)) / 2);
+          });
+        }
+        function drawWriteField(value, x, top, w, rowH, inkMm) {
+          var info = fieldInfo(value, w - wPadX * 2, writePt, inkMm);
+          var contentTop = top + (rowH - Math.max(info.h, writeLh)) / 2;
+          if (info.ink) { drawInkStrokesPdf(ctx, value.strokes, x + wPadX, contentTop, w - wPadX * 2, mmf(inkMm)); return; }
+          setFont(ctx, 400, writePt); ctx.fillStyle = C_INK;
+          info.lines.forEach(function (line, i) {
+            ctx.fillText(line, x + wPadX, contentTop + i * writeLh + (writeLh - ptPx(writePt)) / 2);
+          });
+        }
+        var rowTops = [], ry = boxTop + boxHeadH;
+        rows.forEach(function (h) { rowTops.push(ry); ry += h; });
+        function rt(i) { return rowTops[i]; }
+        drawLabelCell("開始可能日・期間", 0, rt(0), wLabW, rows[0], writePt, C_LABBG);
+        drawWriteText(model.startLabel, wLabW, rt(0), halfValW, rows[0]);
+        drawLabelCell("通勤", wLabW + halfValW, rt(0), wLabW, rows[0], writePt, C_LABBG);
+        drawWriteText(model.commuteLabel, wLabW * 2 + halfValW, rt(0), halfValW, rows[0]);
+        drawLabelCell("希望シフト", 0, rt(1), wLabW, rows[1], writePt, C_LABBG);
+        drawWriteText(model.shiftLabel, wLabW, rt(1), spanValW, rows[1]);
+        drawLabelCell("希望店舗", 0, rt(2), wLabW, rows[2], writePt, C_LABBG);
+        drawWriteText(model.storeAssignLabel, wLabW, rt(2), halfValW, rows[2]);
+        drawLabelCell("適用時給", wLabW + halfValW, rt(2), wLabW, rows[2], writePt, C_LABBG);
+        drawWriteText(model.wageLabel, wLabW * 2 + halfValW, rt(2), halfValW, rows[2]);
+        drawLabelCell("ワンオペ相談", 0, rt(3), wLabW, rows[3], writePt, C_LABBG);
+        drawWriteText(model.oneopLabel, wLabW, rt(3), spanValW, rows[3]);
+        drawLabelCell("メモ", 0, rt(4), wLabW, rows[4], writePt, C_LABBG);
+        drawWriteField(model.memo, wLabW, rt(4), spanValW, rows[4], 30);
+        drawLabelCell("評価", 0, rt(5), wLabW, rows[5], writePt, C_LABBG);
+        {
+          var ex = wLabW + wPadX, ey = rt(5) + wPadY;
+          var slot = mmf(5.2), slotGap = mmf(1.4);
+          var evalRowH = Math.max(slot, writeLh);
+          evalLay.rows.forEach(function (placed) {
+            var itemTop = ey + placed.row * evalRowH;
+            setFont(ctx, 400, writePt); ctx.fillStyle = C_INK;
+            ctx.fillText(placed.item, ex + placed.x, itemTop + (evalRowH - ptPx(writePt)) / 2);
+            var nameW = ctx.measureText(placed.item).width;
+            var gx = ex + placed.x + nameW + mmf(1.6);
+            EVAL_GRADES.forEach(function (g) {
+              var selected = model.evals[placed.item] === g;
+              ctx.save();
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              if (selected) {
+                setFont(ctx, 700, writePt); ctx.fillStyle = C_INK;
+                ctx.beginPath();
+                ctx.arc(gx + slot / 2, itemTop + evalRowH / 2, slot / 2, 0, Math.PI * 2);
+                ctx.strokeStyle = C_INK; ctx.lineWidth = Math.max(1.2, mmf(0.4)); ctx.stroke();
+              } else {
+                setFont(ctx, 400, writePt); ctx.fillStyle = C_DIM;
+              }
+              ctx.fillText(g, gx + slot / 2, itemTop + evalRowH / 2);
+              ctx.restore();
+              gx += slot + slotGap;
+            });
+          });
+          setFont(ctx, 400, writePt); ctx.fillStyle = C_INK;
+          ctx.fillText("（E：とてもよい／A：普通／P：ダメ）", ex, ey + evalLay.height - writeLh + (writeLh - ptPx(writePt)) / 2);
+        }
+        drawLabelCell("判定", 0, rt(6), wLabW, rows[6], writePt, C_LABBG);
+        drawWriteField(model.verdict, wLabW, rt(6), halfValW, rows[6], 7);
+        drawLabelCell("結果連絡", wLabW + halfValW, rt(6), wLabW, rows[6], writePt, C_LABBG);
+        drawWriteField(model.contact, wLabW * 2 + halfValW, rt(6), halfValW, rows[6], 7);
+        drawLabelCell("判定理由・引き継ぎ", 0, rt(7), wLabW, rows[7], writePt, C_LABBG);
+        drawWriteField(model.reason, wLabW, rt(7), spanValW, rows[7], 20);
+        ctx.strokeStyle = C_HAIR; ctx.lineWidth = Math.max(1, mmf(0.2));
+        for (var i2 = 0; i2 < rows.length - 1; i2++) {
+          var edge = rt(i2) + rows[i2];
+          ctx.beginPath(); ctx.moveTo(0, edge); ctx.lineTo(W, edge); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.moveTo(wLabW, boxTop + boxHeadH); ctx.lineTo(wLabW, boxTop + boxTotal); ctx.stroke();
+        [0, 2, 6].forEach(function (i3) {
+          var t3 = rt(i3), h3 = rows[i3];
+          ctx.beginPath(); ctx.moveTo(wLabW + halfValW, t3); ctx.lineTo(wLabW + halfValW, t3 + h3); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(wLabW * 2 + halfValW, t3); ctx.lineTo(wLabW * 2 + halfValW, t3 + h3); ctx.stroke();
+        });
+        return boxTop + boxTotal;
+      }
+
+      var totalH = drawAll(sctx);
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(W);
+      canvas.height = Math.ceil(totalH);
+      var ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("PDFの準備ができていません");
+      ctx.fillStyle = C_PAPER;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawAll(ctx);
+      return canvas;
+    }
+</script>
+    <script>
+    "use strict";
+    /* ================= app ================= */
+    var appEl = document.getElementById("app");
+    var printSheetEl = document.getElementById("printSheet");
+    var view = { kind: "list" };
+    var E = null; /* editor state */
+    var listState = { deleteTarget: null, error: null };
+    var activePads = [];
+
+    function destroyPads() {
+      activePads.forEach(function (p) { p.destroy(); });
+      activePads = [];
+    }
+
+    /* ---------- install (home screen / app-like) ---------- */
+    var deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (view.kind === "list") renderList();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      if (view.kind === "list") renderList();
+    });
+    if (window.matchMedia) {
+      var standaloneMQ = window.matchMedia("(display-mode: standalone)");
+      var onStandaloneChange = function () { if (view.kind === "list") renderList(); };
+      if (typeof standaloneMQ.addEventListener === "function") standaloneMQ.addEventListener("change", onStandaloneChange);
+      else if (typeof standaloneMQ.addListener === "function") standaloneMQ.addListener(onStandaloneChange);
+    }
+    function isStandalone() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    }
+    function isIOSDevice() {
+      var ua = window.navigator.userAgent || "";
+      return /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    }
+    function isIOSSafari() {
+      var ua = window.navigator.userAgent || "";
+      return isIOSDevice() && /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+    }
+    var SHARE_ICON_SVG = '<span class="share-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 6.5 12 2.5l4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 5 22h14a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 19 11h-1"/></svg></span>';
+    function installCardHTML() {
+      var head =
+        '<div class="install-head"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAVGUlEQVR4nO2deZRcVZnAf/e+V1XdXV29ZOt0lk5CAlkMWRiQZWA0gw7HQQRi0AFGXHDDGeWM4z7qjI5yHJfjHHU8jqDoDIwOHkWOo3BkHMQFBcMWAVnCmpA96XR1V3VX1Xv3mz9edTCQ7iZJLa/yvt85nXPSqVS9qvp+d3v3fp+5femJgqIkFNvsC1CUZqICKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqi8Zt9AccyYkxNnseI5i6rFypAHRBjMCL4lYCjVUCA0PcOPKdSW1SAGiPG4FcCnO8xOKuHwLNHLIEAfujo3jeMVwkIUr5KUGNUgBoyHvx7587gqVNXkFo0j3RbOyIOc5gaCIIxlvLYKE88uZWFdz7E9Gf3qAQ1RgWoEWIMqXKFncf18/QFL2PVipXM6u7Fsx5RW364/UD0f0IXsmvZIJsW9BP+8Hb6nthOJZ1SCWqEClAjrHOUsm08c+ZqTlm1lpk9vZQqFSphcFTPa4xh3oxZZFatZeOe/fTsHMQvVWo2wU46ugxaA8Qa/CBk17yZdC9ZxIyuHkZLJSAK4KP5ARgtlZjR1UP3kkXsmjcTPwgRqwLUgub3AMZgrIFWbtGswQRCqbOdXC4HhgPBWwuMMWAgl8tR6GzHeD7G9zCuhYdBIogTaPJQrnkCGIOxFleuEI6N4ioh0bi39RBrMaMl3EhfXYcmYgxupEBl9x7K7RmMc3V7rfpisCkP29aOTacQ55omQlMEMJ6Hq1QI9g+R6e8j96cvpWvNSzD+kU4Ym4sg+KHH4NgeRkfHwNRhZGks4egY0152OovOOY/ACw97Zan5RN+tBCH5+x5keNODlLbvxMt1YlMpJAwbfkUNF8B4HsHwCKmeLhb87dvof935ZGbPAVK0WuA/Rwh4PPmbn1B49DGMrb0Axlrc6Bi9f3Ya807/ywOv2ZoIUKG0Yxvbb7iJrdf8B5X9efxcZ8MlaKgAxvMIRwrkTlzKss9dReeKVUABcYWoC2zNERDOOazNEhZH6zuXMYawOIoEozhXwNZBtIZgAGPIzJ7JwvdcyYxXrOPh93+EkQcexevMNlSChglgrCUsFGlfNMCa716Ln+tBgj3RhK5Vv8gqxhmM9bFe/Vtk63kY38c4r+U/N6SChHvoXLGcNd+9lrvPu5jRp7bgdbRH84IG0JhP0IA4h0mnWPGlT1WDP4/xU629+vM8wjCs6erP8zHGEDZhnFw3jMH4KSTI4+d6WPGlT2HGJ8UNCouGCGA8jyA/TP9F55FbdVo1+Ju/AltbhJ6eHoaH84AgNVzViJ5LGB7O09PTQ8uOFSfA+D4S5MmtOo3+i84jyA9jGtCbQqN6gNBhMxn6Lz4fpFyfVZImErX6JZYuP5FypcLOnTvoyGaBKHiP5gegI5tl584dlCsVli4/ESjVtadpCsaClOm/+HxsJgNhY4ZA9W+GrSEcK9O+aIDs4sXAWHTjayrkwB+xxwDOVejo6OLsV57Dj2/6AatXr6W/fw7W96tr3EewF8gYXBjy9JNPcP/993Lu+evp6OjCuSLW2KbfRHrxmCnffhQTY2QXL6Z90QCjT23BtqWhzjf76i6AMQYpl2lfMBfb3o24wpSTNwlDjOdXL681vuTI6QrLVpxMW7aTn/30Zh594nHSqdQRD4eMMZQrFTKZDK+95DIWLlgGjGFtupaXXmcMECJhMPmwxhjEhdj2btoXzKX46OOY9gxS5++/cQPxF2VytBRqvF7E7SfID1VlaQ0JAET2s7BvNm98/aVs3fIM5VIpat0O9y0YECekMxnmzR/AT6epDO1osaGPQZzD7+rEeL0gQ9WeYIr30MAtHvGZiYoAFkyKp7/6b+y88X8IBofAs60U/wDR/n9jSafTRx2wIsK2cvnAc7YUBggdfm83fRe+mgXvuhykArjYrP7FRgARMCbNY/90FU9/6Rr8nq6oy2yx4H8OoVyjMXokUTwC5rAxUN43yGMfvYryrl0c/48fQWQsLvEfDwEkdBgvS/7eu9jy9evI9PdFuwVbZpJ3aGLyHTcdm0rh9bez5evX0Xf+X9C19qVIWMB4ze/RYiFANPxJM3jH3YhEN0GkQctgSv0REYzvIeIYvONuutaeCTLS7MsC4nYgRpq/P1ypIzH8fuMlgKI0GBVASTQqgJJoVAAl0agASqJRAZREowIoiUYFUBKNCqAkGhVASTTxEiAuWwSV+hGz7zhWAkgQ6BbKYxlT/Y5jRIwEENrm9oGY1jv4oUyJMRbERN9xjA55xGI7tPEsSIHpZ6+jY+E8xrbtxO/uAtEt0ccExlIZytOxcB7Tz14HEo+zABATAaID0RVSvTNYefUX+f1b/46xp7dW24n4tBbKkRCl8G1bMI+VV3+RVO8MxBVjk9UuHgIQpU5EiuROXMUpt/w3e//3Nsa27YgSaKkDrUl1zN82ZzbTX7GOVO8MkPgEP8RIACBKjuSKpHq7mX3RJcRqiqIcBQ4ogitCjIIf4iYARB+QBIjbry3/sYKp9vAxC36IowAQJU1tUG5IJdnET0lFaSAqgJJoVAAl0agASqJRAZREowIoiUYFUBKNCqAkGhVASTQqgJJoYrkVQpybvEyOAWM9PT2mHDXxE0AEY9vBtk3yoBAoEO0yVAuUIydeAoiAaaO4+RF23/J/1V+OB7hEuwnDkLb5c5l57jlY3wPCSQ5aj1eZSbYkrVVYr7HERoCoTFIn+++8g/suuYKwUCAK3GrlSBtVHAwLRYznM+fS9az4yheAcJJEAx7GpIl6iiRS/fwokfRGYCJiI0CEYeu138EVi2Rmz0SCsPpri5TLpKb1MufSi3n2W//Jzht/wsC73khu5dpD1JsSwKNcGmPjHT9gaHAvnue1fM2xF4/BGHAuZMXqMxg4bhUiZe0JDkF8BDAADlcoYnw/Cn4ZL5oNlaE8J3z6E8zesJ5Z553Lxlevj8qo8sJzA84J1rbx6IM/557f3Eo214MLw0a/o+ZiLEFQZs+ubbz+zUtIpcd7QpXgj4mPAONYG1WXDwKC4RFSvb1U9u5j4J1vZfaG9QAM3fU7yrt3YdsyHOrYWNTQBUybOY/Orl7CIIhdQqZDE81XTC2C1BisMfTPW4TnZ6p1hlvhM2gssRPAWEslP0xu4QADV7yDJz7zeXrPPIMlH/8HAPL3beKRD38M66cmHNJEeYVKzJl/Ahve+H4KI0NY2wIFt01UUTEMKkcfrFHhZWb1D1RPIupiwKGImQAGVynTcdxCVn7tK3SuWE77/Pl0n/InkRh79/LAO/4meqjvT1FxMJoA+h7kOrMt0QOICKlUhnRbH1CrDGpldOgzMbETQEJHevp0OpYsRpyjb/35UdHsMOTBd11Jadt2Uj3duKH8hEEtIhiTZvf2R3jo7p9We4S4N/9U8yOFLD/plczsX4ZI6ah7As2yNzkx+3RCbCrN/o13c99fvYFwpFpM2Rie+OwX2PvzX+B3d0V3ihnPMzl5gBhjMNZgrMWYGP9U5z7P/c7U5HmVyYlPDyACpMjMnYVNpRm6+x5+/5Z3MHDF2xn5w8NsveZa0jOmA4Irl7GpFJn+PuCF4+Xo7xVm9p9Ax1ndVCpH35I2gvEhULbr0O9LqT2xESBKnlpi4IrLyd/9AIVHH2ffr+5g7223gwheZycuKIAINuWz4Mq307FoGeJGJsk0VqkGU4sMgTBE4/UKOmZvDLERAGtASrQPDHDyzdcxtPH+SIpqKyguBMyBVHvti5ZGSVYnTbZkEKk05PJribb8jSM+AkAU7FLCeD49p57JC1vB8aW8ANzIi8o0psGkTEa8BICqBA5xI5M+JI5p9pTWI34CQDU1orbcSv3RZlRJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJJpbboSWcLOEtUQZpY/RMgHLUxFIA43UTnY091DleIbrsMkjpReb7aYXzwBOh5yLqSbwEEACPHT+4gV033RKdEz7we8BaJAhoH5jL/Le/ifYFA5NLUM2OFr3NVpVANK1hHYmNAFF69C52fP8Gfv/W9+LnOqMAHs/+Vg1+xFEZzDO08X5OuvE6bLuPEXcICQRMCqhQGhtuyRw5IoLvp/D8dqIMbypBrYmNAOPZoXfddAt+LkuqpwsJXTTe9zyCQoHcyhUs/sgHefqrX2Pw9l8x8uAmuk85EwmHDzpCGWWGSzE0uJPbbv4vioU81npTpFKMGeOp/Q2c/vILWLB4dU0yxSkHEx8BgKjVNuAEcS7KAGcMUo5avxM+/Qm61q6ha80q7jj95bjyofPnRAJkeGrz/Wx58g/kuqdV06O3UvAI1noUC8M8eN8vWbB4bbMv6JgkZgJEGGtxpVI0LPJ9wpECy//1c3StXQPAE5/9AqVt27DpidKjG6DEwiWrefLRBygW8lFRvSbPAw4r7Xm1B2jryPKSNWeR3Co39SV2AhjPozw4SN955zL/irfx4DvfTf+bL6P/dRsA2H7D99n6jW/j53LVZFmHeI5qasTu3n4uuPTvqVSKWGuaEv9SvR4RhwunzmV60P89aA6gw596EDMBLGGxSO/pp7HyG/+O197GST/8Hm1z+oFqbYAPfRS/K0dQHJ3iuTzKpSGefPi3BEG1PFAzOoBqzv+FJ5xMNjebqMLl4SBa3qiOxEwAwaR8yrv3MPbMM2SXnkD2+CUAlKu1AYwBvOpwZsL06A5j2tj+zF08s/leMm1Z3AS9Rb2x1lIpj1Epj7Hm9NfiXBD1Ri8ao8FfR2InABjGnn2W+y65jFXfuobciSsBeOR9H6b07Db83h6MSDRRniA9+vgQaPqsRfTOeJwwDJraA6TbsvQPLP+ja9OAjgvxEUCiO7zdJ69i149upbx3H5ve8Bb6Xnshxcc2s+dnt+Fns7hSibBQJD1zOtnjjwcZw7ygRY3yh3Z293HSWRuisXezBEAwxlbH8YG25jEjNgIYa0GKzLv8MkrbdrH3tl8jzrHtuusxKZ/2+XOQaqWYjoXzOe4D7yE9sx9xE2WIjnoBa32sTTX67TwPAam0RJmmpBEbAaLgCPA7O1j6L1cRDO+Mfu151fsC1fToLiTV3Q0mCzI8ZXr0qNmPwQ0wDf5YEh8BgGjJJEDcMH6ue+LHECBufG1fUY6cmAnAc5mhZbIqiUaDX6kJ8RNgHB0yKA2g9bZIKkoNUQGURKMCKIlGBVASjQqgJBoVQEk0KoCSaFQAJdGoAEqiUQGURKMCKIlGBVASjQqgJJr47gadNIub0WO1Sk2InwAiiBOMN9ExxvEDMaGeCVCOmpgJIGB8jNdGWNxzIDfmQY9wDr+zE2NzICMwRdJbkZgciWwSrZgUuJHER4BqVoigUGTzP3+CnTfe/IKHGGOQMCAzt5/jP/4Bpp/955MciocoI0MKSHJPUSbJDcBUxEYAcQ7jdbD1mq+x5evXsei978TPdUVHI6unw0QE47Wz+8c/4aF3f5BTf/kj0tOmT5BxQYA0+f07GBkejLJDJ4lqbYRZ/QPVrBitlhy4McRGgCiAHft+/mtmnH0WSz72j7xwDOQAy/SXncRv122guHkz6VPnImH5eenRo8xw27Y8zK03XUvY1LxATcIYwqDMcUtXs+5Vl2GM0VOmhyA+AlQxqWjyK2EZCYcOmuhGRTQ6caUyxvcw9tCVX6LGz2ff7q3k8/vo7OwmdC5h7Z/FibB965OEQYlUOk3UgCTrU5iK2AkwvvxpPBtNiP94fG8MxvOrrfnEk9so9+YYx7/kVPJDg+SH9uJZH4l5F2CIhnkyXtrpiAt6RK29cyErVp9BKt2hCXYnIH4C1AQDhGQyOc5Yt6FaR6wVVkPGCwCmgcNLpX5oxhODaWr1iYinAFO1fFP8e1QhxmdkaBsP3XsrLgyj8W+cO4Bqg+95PsvWnE1ndx+1kQAN/kmIpQDGjy5L3MFVUaKSSVHVmMkntQKk2LvrKfL7tpPOZBGJf4UVYyzlUoF9u58m1zMfEU2mW2/iJ4AxBPlhwGD9g9MjGuuANEF+GAmCg1Z+Dn4KC5SZs2Alo4U8QXkMY23cO4DoJl+6jTkLVgJlvYnVAOIjgAAY+i++kE1vupKNr3oNXjaHSHhg+U4EjJdi6Hf30L12FZ0rTkSkeIj06ACOVLqDZWvOId5jn+cTzV+0JlhjiI0AxrMgI8y+8DwAtn/nhyBhdQhQXRmyFlceZfaGV7Pg3W/DtrdNUS3eIdKcyjBHgw57GkdsBACq872Q2etfx+z1F03yQAuUpgj+6lNqMCmTEC8Bqkg4NHlgi0SBPWltAEWZmlgKYLyE7dtRmoY2oUqiUQGURKMCKIlGBVASTcMEiHZ16pKkMhVmisqftaUxr2QtQaGIhGWt/aVMjDFIWCYoFBu2xF33VxEn2LY2Co9sprJvB8akj2Kfu3LMIoIxaSr7dlB4ZDO2rQ1x9Y8Ta4gGJnX7EcFL+ZR372XwF3cC7Uio+1yUg4liop3BX9xJefdevJSPEalvbAJ+2IjWWBykUjx19fX0XfCa6HDK+KknRRGJYiIs8NTV10MqRSCuISMFf2upVPcXidL9WMp33YP36c9y8sc/iQv2YT2rEiQdEVzosP40Nn7y4zx01z2ke7uRwmhD1kwa0wMABCFeV45NX/4mueMWsvSv3wIUcEG0V183rSULEUGcw/ptWD/LI9d9k01f/iZ+V44gqO7gbUBomm8PLGncjLS6tbk8NMyKyy/lpA+9j7YZ/URH/0o8lwZFJ8nHJuPfrQEygM/Ynu3c85nP89A3rifdnePA2dBGXVFDBYAos4MxlIby5ObPYfFFFzJ33RlMW74kOhOgHPNI6Nj3h808e9sdPP69Gxneso1Md1eUDaPBK4SNF2D8hT2PsFSiMlLAy2RonzUjugEiovfLjlWEaK3fOUZ37SEslUh1ZvEyGSRszsGlpm2HljDEplK0zZgGTijvH6omstXoP7aJznKksh2kclkkdE0Lfmj2eQARpDrhMb6voZ8gxLlYHHuOz4EYvTusNAGddSqJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCQaFUBJNCqAkmhUACXRqABKolEBlESjAiiJRgVQEo0KoCSa/we3FY1JHu7VOwAAAABJRU5ErkJggg==" alt="" width="52" height="52">' +
+        '<div><div class="t1">アプリとして使う</div>' +
+        '<div class="t2">ホーム画面にアイコンを置くと、ブックマークと違ってブラウザのバーがない全画面で、そのまま開けます。</div></div></div>';
+      if (isStandalone()) {
+        return '<div class="install-card"><div class="install-done"><span class="ok" aria-hidden="true">✓</span>' +
+          "<div><b>アプリとして開いています。</b><br>次回からは、ホーム画面の「面接シート」アイコンからそのまま開けます。</div></div></div>";
+      }
+      var h = '<div class="install-card">' + head;
+      if (deferredInstallPrompt) {
+        h += '<button type="button" class="install-btn" data-act="install-app">アプリをインストール</button>';
+        h += '<p class="install-note">ボタンを押して「インストール」を選ぶと、ホーム画面（アプリ一覧）に「面接シート」のアイコンができます。</p>';
+      } else if (isIOSDevice()) {
+        if (!isIOSSafari()) {
+          h += '<p class="install-note" style="font-weight:700;color:var(--red)">いま開いているアプリの中には追加できません。先にこのページを Safari で開いてから、下の手順を行ってください（画面のメニューから「Safariで開く」を選べます）。</p>';
+        }
+        h += '<ol class="install-steps">' +
+          "<li><span>画面の共有ボタン " + SHARE_ICON_SVG + " をタップします（iPadでは画面の上のほうにあります）。</span></li>" +
+          "<li><span>出てきた一覧を少し下へ送り、「ホーム画面に追加」をタップします。</span></li>" +
+          "<li><span>名前が「面接シート」になっているのを確認して、右上の「追加」をタップします。</span></li>" +
+          "</ol>" +
+          '<p class="install-note">ホーム画面に赤いアイコンができます。次回からはそのアイコンから開いてください。</p>';
+      } else {
+        h += '<ol class="install-steps">' +
+          "<li><span>ブラウザのメニュー（右上の「⋮」や「…」）を開きます。</span></li>" +
+          "<li><span>「アプリをインストール」または「ホーム画面に追加」を選びます。</span></li>" +
+          "<li><span>名前が「面接シート」になっているのを確認して、「追加」または「インストール」をタップします。</span></li>" +
+          "</ol>" +
+          '<p class="install-note">ホーム画面に赤いアイコンができます。次回からはそのアイコンから開いてください。</p>';
+      }
+      h += "</div>";
+      return h;
+    }
+
+    /* ---------- list view ---------- */
+    function formatUpdated(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+    function renderList() {
+      destroyPads();
+      E = null;
+      var sheets = listSheets();
+      var h = '<div class="list-wrap">';
+      h += installCardHTML();
+      h += '<button type="button" class="new-btn" data-act="new">＋ 新しい面接</button>';
+      h += "<h2>保存した面接シート</h2>";
+      if (listState.error) h += '<p class="err-msg" role="alert">' + esc(listState.error) + "</p>";
+      if (sheets.length === 0) {
+        h += '<p class="empty-msg">まだ保存したシートはありません。「新しい面接」から始められます。</p>';
+      } else {
+        h += '<ul class="sheet-list">';
+        sheets.forEach(function (s) {
+          h += '<li><button type="button" class="open-btn" data-act="open" data-id="' + s.id + '" aria-label="面接シートを開く：' + esc(s.label) + '">';
+          h += '<span class="lab">' + esc(s.label) + '</span><span class="sub">最終保存 ' + formatUpdated(s.updatedAt) + "</span></button>";
+          if (listState.deleteTarget === s.id) {
+            h += '<span class="del-confirm"><button type="button" class="btn btn-red" data-act="del-yes" data-id="' + s.id + '">削除する</button>' +
+                 '<button type="button" class="btn" data-act="del-no">戻す</button></span>';
+          } else {
+            h += '<button type="button" class="del-btn" data-act="del-ask" data-id="' + s.id + '" aria-label="面接シートを削除：' + esc(s.label) + '">✕</button>';
+          }
+          h += "</li>";
+        });
+        h += "</ul>";
+      }
+      h += '<div class="howto"><b>保存について</b><br>保存はこの端末のこのブラウザの中だけです。別の端末・別のブラウザでは同じ保存分は見られません。大事なシートは「PDFを作る」からPDFにして残してください。ホーム画面のアイコンから開いた場合も、保存先は同じこのブラウザの中です。</div>';
+      h += "</div>";
+      appEl.innerHTML = h;
+    }
+
+    /* ---------- editor state helpers ---------- */
+    function openEditor(id, data) {
+      view = { kind: "edit" };
+      E = {
+        id: id, data: data, dirty: false, savedAt: null, saveError: null,
+        ink: loadInkSettings(), showPreview: false,
+        pdfBusy: false, pdfNote: null, pdfFile: null, confirmBack: false,
+        calOpen: { interview: false, start: false },
+        calCursor: { interview: null, start: null }
+      };
+      renderEditor(false);
+    }
+    function markDirty() {
+      if (!E) return;
+      E.dirty = true;
+      E.savedAt = null;
+      dropPdf();
+      var st = document.getElementById("saveStatus");
+      if (st) st.textContent = "未保存の変更があります";
+    }
+    function dropPdf() {
+      if (!E) return;
+      if (E.pdfFile) { URL.revokeObjectURL(E.pdfFile.url); E.pdfFile = null; }
+      E.pdfNote = null;
+      renderPdfBar();
+    }
+    function update(mutator, rerender) {
+      if (!E) return;
+      mutator(E.data);
+      markDirty();
+      if (rerender !== false) renderEditor(true);
+    }
+    function fieldVal(key) { return (E && E.data.fields[key]) || emptyField(); }
+
+    /* ---------- field HTML ---------- */
+    function modeRowHTML(target, mode, big) {
+      var cls = big ? "mode-btn big" : "mode-btn";
+      return '<div class="mode-row no-print">' +
+        '<button type="button" class="' + cls + (mode === "text" ? " on" : "") + '" data-act="mode" data-target="' + target + '" data-mode="text" aria-pressed="' + (mode === "text") + '">テキスト</button>' +
+        '<button type="button" class="' + cls + (mode === "pen" ? " on" : "") + '" data-act="mode" data-target="' + target + '" data-mode="pen" aria-pressed="' + (mode === "pen") + '">手書き</button>' +
+        "</div>";
+    }
+    function shortFieldHTML(key, label) {
+      var v = fieldVal(key);
+      var target = "field:" + key;
+      var h = "<div>";
+      if (v.mode === "text") {
+        h += '<input class="txt-in" data-bind="' + target + '" aria-label="' + esc(label) + '" value="' + esc(v.text) + '">';
+      } else {
+        h += '<div class="ink-slot" data-pad="' + target + '" data-height="110" data-label="' + esc(label) + '"></div>';
+      }
+      h += modeRowHTML(target, v.mode, false);
+      h += "</div>";
+      return h;
+    }
+    function longFieldHTML(which, label, height, rows, ruled) {
+      var v = which === "memo" ? E.data.memo : E.data.reason;
+      var target = "long:" + which;
+      var h = "<div>";
+      if (v.mode === "text") {
+        h += '<textarea class="long-in' + (ruled ? " ruled" : "") + '" data-bind="' + target + '" aria-label="' + esc(label) + '" rows="' + rows + '" placeholder="' + esc(label) + 'を入力">' + esc(v.text) + "</textarea>";
+      } else {
+        h += '<div class="ink-slot" data-pad="' + target + '" data-height="' + height + '" data-label="' + esc(label) + '"' + (ruled ? ' data-ruled="1"' : "") + "></div>";
+      }
+      h += modeRowHTML(target, v.mode, true);
+      h += "</div>";
+      return h;
+    }
+    function getFieldByTarget(target) {
+      var parts = target.split(":");
+      if (parts[0] === "field") return E.data.fields[parts[1]];
+      if (parts[0] === "long") return parts[1] === "memo" ? E.data.memo : E.data.reason;
+      return null;
+    }
+    function setFieldByTarget(target, next) {
+      var parts = target.split(":");
+      if (parts[0] === "field") E.data.fields[parts[1]] = next;
+      else if (parts[0] === "long") { if (parts[1] === "memo") E.data.memo = next; else E.data.reason = next; }
+    }
+
+    /* ---------- calendar ---------- */
+    function calCursorFor(which, selectedISO) {
+      if (E.calCursor[which]) return E.calCursor[which];
+      var base = selectedISO ? parseISODate(selectedISO) : null;
+      var today = new Date();
+      var c = { y: base ? base.getFullYear() : today.getFullYear(), m: base ? base.getMonth() : today.getMonth() };
+      E.calCursor[which] = c;
+      return c;
+    }
+    function miniCalendarHTML(which, selectedList, label) {
+      var cursor = calCursorFor(which, selectedList[0]);
+      var firstDow = new Date(cursor.y, cursor.m, 1).getDay();
+      var daysInMonth = new Date(cursor.y, cursor.m + 1, 0).getDate();
+      var h = '<div class="cal no-print"><div class="cal-head">';
+      h += '<button type="button" class="cal-nav" data-act="cal-nav" data-which="' + which + '" data-dir="-1" aria-label="' + esc(label) + '：前の月">←</button>';
+      h += "<b>" + cursor.y + "年 " + (cursor.m + 1) + "月</b>";
+      h += '<button type="button" class="cal-nav" data-act="cal-nav" data-which="' + which + '" data-dir="1" aria-label="' + esc(label) + '：次の月">→</button>';
+      h += '</div><div class="cal-grid">';
+      WEEKDAYS.forEach(function (w) { h += '<span class="cal-dow">' + w + "</span>"; });
+      h += "</div>";
+      var cells = [];
+      var i;
+      for (i = 0; i < firstDow; i++) cells.push(null);
+      for (i = 1; i <= daysInMonth; i++) cells.push(i);
+      h += '<div class="cal-grid">';
+      cells.forEach(function (day) {
+        if (day == null) { h += "<span></span>"; return; }
+        var iso = toISODate(cursor.y, cursor.m, day);
+        var active = selectedList.indexOf(iso) >= 0;
+        var dow = new Date(cursor.y, cursor.m, day).getDay();
+        h += '<button type="button" class="cal-day' + (active ? " on" : "") + '" data-act="cal-day" data-which="' + which + '" data-iso="' + iso + '" aria-pressed="' + active + '" aria-label="' + esc(label) + "：" + cursor.y + "年" + (cursor.m + 1) + "月" + day + "日（" + WEEKDAYS[dow] + '）">' + day + "</button>";
+      });
+      h += "</div></div>";
+      return h;
+    }
+    function interviewDateHTML() {
+      var value = E.data.interviewDate;
+      var d = value ? parseISODate(value) : null;
+      var h = '<div class="chips" style="gap:8px">';
+      h += '<span class="date-badge">' + (d ? d.getFullYear() + "年 " + (d.getMonth() + 1) + "月 " + d.getDate() + "日（" + (WEEKDAYS[d.getDay()] || "") + "）" : "＿＿年 ＿月 ＿日（＿）") + "</span>";
+      h += '<button type="button" class="cal-btn" data-act="cal-toggle" data-which="interview" aria-expanded="' + E.calOpen.interview + '">カレンダー</button>';
+      if (value) h += '<button type="button" class="clear-btn" data-act="cal-clear" data-which="interview">消す</button>';
+      h += "</div>";
+      if (E.calOpen.interview) h += miniCalendarHTML("interview", value ? [value] : [], "面接日");
+      return h;
+    }
+    function startDateHTML() {
+      var value = E.data.startDate;
+      var d = value ? parseISODate(value) : null;
+      var h = '<div class="chips" style="gap:8px"><span style="font-size:14px;color:var(--inkdim)">勤務開始日</span>';
+      h += '<span class="date-badge">' + (d ? (d.getMonth() + 1) : "＿") + " ／ " + (d ? d.getDate() : "＿") + " （ " + (d ? (WEEKDAYS[d.getDay()] || "") : "＿") + " ）</span>";
+      h += '<button type="button" class="cal-btn" data-act="cal-toggle" data-which="start" aria-expanded="' + E.calOpen.start + '">カレンダー</button>';
+      if (value) h += '<button type="button" class="clear-btn" data-act="cal-clear" data-which="start">消す</button>';
+      h += "</div>";
+      if (E.calOpen.start) h += miniCalendarHTML("start", value ? [value] : [], "勤務開始日");
+      return h;
+    }
+
+    /* ---------- choices & extras ---------- */
+    function chipHTML(act, attrs, label, active, big, disabled) {
+      return '<button type="button" class="chip' + (big ? " big" : "") + (active ? " on" : "") + '" data-act="' + act + '" ' + attrs + ' aria-pressed="' + active + '"' + (disabled ? " disabled" : "") + ">" + esc(label) + "</button>";
+    }
+    function selectedFor(def) {
+      if (def.key === "weekend") return E.data.weekend ? [E.data.weekend] : [];
+      return E.data.choices[def.key] || [];
+    }
+    function choicesHTML(def) {
+      var selected = selectedFor(def);
+      var h = '<div class="choice-group"><div class="chips">';
+      if (def.label) h += '<span class="chip-lab">' + esc(def.label) + "：</span>";
+      def.options.forEach(function (opt) {
+        h += chipHTML("choice", 'data-key="' + def.key + '" data-opt="' + esc(opt) + '"', opt, selected.indexOf(opt) >= 0, false, false);
+      });
+      h += "</div>";
+      if (def.noteKey && selected.indexOf("その他") >= 0) {
+        h += '<input class="txt-in narrow" data-bind="note:' + def.noteKey + '" aria-label="その他の内容" placeholder="' + esc(def.notePlaceholder || "その他の内容") + '" value="' + esc(E.data.choiceNotes[def.noteKey] || "") + '">';
+      }
+      h += "</div>";
+      return h;
+    }
+    function storeChipsHTML(act, selectedList, labelPrefix, disabledStore) {
+      var h = '<div class="chips"><span class="chip-lab">' + esc(labelPrefix) + "：</span>";
+      STORES.forEach(function (s) {
+        h += chipHTML(act, 'data-store="' + esc(s) + '"', s, selectedList.indexOf(s) >= 0, false, s === disabledStore);
+      });
+      h += "</div>";
+      return h;
+    }
+    function extraHTML(extra) {
+      var d = E.data;
+      if (extra === "startDate") return '<div style="margin-top:6px">' + startDateHTML() + "</div>";
+      if (extra === "trainingStores") {
+        return '<div style="margin-top:6px">' + storeChipsHTML("training", d.trainingStores, "研修に行ける店舗", null) + "</div>";
+      }
+      if (extra === "commute") {
+        var h = '<div style="margin-top:6px"><div class="chips"><span class="chip-lab">通勤方法：</span>';
+        ["徒歩", "電車", "バス"].forEach(function (mode) {
+          h += chipHTML("commute", 'data-mode="' + mode + '"', mode, d.commuteModes.indexOf(mode) >= 0, false, false);
+        });
+        if (d.commuteModes.length > 1) h += '<span class="chip-note">組み合わせ：' + esc(d.commuteModes.join(" ＋ ")) + "</span>";
+        h += "</div>";
+        h += '<input class="txt-in narrow" data-bind="commuteOther" aria-label="通勤方法：その他の手段" placeholder="その他の手段（自転車など）" value="' + esc(d.commuteOther) + '">';
+        h += "</div>";
+        return h;
+      }
+      if (extra === "storeAssignment") {
+        var h2 = '<div style="margin-top:6px;display:flex;flex-direction:column;gap:8px">';
+        h2 += storeChipsHTML("mainstore", d.mainStore ? [d.mainStore] : [], "メイン店舗", null);
+        h2 += '<div class="chips"><span class="chip-lab">他に行ける店舗：</span>';
+        STORES.forEach(function (s) {
+          var isMain = d.mainStore === s;
+          h2 += chipHTML("otherstore", 'data-store="' + esc(s) + '"', s, d.otherStores.indexOf(s) >= 0, false, isMain);
+        });
+        if (d.mainStore) h2 += '<span class="chip-note">メイン店舗は他から外れます</span>';
+        h2 += "</div>";
+        if (d.otherStores.length > 0) {
+          h2 += '<div class="chips" style="gap:16px">';
+          STORES.filter(function (s) { return d.otherStores.indexOf(s) >= 0; }).forEach(function (s) {
+            h2 += '<span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:14px;font-weight:500;color:var(--ink)">' + esc(s) + '：</span><span style="font-size:14px">週</span>' +
+              '<input type="number" class="num-in" data-bind="otherCount:' + esc(s) + '" aria-label="' + esc(s) + '：週の回数" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.otherStoreCounts[s] || "") + '"><span style="font-size:14px">回</span></span>';
+          });
+          h2 += "</div>";
+        }
+        h2 += "</div>";
+        return h2;
+      }
+      if (extra === "shift") {
+        var h3 = '<div style="margin-top:6px">';
+        h3 += '<div class="shift-line"><span>週</span>' +
+          '<input type="number" class="num-in" data-bind="shiftDays" aria-label="希望シフト：週の日数" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.shiftDays) + '">' +
+          "<span>〜</span>" +
+          '<input type="number" class="num-in" data-bind="shiftDaysTo" aria-label="希望シフト：週の日数（上限）" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.shiftDaysTo) + '">' +
+          "<span>日</span>" +
+          '<input type="number" class="num-in" style="width:72px" data-bind="shiftFrom" aria-label="希望シフト：開始時" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.shiftFrom) + '">' +
+          "<span>時 〜</span>" +
+          '<input type="number" class="num-in" style="width:72px" data-bind="shiftTo" aria-label="希望シフト：終了時" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.shiftTo) + '">' +
+          "<span>時</span></div>";
+        h3 += '<div class="chips" style="gap:12px;margin-top:8px">';
+        SHIFT_TYPES.forEach(function (t) {
+          h3 += '<span style="display:inline-flex;align-items:center;gap:6px">' +
+            chipHTML("shifttype", 'data-t="' + t + '"', t, d.shiftTypes.indexOf(t) >= 0, true, false) +
+            '<span style="font-size:14px">週</span><input type="number" class="num-in" data-bind="shiftCount:' + t + '" aria-label="' + t + '：週の回数" inputmode="numeric" pattern="[0-9]*" min="0" value="' + esc(d.shiftCounts[t] || "") + '"><span style="font-size:14px">回</span></span>';
+        });
+        h3 += "</div></div>";
+        return h3;
+      }
+      if (extra === "wantStores") {
+        return '<div style="margin-top:6px">' + storeChipsHTML("wantstore", d.wantStores, "希望店舗", null) + "</div>";
+      }
+      return "";
+    }
+    function wageHTML() {
+      return '<div style="margin-top:6px;display:flex;align-items:center;gap:6px">' +
+        '<input type="text" class="wage-in" data-bind="wage" inputmode="numeric" aria-label="時給（円）" placeholder="1,290" value="' + esc(formatWage(E.data.wage)) + '">' +
+        '<span style="font-size:15px">円</span></div>';
+    }
+    function sectionHTML(secIdx) {
+      var sec = SECTIONS[secIdx];
+      var d = E.data;
+      var h = '<div class="sec"><div class="sec-head">' + esc(sec.title) + "</div><ul>";
+      sec.items.forEach(function (item, i) {
+        var key = secIdx + "-" + i;
+        var checked = !!d.checks[key];
+        var meta = ITEM_META[key];
+        h += '<li class="' + (checked ? "checked" : "") + '">';
+        h += '<button type="button" class="check-row" data-act="check" data-key="' + key + '" aria-pressed="' + checked + '" aria-label="' + esc(sec.title + "：" + item) + '">';
+        h += '<span class="box" aria-hidden="true">' + (checked ? "✓" : "") + '</span><span class="item-text">' + esc(item) + "</span></button>";
+        if (meta) {
+          h += '<div class="item-extra">';
+          (meta.choices || []).forEach(function (def) { h += choicesHTML(def); });
+          if (meta.extra) h += extraHTML(meta.extra);
+          h += "</div>";
+        }
+        h += "</li>";
+      });
+      h += "</ul>";
+      if (secIdx === 5) {
+        h += '<div class="wage-block"><span class="wlab">時給</span>' + wageHTML() + "</div>";
+      }
+      h += "</div>";
+      return h;
+    }
+
+    /* ---------- PDF bar ---------- */
+    function pdfBarHTML() {
+      var h = '<span class="bar-title">PDF・共有</span>';
+      if (!E.pdfFile) {
+        h += '<button type="button" class="btn btn-red" data-act="pdf-make"' + (E.pdfBusy ? " disabled" : "") + ">" + (E.pdfBusy ? "作成中…" : "PDFを作る") + "</button>";
+        h += '<button type="button" class="btn btn-ivory" data-act="pdf-preview" aria-expanded="' + E.showPreview + '">プレビュー</button>';
+        h += '<span class="hint">作ったPDFは、ここからダウンロード・LINE送信・プリントができます</span>';
+      } else {
+        h += '<span class="fname">✓ ' + esc(E.pdfFile.fileName) + "</span>";
+        h += '<a class="btn btn-red" href="' + E.pdfFile.url + '" download="' + esc(E.pdfFile.fileName) + '">ダウンロード</a>';
+        h += '<button type="button" class="btn btn-line" data-act="pdf-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.5 7.9.3 0 .7.2.8.5l.5 1.9c.1.5.7.6 1 .2 1.2-1.3 3.3-3.9 4.6-6.3.4-.8.6-1.6.6-2.4C22 6.6 17.5 3 12 3Z"/></svg>LINEで送る</button>';
+        h += '<a class="btn btn-ivory" href="' + E.pdfFile.url + '" target="_blank" rel="noreferrer">開く</a>';
+        h += '<button type="button" class="btn btn-ivory" data-act="pdf-share">プリント・保存</button>';
+        h += '<button type="button" class="btn btn-ivory" data-act="pdf-close" aria-label="PDFを閉じる" style="padding:0;width:40px">✕</button>';
+      }
+      if (E.pdfNote) h += '<span class="note" role="status">' + esc(E.pdfNote) + "</span>";
+      return h;
+    }
+    function renderPdfBar() {
+      var bar = document.getElementById("pdfBar");
+      if (bar && E) bar.innerHTML = pdfBarHTML();
+    }
+
+    /* ---------- editor render ---------- */
+    function renderEditor(keepScroll) {
+      if (!E) return;
+      destroyPads();
+      var sy = keepScroll ? window.scrollY : 0;
+      var d = E.data;
+      var h = "";
+      /* toolbar */
+      h += '<div class="toolbar no-print">';
+      if (E.confirmBack) {
+        h += '<span style="font-size:14px">保存していない変更があります。保存せずに戻りますか？</span>';
+        h += '<button type="button" class="btn btn-red" data-act="back-force">保存せずに戻る</button>';
+        h += '<button type="button" class="btn" data-act="back-cancel">キャンセル</button>';
+      } else {
+        h += '<button type="button" class="btn" data-act="back">← 一覧へ</button>';
+        h += '<button type="button" class="btn btn-red" data-act="save">保存する</button>';
+        h += '<span class="status" id="saveStatus" role="status">' +
+          (E.saveError ? "保存エラー：" + esc(E.saveError) : E.dirty ? "未保存の変更があります" : (E.savedAt || (E.id != null ? "保存済み" : ""))) + "</span>";
+      }
+      h += "</div>";
+      /* PDF bar */
+      h += '<div class="bar no-print" id="pdfBar">' + pdfBarHTML() + "</div>";
+      /* pen settings */
+      h += '<div class="bar no-print"><span class="bar-title">ペン設定</span>';
+      h += '<button type="button" class="pen-toggle' + (E.ink.pressureOn ? " on" : "") + '" data-act="ink-pressure" aria-pressed="' + E.ink.pressureOn + '">筆圧 ' + (E.ink.pressureOn ? "ON" : "OFF") + "</button>";
+      h += '<label class="range-lab"><span>筆圧感度</span><span class="sub">強い筆圧で太く</span>' +
+        '<input type="range" data-bind="ink-sens" aria-label="筆圧感度" min="0.5" max="2" step="0.05" value="' + E.ink.sensitivity + '"' + (E.ink.pressureOn ? "" : " disabled") + '><span class="sub">弱い筆圧でも太く</span></label>';
+      h += '<label class="range-lab"><span>線の太さ</span><span class="sub">細い</span>' +
+        '<input type="range" data-bind="ink-width" aria-label="線の太さ" min="0.8" max="4" step="0.1" value="' + E.ink.baseWidth + '"><span class="sub">太い</span></label>';
+      h += "</div>";
+      /* sheet */
+      h += '<div class="sheet">';
+      h += '<div class="sheet-title">面 接 シ ー ト</div>';
+      h += '<table class="head"><tbody>';
+      h += '<tr><td class="lab" style="width:18%">面接日</td><td>' + interviewDateHTML() + '</td><td class="lab" style="width:14%">担当者</td><td style="width:24%">' + shortFieldHTML("staff", "担当者") + "</td></tr>";
+      h += '<tr><td class="lab">応募店舗・求人</td><td colspan="3"><div class="chips" style="padding:4px 0">';
+      STORES.forEach(function (s) {
+        h += chipHTML("applied", 'data-store="' + esc(s) + '"', s, d.appliedStore === s, true, false);
+      });
+      h += "</div></td></tr>";
+      h += '<tr><td class="lab">応募者名</td><td colspan="3">' + shortFieldHTML("applicantName", "応募者名") + "</td></tr>";
+      h += "</tbody></table>";
+      /* checklist */
+      h += '<div class="cols"><div>' + sectionHTML(0) + sectionHTML(1) + sectionHTML(2) + "</div><div>" + sectionHTML(3) + sectionHTML(4) + sectionHTML(5) + sectionHTML(6) + "</div></div>";
+      /* 記入欄 */
+      h += '<div class="write-box"><div class="write-head">記 入 欄</div>';
+      h += '<div class="write-row"><div class="write-lab">メモ</div><div class="write-body">' + longFieldHTML("memo", "メモ", 210, 7, true) + "</div></div>";
+      h += '<div class="write-row write-split"><div class="write-lab">評価</div><div class="write-body"><div class="eval-wrap">';
+      EVAL_ITEMS.forEach(function (item) {
+        h += '<div class="eval-item"><span class="ename">' + esc(item) + '</span><div class="eval-btns">';
+        EVAL_GRADES.forEach(function (g) {
+          var active = d.evals[item] === g;
+          h += '<button type="button" class="eval-btn' + (active ? " on" : "") + '" data-act="eval" data-item="' + esc(item) + '" data-grade="' + g + '" aria-pressed="' + active + '" aria-label="評価 ' + esc(item) + "：" + g + '">' + g + "</button>";
+        });
+        h += "</div></div>";
+      });
+      h += '</div><p class="eval-note">（E：とてもよい／A：普通／P：ダメ）</p></div></div>';
+      h += '<div class="write-row write-split write-split4"><div class="write-lab">判定</div><div class="write-body">' + shortFieldHTML("verdict", "判定") + '</div><div class="write-lab">結果連絡</div><div class="write-body">' + shortFieldHTML("contact", "結果連絡") + "</div></div>";
+      h += '<div class="write-row"><div class="write-lab">判定理由・引き継ぎ</div><div class="write-body">' + longFieldHTML("reason", "判定理由・引き継ぎ", 140, 5, false) + "</div></div>";
+      h += "</div>"; /* write-box */
+      h += "</div>"; /* sheet */
+      /* preview */
+      if (E.showPreview) {
+        h += '<div class="preview-wrap no-print" id="print-preview"><div class="preview-bar"><p>プリントプレビュー：この様式でPDFが作られます</p>' +
+          '<span style="display:flex;gap:8px"><button type="button" class="btn btn-red" data-act="print-now"' + (E.pdfBusy ? " disabled" : "") + ">" + (E.pdfBusy ? "作成中…" : "印刷する") + '</button>' +
+          '<button type="button" class="btn btn-ivory" data-act="pdf-preview">閉じる</button></span></div>' +
+          '<div style="min-width:640px" id="previewSheet"></div></div>';
+      }
+      appEl.innerHTML = h;
+      /* mount ink pads */
+      var slots = appEl.querySelectorAll(".ink-slot");
+      for (var i = 0; i < slots.length; i++) {
+        (function (slot) {
+          var target = slot.getAttribute("data-pad");
+          var fv = getFieldByTarget(target);
+          if (!fv) return;
+          var pad = new InkPad(slot, {
+            height: Number(slot.getAttribute("data-height")) || 110,
+            label: slot.getAttribute("data-label") || "",
+            ruled: slot.getAttribute("data-ruled") === "1",
+            settings: E.ink,
+            strokes: fv.strokes,
+            onChange: function (next) {
+              var cur = getFieldByTarget(target);
+              if (cur) cur.strokes = next;
+              markDirty();
+            }
+          });
+          activePads.push(pad);
+        })(slots[i]);
+      }
+      if (E.showPreview) {
+        var pv = document.getElementById("previewSheet");
+        if (pv) mountPrintSheet(pv, E.data);
+      }
+      if (keepScroll) window.scrollTo(0, sy);
+    }
+</script>
+    <script>
+    "use strict";
+    /* ================= PDF / print / share ================= */
+    function pdfFileName() {
+      var name = ((E.data.fields["applicantName"] || {}).text || "").trim();
+      var date = E.data.interviewDate || todayISO();
+      return "面接シート" + (name ? "_" + name : "") + "_" + date + ".pdf";
+    }
+    function buildPdfBlob() {
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("jsPDF not loaded");
+      var jsPDF = window.jspdf.jsPDF;
+      var canvas = renderSheetCanvas(E.data);
+      var pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+      var margin = 8;
+      var contentW = 210 - margin * 2;
+      var contentH = 297 - margin * 2;
+      /* Always exactly one page: the whole sheet is scaled to fit
+         inside the A4 content area, never sliced across pages. */
+      var naturalH = (canvas.height * contentW) / canvas.width;
+      var scale = Math.min(1, contentH / naturalH);
+      var imgW = contentW * scale;
+      var imgH = naturalH * scale;
+      var imgX = margin + (contentW - imgW) / 2;
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", imgX, margin, imgW, imgH);
+      return pdf.output("blob");
+    }
+    function storePdf(blob, fileName) {
+      var entry = { blob: blob, url: URL.createObjectURL(blob), fileName: fileName };
+      if (E.pdfFile) URL.revokeObjectURL(E.pdfFile.url);
+      E.pdfFile = entry;
+    }
+    function runPdfJob(after) {
+      if (!E || E.pdfBusy) return;
+      E.pdfBusy = true;
+      E.pdfNote = null;
+      renderPdfBar();
+      var previewBtn = appEl.querySelector('[data-act="print-now"]');
+      if (previewBtn) { previewBtn.disabled = true; previewBtn.textContent = "作成中…"; }
+      /* Let the 作成中… label paint before the synchronous canvas
+         rendering blocks the main thread. */
+      window.setTimeout(function () {
+        try {
+          var blob = buildPdfBlob();
+          var fileName = pdfFileName();
+          storePdf(blob, fileName);
+          E.pdfBusy = false;
+          renderPdfBar();
+          if (after) after(blob, fileName);
+        } catch (err) {
+          E.pdfBusy = false;
+          E.pdfNote = "PDFを作成できませんでした。もう一度お試しください。";
+          renderPdfBar();
+          if (previewBtn) { previewBtn.disabled = false; previewBtn.textContent = "印刷する"; }
+        }
+      }, 60);
+    }
+    function shareFile(blob, fileName, title) {
+      var file = new File([blob], fileName, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        return navigator.share(title ? { files: [file], title: title } : { files: [file] });
+      }
+      return null;
+    }
+    function sharePdfFile() {
+      if (!E || !E.pdfFile) return;
+      var p = shareFile(E.pdfFile.blob, E.pdfFile.fileName);
+      if (p) {
+        p.catch(function () { /* user closed the share sheet */ });
+      } else {
+        E.pdfNote = "この端末では共有できません。「ダウンロード」をお使いください。";
+        renderPdfBar();
+      }
+    }
+    function lineSharePdf() {
+      if (!E || !E.pdfFile) return;
+      var p = shareFile(E.pdfFile.blob, E.pdfFile.fileName, E.pdfFile.fileName);
+      if (p) {
+        E.pdfNote = "開いた画面で「LINE」を選ぶと、このPDFをそのまま送れます。";
+        renderPdfBar();
+        p.catch(function () { /* user closed the share sheet */ });
+        return;
+      }
+      var name = ((E.data.fields["applicantName"] || {}).text || "").trim();
+      var summary = [
+        "面接シート",
+        name ? "応募者：" + name : "",
+        E.data.interviewDate ? "面接日：" + E.data.interviewDate : "",
+        E.data.appliedStore ? "応募店舗：" + E.data.appliedStore : ""
+      ].filter(Boolean).join("\n");
+      window.open("https://line.me/R/share?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
+      E.pdfNote = "この端末ではPDFを直接送れないため、LINEには文字だけ送ります。PDFは「ダウンロード」してから添付してください。";
+      renderPdfBar();
+    }
+    function handlePdfMake() {
+      runPdfJob(null);
+    }
+    function handlePrint() {
+      /* Browser version: use the browser's own print with the
+         dedicated print layout (the .ps-* sheet), which is what
+         Safari prints / saves as PDF from the print dialog. */
+      if (!E) return;
+      mountPrintSheet(printSheetEl, E.data);
+      window.setTimeout(function () { window.print(); }, 60);
+    }
+    function openPrintPreview() {
+      if (!E) return;
+      E.showPreview = true;
+      renderEditor(true);
+      window.setTimeout(function () {
+        var el = document.getElementById("print-preview");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
+
+    /* ================= actions ================= */
+    function doSave() {
+      if (!E) return;
+      var result = upsertSheet(E.id, E.data);
+      if (result.error) {
+        E.saveError = result.error;
+      } else {
+        E.id = result.id;
+        E.dirty = false;
+        E.saveError = null;
+        var now = new Date();
+        E.savedAt = now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0") + "に保存しました";
+      }
+      renderEditor(true);
+    }
+    function goList() {
+      view = { kind: "list" };
+      listState.deleteTarget = null;
+      listState.error = null;
+      renderList();
+      window.scrollTo(0, 0);
+    }
+    function toggleChoice(def, option) {
+      update(function (d) {
+        if (def.key === "weekend") {
+          d.weekend = d.weekend === option ? "" : option;
+          return;
+        }
+        var cur = d.choices[def.key] || [];
+        var next;
+        if (def.multi) next = cur.indexOf(option) >= 0 ? cur.filter(function (o) { return o !== option; }) : cur.concat([option]);
+        else next = cur.indexOf(option) >= 0 ? [] : [option];
+        d.choices[def.key] = next;
+      });
+    }
+    function findChoiceDef(key) {
+      var found = null;
+      Object.keys(ITEM_META).forEach(function (k) {
+        (ITEM_META[k].choices || []).forEach(function (def) { if (def.key === key) found = def; });
+      });
+      return found;
+    }
+    function toggleList(key, value) {
+      update(function (d) {
+        if (key === "otherStores") {
+          if (value === d.mainStore) return;
+          var nextOther = d.otherStores.indexOf(value) >= 0
+            ? d.otherStores.filter(function (v) { return v !== value; })
+            : d.otherStores.concat([value]);
+          d.otherStores = nextOther;
+          d.wantStores = d.mainStore ? [d.mainStore].concat(nextOther) : nextOther.slice();
+          return;
+        }
+        var cur = d[key];
+        d[key] = cur.indexOf(value) >= 0 ? cur.filter(function (v) { return v !== value; }) : cur.concat([value]);
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-act]");
+      if (!t) return;
+      var act = t.getAttribute("data-act");
+      /* list view */
+      if (act === "install-app") {
+        if (deferredInstallPrompt) {
+          var promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice) {
+            promptEvent.userChoice.then(function () { if (view.kind === "list") renderList(); });
+          } else if (view.kind === "list") {
+            renderList();
+          }
+        }
+        return;
+      }
+      if (act === "new") {
+        listState.error = null;
+        openEditor(null, emptySheet());
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (act === "open") {
+        var rec = getSheet(Number(t.getAttribute("data-id")));
+        if (rec) {
+          openEditor(rec.id, parseSheet(rec.data));
+          window.scrollTo(0, 0);
+        } else {
+          listState.error = "シートが見つかりませんでした";
+          renderList();
+        }
+        return;
+      }
+      if (act === "del-ask") { listState.deleteTarget = Number(t.getAttribute("data-id")); renderList(); return; }
+      if (act === "del-no") { listState.deleteTarget = null; renderList(); return; }
+      if (act === "del-yes") { deleteSheet(Number(t.getAttribute("data-id"))); listState.deleteTarget = null; renderList(); return; }
+      if (!E) return;
+      /* editor */
+      switch (act) {
+        case "back":
+          if (E.dirty) { E.confirmBack = true; renderEditor(true); } else goList();
+          break;
+        case "back-force": goList(); break;
+        case "back-cancel": E.confirmBack = false; renderEditor(true); break;
+        case "save": doSave(); break;
+        case "pdf-make": handlePdfMake(); break;
+        case "pdf-preview":
+          if (E.showPreview) { E.showPreview = false; renderEditor(true); }
+          else openPrintPreview();
+          break;
+        case "pdf-close":
+          if (E.pdfFile) URL.revokeObjectURL(E.pdfFile.url);
+          E.pdfFile = null; E.pdfNote = null; renderPdfBar();
+          break;
+        case "pdf-share": sharePdfFile(); break;
+        case "pdf-line": lineSharePdf(); break;
+        case "print-now": handlePrint(); break;
+        case "ink-pressure":
+          E.ink.pressureOn = !E.ink.pressureOn;
+          saveInkSettings(E.ink);
+          renderEditor(true);
+          break;
+        case "mode": {
+          var target = t.getAttribute("data-target");
+          var fv = getFieldByTarget(target);
+          if (fv) { fv.mode = t.getAttribute("data-mode"); markDirty(); renderEditor(true); }
+          break;
+        }
+        case "check": {
+          var key = t.getAttribute("data-key");
+          update(function (d) { d.checks[key] = !d.checks[key]; });
+          break;
+        }
+        case "choice": {
+          var def = findChoiceDef(t.getAttribute("data-key"));
+          if (def) toggleChoice(def, t.getAttribute("data-opt"));
+          break;
+        }
+        case "applied": {
+          var s1 = t.getAttribute("data-store");
+          update(function (d) { d.appliedStore = d.appliedStore === s1 ? "" : s1; });
+          break;
+        }
+        case "training": toggleList("trainingStores", t.getAttribute("data-store")); break;
+        case "wantstore": toggleList("wantStores", t.getAttribute("data-store")); break;
+        case "otherstore": toggleList("otherStores", t.getAttribute("data-store")); break;
+        case "commute": toggleList("commuteModes", t.getAttribute("data-mode")); break;
+        case "mainstore": {
+          var s2 = t.getAttribute("data-store");
+          update(function (d) {
+            var nextMain = d.mainStore === s2 ? "" : s2;
+            d.mainStore = nextMain;
+            d.otherStores = d.otherStores.filter(function (s) { return s !== nextMain; });
+            d.wantStores = nextMain ? [nextMain].concat(d.otherStores) : d.otherStores.slice();
+          });
+          break;
+        }
+        case "shifttype": {
+          var st = t.getAttribute("data-t");
+          update(function (d) {
+            d.shiftTypes = d.shiftTypes.indexOf(st) >= 0
+              ? d.shiftTypes.filter(function (x) { return x !== st; })
+              : d.shiftTypes.concat([st]);
+          });
+          break;
+        }
+        case "eval": {
+          var item = t.getAttribute("data-item"), grade = t.getAttribute("data-grade");
+          update(function (d) { d.evals[item] = d.evals[item] === grade ? "" : grade; });
+          break;
+        }
+        case "cal-toggle": {
+          var w1 = t.getAttribute("data-which");
+          E.calOpen[w1] = !E.calOpen[w1];
+          renderEditor(true);
+          break;
+        }
+        case "cal-clear": {
+          var w2 = t.getAttribute("data-which");
+          if (w2 === "interview") {
+            update(function (d) {
+              d.interviewDate = "";
+              d.fields["date"] = { mode: "text", text: "", strokes: (d.fields["date"] || emptyField()).strokes };
+            });
+          } else {
+            update(function (d) { d.startDate = ""; });
+          }
+          break;
+        }
+        case "cal-nav": {
+          var w3 = t.getAttribute("data-which");
+          var cur = calCursorFor(w3, w3 === "interview" ? E.data.interviewDate : E.data.startDate);
+          var nd = new Date(cur.y, cur.m + Number(t.getAttribute("data-dir")), 1);
+          E.calCursor[w3] = { y: nd.getFullYear(), m: nd.getMonth() };
+          renderEditor(true);
+          break;
+        }
+        case "cal-day": {
+          var w4 = t.getAttribute("data-which");
+          var iso = t.getAttribute("data-iso");
+          if (w4 === "interview") {
+            update(function (d) {
+              d.interviewDate = iso;
+              var prev = d.fields["date"] || emptyField();
+              d.fields["date"] = { mode: "text", text: jpFullDateLabel(iso), strokes: prev.strokes };
+            }, false);
+            E.calOpen.interview = false;
+            renderEditor(true);
+          } else {
+            update(function (d) { d.startDate = iso; }, false);
+            E.calOpen.start = false;
+            renderEditor(true);
+          }
+          break;
+        }
+      }
+    });
+
+    document.addEventListener("input", function (e) {
+      var t = e.target;
+      var bind = t.getAttribute && t.getAttribute("data-bind");
+      if (!bind || !E) return;
+      if (bind === "ink-sens") { E.ink.sensitivity = Number(t.value); saveInkSettings(E.ink); return; }
+      if (bind === "ink-width") { E.ink.baseWidth = Number(t.value); saveInkSettings(E.ink); return; }
+      var parts = bind.split(":");
+      if (parts[0] === "field") {
+        var fv = E.data.fields[parts[1]];
+        if (fv) { fv.text = t.value; markDirty(); }
+        return;
+      }
+      if (parts[0] === "long") {
+        var lv = parts[1] === "memo" ? E.data.memo : E.data.reason;
+        lv.text = t.value; markDirty();
+        return;
+      }
+      if (parts[0] === "note") { E.data.choiceNotes[parts[1]] = t.value; markDirty(); return; }
+      if (bind === "commuteOther") { E.data.commuteOther = t.value; markDirty(); return; }
+      if (bind === "wage") {
+        var digits = t.value.replace(/[^\d]/g, "").slice(0, 6);
+        E.data.wage = digits;
+        t.value = formatWage(digits);
+        markDirty();
+        return;
+      }
+      if (bind === "shiftDays" || bind === "shiftDaysTo" || bind === "shiftFrom" || bind === "shiftTo") {
+        E.data[bind] = t.value; markDirty(); return;
+      }
+      if (parts[0] === "shiftCount") { E.data.shiftCounts[parts[1]] = t.value; markDirty(); return; }
+      if (parts[0] === "otherCount") { E.data.otherStoreCounts[parts[1]] = t.value; markDirty(); return; }
+    });
+
+    /* When the print layout is requested from the browser menu
+       (not the button), refresh it with the current sheet first. */
+    window.addEventListener("beforeprint", function () {
+      if (E) mountPrintSheet(printSheetEl, E.data);
+    });
+
+    renderList();
+    </script>
+  </body>
+</html>
