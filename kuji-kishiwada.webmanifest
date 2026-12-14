@@ -1,0 +1,21 @@
+{
+  "name": "ibring クリスマスくじ ibring MEGAドン・キホーテ岸和田店",
+  "short_name": "クリスマスくじ岸和田",
+  "start_url": "./kuji-kishiwada.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#101218",
+  "theme_color": "#101218",
+  "icons": [
+    {
+      "src": "kuji-kishiwada-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "kuji-kishiwada-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
