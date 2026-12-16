@@ -237,6 +237,7 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <h2>生年月日を入れてください</h2>
 <p class="lead">生まれた日から60日周期のサイクルでキャラクターが決まります。</p>
 <div class="date-row" id="date1"></div>
+<div class="date-row"><label>性別<select id="gender1" aria-label="性別"><option value="" selected>指定しない</option><option value="male">男性</option><option value="female">女性</option></select></label></div>
 <button class="go-btn" id="uranauBtn">占 う</button>
 </div>
 
@@ -259,6 +260,11 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <div class="sec">
 <h3>恋愛傾向</h3>
 <p id="rLove"></p>
+</div>
+<div class="sec" id="rGenderSec" style="display:none;">
+<h3 id="rGenderTitle">性別で見る恋愛傾向</h3>
+<p id="rGender"></p>
+<p style="margin-top:8px;">※動物キャラクター自体は男女共通です。性別は恋愛傾向の読み方だけに使っています。</p>
 </div>
 <div class="sec">
 <h3>仕事とお金</h3>
@@ -291,9 +297,11 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <p class="lead">ふたりの生年月日を入れてください。恋人・友達・仕事仲間、どんな関係でもOKです。</p>
 <div class="person-label"><span class="dot" style="background:var(--accent)"></span>あなた</div>
 <div class="date-row" id="dateA"></div>
+<div class="date-row"><label>性別<select id="genderA" aria-label="あなたの性別"><option value="" selected>指定しない</option><option value="male">男性</option><option value="female">女性</option></select></label></div>
 <div class="vs">×</div>
 <div class="person-label"><span class="dot" style="background:var(--coral)"></span>お相手</div>
 <div class="date-row" id="dateB"></div>
+<div class="date-row"><label>性別<select id="genderB" aria-label="お相手の性別"><option value="" selected>指定しない</option><option value="male">男性</option><option value="female">女性</option></select></label></div>
 <button class="go-btn" id="aishoBtn">相性をみる</button>
 </div>
 
@@ -654,6 +662,8 @@ document.getElementById("rCatch").textContent = a.catch;
 document.getElementById("rEssence").textContent = a.essence;
 document.getElementById("rColor").textContent = c.name + "グループ ― " + c.text;
 document.getElementById("rLove").textContent = a.love;
+var gv = document.getElementById("gender1").value;
+if(gv){ document.getElementById("rGenderSec").style.display=""; document.getElementById("rGenderTitle").textContent = genderLabel(gv) + "版の恋愛傾向"; document.getElementById("rGender").textContent = GENDER_LOVE[ch.animal][gv==="male"?0:1]; } else { document.getElementById("rGenderSec").style.display="none"; }
 document.getElementById("rWork").textContent = a.work;
 document.getElementById("rLuckyColor").textContent = a.luckyColor;
 document.getElementById("rLuckyItem").textContent = a.luckyItem;
@@ -744,7 +754,7 @@ if (score > 100) score = 100;
 facePos(document.getElementById("pairFaceA"), ca.animal);
 facePos(document.getElementById("pairFaceB"), cb.animal);
 document.getElementById("pairNames").textContent =
-ca.title + " × " + cb.title;
+ca.title + (genderLabel(document.getElementById("genderA").value) ? "（" + genderLabel(document.getElementById("genderA").value) + "）" : "") + " × " + cb.title + (genderLabel(document.getElementById("genderB").value) ? "（" + genderLabel(document.getElementById("genderB").value) + "）" : "");
 document.getElementById("pairLuckyColorA").textContent = A.luckyColor;
 document.getElementById("pairLuckyItemA").textContent = A.luckyItem;
 document.getElementById("pairLuckyColorB").textContent = B.luckyColor;
@@ -796,6 +806,24 @@ requestAnimationFrame(step);
 box.scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block: "start"});
 });
 
+
+
+/* ===== 性別版の読み（動物は男女共通、恋愛傾向の読み方のみ） ===== */
+var GENDER_LOVE = [
+["狼の男性は、好きになるまで慎重でも、一度決めると一途に守るタイプ。言葉より行動で愛情を示します。","狼の女性は、簡単には心を開かない分、信頼した相手には深く誠実に向き合います。静かな距離感を大切にすると長続きします。"],
+["こじかの男性は、素直で甘え上手。頼られると嬉しくて、相手のために頑張れるタイプです。","こじかの女性は、愛嬌と素直さが魅力。甘えるのも上手で、相手に安心感を与えるタイプです。"],
+["猿の男性は、楽しいデートやサプライズが得意なムードメーカー。明るさで相手を引っ張ります。","猿の女性は、会話が弾む明るさが魅力。一緒に笑える時間を大切にし、場を和ませるタイプです。"],
+["チータの男性は、好きになったら一直線。情熱的で、決断の速さが頼もしく映ります。","チータの女性は、気持ちに素直で行動力のある恋をします。さっぱりした付き合いを好むタイプです。"],
+["黒ひょうの男性は、クールに見えて内側は情熱的。選んだ相手には独占欲が出ることもあります。","黒ひょうの女性は、美意識と芯の強さが魅力。精神的に自立した、大人の恋を好むタイプです。"],
+["ライオンの男性は、相手を守りリードする情熱家。頼られるほど愛情が深まります。","ライオンの女性は、堂々とした魅力で相手を引っ張るタイプ。尊敬し合える関係で輝きます。"],
+["虎の男性は、情に厚く、好きな人にはとことん尽くします。豪快さと優しさの両方を持つタイプです。","虎の女性は、明るく情熱的で、相手を励ます力があります。一緒にいると元気になれるタイプです。"],
+["たぬきの男性は、空気を読むのが上手で、相手の喜ぶことを自然にできる世渡り上手な恋人です。","たぬきの女性は、社交的で安心感のあるタイプ。穏やかで長く続く関係を築くのが得意です。"],
+["子守熊の男性は、穏やかで包容力があり、相手を急かさない安心感が魅力です。","子守熊の女性は、癒やしの雰囲気と母性的な優しさが魅力。ゆっくり育てる恋を好みます。"],
+["ゾウの男性は、誠実で粘り強く、結婚を意識した真剣な交際を好むタイプです。","ゾウの女性は、実直で努力家。言葉より行動で示してくれる相手と、安定した関係を築きます。"],
+["ひつじの男性は、優しく仲間想いで、相手に尽くすことに喜びを感じるタイプです。","ひつじの女性は、協調性と優しさが魅力。相手中心になりすぎず、自分の気持ちも伝えると好バランスです。"],
+["ペガサスの男性は、自由な発想で相手を新しい世界へ連れ出すロマンチストです。","ペガサスの女性は、感性豊かで直感が鋭く、感性の合う相手とは言葉なしでも通じ合えるタイプです."]
+];
+function genderLabel(g){ return g==="male" ? "男性" : g==="female" ? "女性" : ""; }
 
 /* ===== 年齢から逆算 ===== */
 var ageBirthYear = null;
