@@ -228,6 +228,7 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <button role="tab" aria-selected="true" data-tab="uranai">あなたを占う</button>
 <button role="tab" aria-selected="false" data-tab="aisho">相性占い</button>
 <button role="tab" aria-selected="false" data-tab="zukan">動物図鑑</button>
+<button role="tab" aria-selected="false" data-tab="nenrei">年齢から逆算</button>
 </nav>
 
 <!-- ===== あなたを占う ===== -->
@@ -313,6 +314,15 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <div class="pair-names" id="pairNames"></div>
 </div>
 <div class="sec">
+<h3>ふたりのラッキーカラーとアイテム</h3>
+<div class="lucky-grid">
+<div class="box"><span>あなたのラッキーカラー</span><strong id="pairLuckyColorA"></strong></div>
+<div class="box"><span>あなたのラッキーアイテム</span><strong id="pairLuckyItemA"></strong></div>
+<div class="box"><span>お相手のラッキーカラー</span><strong id="pairLuckyColorB"></strong></div>
+<div class="box"><span>お相手のラッキーアイテム</span><strong id="pairLuckyItemB"></strong></div>
+</div>
+</div>
+<div class="sec">
 <h3 id="aishoTitle"></h3>
 <p id="aishoText"></p>
 </div>
@@ -320,6 +330,35 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <h3>うまくいくコツ</h3>
 <p id="aishoTip"></p>
 </div>
+</div>
+</section>
+
+<!-- ===== 年齢から逆算 ===== -->
+<section class="panel" id="panel-nenrei" role="tabpanel">
+<div class="card">
+<h2>年齢から生まれた年を逆算します</h2>
+<p class="lead">相手の年齢だけ分かっているとき、生まれた年と、生年月日の範囲が出ます。年齢だけでは月日までは決まらないので、範囲で表示します。</p>
+<div class="date-row">
+<label>年齢<input type="number" id="ageInput" min="0" max="120" inputmode="numeric" placeholder="例：23" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:1rem;"></label>
+<label>今年の誕生日<select id="agePassed" aria-label="今年の誕生日">
+<option value="unknown" selected>わからない</option>
+<option value="yes">もう過ぎた</option>
+<option value="no">まだ来ていない</option>
+</select></label>
+</div>
+<button class="go-btn" id="ageBtn">逆算する</button>
+</div>
+<div class="result card" id="ageResult">
+<div class="sec">
+<h3>生まれた年</h3>
+<p id="ageYear" style="font-size:1.3rem;font-weight:800;"></p>
+</div>
+<div class="sec">
+<h3>生年月日の範囲</h3>
+<p id="ageRange"></p>
+<p style="margin-top:8px;">動物占いは月日まで必要です。月日が分かったら「あなたを占う」でそのまま占えます。</p>
+</div>
+<button class="copy-btn" id="ageSetBtn">生まれた年を占いの入力にセットする</button>
 </div>
 </section>
 
@@ -706,6 +745,10 @@ facePos(document.getElementById("pairFaceA"), ca.animal);
 facePos(document.getElementById("pairFaceB"), cb.animal);
 document.getElementById("pairNames").textContent =
 ca.title + " × " + cb.title;
+document.getElementById("pairLuckyColorA").textContent = A.luckyColor;
+document.getElementById("pairLuckyItemA").textContent = A.luckyItem;
+document.getElementById("pairLuckyColorB").textContent = B.luckyColor;
+document.getElementById("pairLuckyItemB").textContent = B.luckyItem;
 
 var title, text, tip;
 if (score >= 90) {
@@ -751,6 +794,35 @@ if (p < 1) requestAnimationFrame(step);
 requestAnimationFrame(step);
 }
 box.scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block: "start"});
+});
+
+
+/* ===== 年齢から逆算 ===== */
+var ageBirthYear = null;
+function fmtDate(dt){ return dt.getFullYear() + "年" + (dt.getMonth()+1) + "月" + dt.getDate() + "日"; }
+function ageReverse(age, passed, today){
+var latest = new Date(today.getFullYear()-age, today.getMonth(), today.getDate());
+var earliest = new Date(today.getFullYear()-age-1, today.getMonth(), today.getDate()+1);
+var year, rangeText;
+if(passed==="yes"){ year = today.getFullYear()-age; earliest = new Date(year,0,1); rangeText = fmtDate(earliest) + "〜" + fmtDate(latest); }
+else if(passed==="no"){ year = today.getFullYear()-age-1; earliest = new Date(today.getFullYear()-age-1, today.getMonth(), today.getDate()+1); latest = new Date(year,11,31); rangeText = fmtDate(earliest) + "〜" + fmtDate(latest); }
+else { year = null; rangeText = fmtDate(earliest) + "〜" + fmtDate(latest); }
+return {year:year, earliest:earliest, latest:latest, rangeText:rangeText};
+}
+document.getElementById("ageBtn").addEventListener("click", function(){
+var age = parseInt(document.getElementById("ageInput").value,10);
+if(isNaN(age) || age<0 || age>120){ alert("年齢を数字で入れてください"); return; }
+var passed = document.getElementById("agePassed").value;
+var r = ageReverse(age, passed, new Date());
+ageBirthYear = r.year !== null ? r.year : r.latest.getFullYear();
+document.getElementById("ageYear").textContent = r.year !== null ? (r.year + "年生まれです") : (r.earliest.getFullYear() + "年か " + r.latest.getFullYear() + "年生まれです");
+document.getElementById("ageRange").textContent = r.rangeText + " の間の生まれです（今日時点の計算）";
+document.getElementById("ageResult").classList.add("show");
+document.getElementById("ageResult").scrollIntoView({behavior: reduceMotion? "auto":"smooth", block:"start"});
+});
+document.getElementById("ageSetBtn").addEventListener("click", function(){
+if(ageBirthYear){ var ys=document.getElementById("date1-y"); if(ys) ys.value=String(ageBirthYear); }
+var btn=document.querySelector('[data-tab="uranai"]'); if(btn) btn.click();
 });
 
 /* ===== 動物図鑑 ===== */
