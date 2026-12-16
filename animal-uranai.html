@@ -252,7 +252,7 @@ footer { text-align: center; color: var(--ink-soft); font-size:.8rem; margin-top
 <p id="rEssence"></p>
 </div>
 <div class="sec">
-<h3>カラーが添える個性</h3>
+<h3>あなたのグループ</h3>
 <p id="rColor"></p>
 </div>
 <div class="sec">
@@ -461,14 +461,81 @@ facePos(stripFaces[s], parseInt(stripFaces[s].getAttribute("data-face"), 10));
 }
 
 /* ===== キャラクター計算（60日周期） ===== */
+/* ===== 60キャラクター（動物占い早見表） ===== */
+var CHARACTERS = [
+{title:"長距離ランナーのチータ", animal:3},
+{title:"社交家のたぬき", animal:7},
+{title:"落ち着きのない猿", animal:2},
+{title:"フットワークの軽い子守熊", animal:8},
+{title:"面倒見のいい黒ひょう", animal:4},
+{title:"愛情あふれる虎", animal:6},
+{title:"全力疾走するチータ", animal:3},
+{title:"磨き上げられたたぬき", animal:7},
+{title:"大きな志をもった猿", animal:2},
+{title:"母性豊かな子守熊", animal:8},
+{title:"正直なこじか", animal:1},
+{title:"人気者のゾウ", animal:9},
+{title:"ネアカの狼", animal:0},
+{title:"協調性のないひつじ", animal:10},
+{title:"どっしりとした猿", animal:2},
+{title:"コアラのなかの子守熊", animal:8},
+{title:"強い意志をもったこじか", animal:1},
+{title:"デリケートなゾウ", animal:9},
+{title:"放浪の狼", animal:0},
+{title:"物静かなひつじ", animal:10},
+{title:"落ち着きのあるペガサス", animal:11},
+{title:"強靭な翼をもつペガサス", animal:11},
+{title:"無邪気なひつじ", animal:10},
+{title:"クリエイティブな狼", animal:0},
+{title:"穏やかな狼", animal:0},
+{title:"粘り強いひつじ", animal:10},
+{title:"波乱に満ちたペガサス", animal:11},
+{title:"優雅なペガサス", animal:11},
+{title:"チャレンジ精神の旺盛なひつじ", animal:10},
+{title:"順応性のある狼", animal:0},
+{title:"リーダーとなるゾウ", animal:9},
+{title:"しっかり者のこじか", animal:1},
+{title:"活動的な子守熊", animal:8},
+{title:"気分屋の猿", animal:2},
+{title:"頼られると嬉しいひつじ", animal:10},
+{title:"好感のもたれる狼", animal:0},
+{title:"まっしぐらに突き進むゾウ", animal:9},
+{title:"華やかなこじか", animal:1},
+{title:"夢とロマンの子守熊", animal:8},
+{title:"尽くす猿", animal:2},
+{title:"大器晩成のたぬき", animal:7},
+{title:"足腰の強いチータ", animal:3},
+{title:"動きまわる虎", animal:6},
+{title:"情熱的な黒ひょう", animal:4},
+{title:"サービス精神旺盛な子守熊", animal:8},
+{title:"守りの猿", animal:2},
+{title:"人間味あふれるたぬき", animal:7},
+{title:"品格のあるチータ", animal:3},
+{title:"ゆったりとした悠然の虎", animal:6},
+{title:"落ち込みの激しい黒ひょう", animal:4},
+{title:"我が道を行くライオン", animal:5},
+{title:"統率力のあるライオン", animal:5},
+{title:"感情豊かな黒ひょう", animal:4},
+{title:"楽天的な虎", animal:6},
+{title:"パワフルな虎", animal:6},
+{title:"気どらない黒ひょう", animal:4},
+{title:"感情的なライオン", animal:5},
+{title:"傷つきやすいライオン", animal:5},
+{title:"束縛を嫌う黒ひょう", animal:4},
+{title:"慈悲深い虎", animal:6}
+];
+/* ===== 3グループ ===== */
+function groupOf(animal){
+if([1,7,4,10].indexOf(animal)>=0) return {name:"MOON", text:"MOONグループ（こじか・たぬき・黒ひょう・ひつじ）です。安心と信頼を大切にしやすく、人とのつながりの中で力を発揮するタイプです。"};
+if([0,2,6,8].indexOf(animal)>=0) return {name:"EARTH", text:"EARTHグループ（狼・猿・虎・子守熊）です。現実的で、自分のペースを大切にしながら着実に進むタイプです。"};
+return {name:"SUN", text:"SUNグループ（チータ・ライオン・ゾウ・ペガサス）です。自由と個性を大切にしやすく、自分の感性を信じて動くタイプです。"};
+}
 function characterOf(y, m, d) {
 var days = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-var idx = ((days % 60) + 60) % 60; /* 0..59 */
-return {
-no: idx + 1,
-animal: idx % 12,
-color: Math.floor(idx / 12)
-};
+var anchor = Math.floor(Date.UTC(1995, 6, 15) / 86400000); /* 1995年7月15日 = 44番 */
+var no = (((43 + (days - anchor)) % 60) + 60) % 60 + 1;
+var ch = CHARACTERS[no - 1];
+return { no: no, animal: ch.animal, title: ch.title, group: groupOf(ch.animal) };
 }
 
 /* ===== 日付セレクト生成 ===== */
@@ -535,7 +602,7 @@ document.getElementById("uranauBtn").addEventListener("click", function () {
 var b = date1.get();
 var ch = characterOf(b.y, b.m, b.d);
 var a = ANIMALS[ch.animal];
-var c = COLORS[ch.color];
+var c = ch.group;
 var result = document.getElementById("result");
 var face = document.getElementById("rFace");
 result.classList.add("show");
@@ -543,10 +610,10 @@ result.classList.add("show");
 function render() {
 facePos(face, ch.animal);
 document.getElementById("rNo").textContent = "キャラクター No." + ch.no + " ／ " + b.y + "年" + b.m + "月" + b.d + "日生まれ";
-document.getElementById("rName").textContent = c.name + "の" + a.name;
+document.getElementById("rName").textContent = ch.title;
 document.getElementById("rCatch").textContent = a.catch;
 document.getElementById("rEssence").textContent = a.essence;
-document.getElementById("rColor").textContent = c.text;
+document.getElementById("rColor").textContent = c.name + "グループ ― " + c.text;
 document.getElementById("rLove").textContent = a.love;
 document.getElementById("rWork").textContent = a.work;
 document.getElementById("rLuckyColor").textContent = a.luckyColor;
@@ -586,7 +653,7 @@ document.getElementById("rAdvice").textContent = ADVICES[seed % ADVICES.length];
 lastResultText =
 "\n" +
 b.y + "年" + b.m + "月" + b.d + "日生まれ\n" +
-"キャラクターNo." + ch.no + "：" + c.name + "の" + a.name + "\n" +
+"キャラクターNo." + ch.no + "：" + ch.title + "\n" +
 "― " + a.catch + " ―\n" +
 "キーワード：" + a.keywords.join("、") + "\n" +
 "ラッキーカラー：" + a.luckyColor + "／ラッキーアイテム：" + a.luckyItem;
@@ -638,7 +705,7 @@ if (score > 100) score = 100;
 facePos(document.getElementById("pairFaceA"), ca.animal);
 facePos(document.getElementById("pairFaceB"), cb.animal);
 document.getElementById("pairNames").textContent =
-COLORS[ca.color].name + "の" + A.name + " × " + COLORS[cb.color].name + "の" + B.name;
+ca.title + " × " + cb.title;
 
 var title, text, tip;
 if (score >= 90) {
