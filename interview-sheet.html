@@ -346,29 +346,29 @@
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
         font-size: 10pt; line-height: 1.45;
       }
-      .ps-title { font-size: 14pt; font-weight: 700; letter-spacing: .35em; text-align: center; color: #222; border-bottom: 2.2px solid #b7a678; padding-bottom: 1.2mm; margin-bottom: 2mm; }
+      .ps-title { font-size: 14pt; font-weight: 700; letter-spacing: .35em; text-align: center; color: #222; border-bottom: 2.2px solid #846e33; padding-bottom: 1.2mm; margin-bottom: 2mm; }
       .ps-head { width: 100%; border-collapse: collapse; margin-bottom: 2.6mm; }
-      .ps-head td { border: 1px solid #c9b98a; background: #fffef6; color: #111; font-size: 10.5pt; padding: 1.2mm 2mm; vertical-align: middle; }
-      .ps-head td.ps-lab { background: #f1e5c3; font-weight: 700; text-align: center; color: #222; white-space: nowrap; }
+      .ps-head td { border: 1px solid #a68b45; background: #fffef6; color: #111; font-size: 11pt; padding: 1.2mm 2mm; vertical-align: middle; }
+      .ps-head td.ps-lab { background: #eddaa8; font-weight: 700; text-align: center; color: #222; white-space: nowrap; }
       .ps-cols { display: flex; gap: 3mm; align-items: flex-start; }
       .ps-col { flex: 1; min-width: 0; }
-      .ps-sec { border: 1.2px solid #c9b98a; border-radius: 1.4mm; overflow: hidden; margin-bottom: 1.6mm; background: #fffef6; }
-      .ps-sec-head { background: #f1e5c3; color: #222; font-weight: 700; font-size: 9.8pt; padding: 1.1mm 2.2mm; border-bottom: .8px solid #c9b98a; }
+      .ps-sec { border: 1.2px solid #a68b45; border-radius: 1.4mm; overflow: hidden; margin-bottom: 1.6mm; background: #fffef6; }
+      .ps-sec-head { background: #eddaa8; color: #222; font-weight: 700; font-size: 10.4pt; padding: 1.1mm 2.2mm; border-bottom: .8px solid #a68b45; }
       .ps-sec ul { list-style: none; margin: 0; padding: 1.2mm 2mm 1.4mm; }
-      .ps-sec li { font-size: 8.6pt; line-height: 1.4; color: #111; padding-left: 4.8mm; text-indent: -4.8mm; margin-bottom: .7mm; line-break: strict; }
+      .ps-sec li { font-size: 9pt; line-height: 1.45; color: #111; padding-left: 4.8mm; text-indent: -4.8mm; margin-bottom: .85mm; line-break: strict; }
       .ps-sec li .ps-box-mark { font-size: 10pt; color: #111; }
       .ps-sec li.ps-checked { font-weight: 600; }
-      .ps-detail { display: block; padding-left: 4.8mm; text-indent: 0; font-size: 8.6pt; font-weight: 600; color: #111; }
+      .ps-detail { display: block; padding-left: 4.8mm; text-indent: 0; font-size: 9pt; font-weight: 600; color: #111; }
       .ps-detail::before { content: "→ "; }
-      .ps-wage { border-top: .8px solid #d8c99a; padding: 1.2mm 2.2mm; font-size: 9.5pt; font-weight: 700; color: #111; }
-      .ps-box { border: 1.6px solid #b7a678; border-radius: 1.6mm; overflow: hidden; margin-top: 2.6mm; background: #fffef6; }
-      .ps-box-head { background: #f1e5c3; color: #222; font-weight: 700; font-size: 11pt; padding: 1.1mm 2.6mm; border-bottom: 1.2px solid #b7a678; letter-spacing: .12em; }
+      .ps-wage { border-top: .8px solid #bba55f; padding: 1.2mm 2.2mm; font-size: 10.1pt; font-weight: 700; color: #111; }
+      .ps-box { border: 1.6px solid #846e33; border-radius: 1.6mm; overflow: hidden; margin-top: 2.6mm; background: #fffef6; }
+      .ps-box-head { background: #eddaa8; color: #222; font-weight: 700; font-size: 11pt; padding: 1.1mm 2.6mm; border-bottom: 1.2px solid #846e33; letter-spacing: .12em; }
       .ps-write { width: 100%; border-collapse: collapse; }
-      .ps-write td { border-top: .8px solid #d8c99a; font-size: 9.8pt; color: #111; padding: 1mm 2.2mm; vertical-align: middle; }
+      .ps-write td { border-top: .8px solid #bba55f; font-size: 10.3pt; color: #111; padding: 1mm 2.2mm; vertical-align: middle; }
       .ps-write tr:first-child td { border-top: none; }
-      .ps-write td.ps-lab { width: 26mm; background: #fbf3dc; font-weight: 700; color: #222; white-space: nowrap; }
-      .ps-write td.ps-lab2 { border-left: .8px solid #d8c99a; }
-      .ps-eval-sel { display: inline-block; border: 1.6px solid #111; border-radius: 50%; width: 5.2mm; height: 5.2mm; line-height: 5.2mm; text-align: center; font-weight: 700; color: #111; }
+      .ps-write td.ps-lab { width: 26mm; background: #f5e9bf; font-weight: 700; color: #222; white-space: nowrap; }
+      .ps-write td.ps-lab2 { border-left: .8px solid #bba55f; }
+      .ps-eval-sel { display: inline-block; border: 1.8px solid #111; border-radius: 50%; width: 5.7mm; height: 5.7mm; line-height: 5.7mm; text-align: center; font-weight: 700; color: #111; }
       .ps-eval-dim { color: #555; }
       .ps-ink { display: block; width: 100%; }
 
@@ -1123,18 +1123,18 @@
         '<tr><td class="ps-lab">応募者名</td><td colspan="3">' + fieldHTML(model.applicantName, 7, "応募者名") + "</td></tr>" +
         '<tr><td class="ps-lab">応募店舗・求人</td><td colspan="3">' + esc(model.appliedStore) + "</td></tr>" +
         "</tbody></table>" +
-        '<div class="ps-cols"><div class="ps-col">' + sectionHTML(0) + sectionHTML(1) + sectionHTML(2) + '</div>' +
-        '<div class="ps-col">' + sectionHTML(3) + sectionHTML(4) + sectionHTML(5) + sectionHTML(6) + "</div></div>" +
+        '<div class="ps-cols"><div class="ps-col">' + sectionHTML(0) + sectionHTML(1) + sectionHTML(2) + sectionHTML(6) + '</div>' +
+        '<div class="ps-col">' + sectionHTML(3) + sectionHTML(4) + sectionHTML(5) + "</div></div>" +
         '<div class="ps-box"><div class="ps-box-head">記 入 欄</div>' +
         '<table class="ps-write"><tbody>' +
         "<tr><td class=\"ps-lab\">開始可能日・期間</td><td>" + esc(model.startLabel) + '</td><td class="ps-lab ps-lab2">通勤</td><td>' + esc(model.commuteLabel) + "</td></tr>" +
         '<tr><td class="ps-lab">希望シフト</td><td colspan="3">' + esc(model.shiftLabel) + "</td></tr>" +
         '<tr><td class="ps-lab">希望店舗</td><td>' + esc(model.storeAssignLabel) + '</td><td class="ps-lab ps-lab2">適用時給</td><td>' + esc(model.wageLabel) + "</td></tr>" +
         '<tr><td class="ps-lab">ワンオペ相談</td><td colspan="3">' + esc(model.oneopLabel) + "</td></tr>" +
-        '<tr><td class="ps-lab">メモ</td><td colspan="3">' + longFieldHTML(model.memo, 30, 210, "メモ") + "</td></tr>" +
+        '<tr><td class="ps-lab">メモ</td><td colspan="3">' + longFieldHTML(model.memo, 26, 210, "メモ") + "</td></tr>" +
         '<tr><td class="ps-lab">評価</td><td colspan="3">' + evalHTML + "<br>（E：とてもよい／A：普通／P：ダメ）</td></tr>" +
         '<tr><td class="ps-lab">判定</td><td>' + fieldHTML(model.verdict, 7, "判定") + '</td><td class="ps-lab ps-lab2">結果連絡</td><td>' + fieldHTML(model.contact, 7, "結果連絡") + "</td></tr>" +
-        '<tr><td class="ps-lab">判定理由・引き継ぎ</td><td colspan="3">' + longFieldHTML(model.reason, 20, 150, "判定理由・引き継ぎ") + "</td></tr>" +
+        '<tr><td class="ps-lab">判定理由・引き継ぎ</td><td colspan="3">' + longFieldHTML(model.reason, 17, 150, "判定理由・引き継ぎ") + "</td></tr>" +
         "</tbody></table></div></div>";
       return { html: html, inkJobs: inkJobs };
     }
@@ -1159,9 +1159,9 @@
     var PXMM = 8;
     function mmf(v) { return v * PXMM; }
     function ptPx(pt) { return pt * 0.35278 * PXMM; }
-    var C_INK = "#111111", C_HEAD = "#222222", C_PAPER = "#FFFEF6", C_BAND = "#F1E5C3",
-        C_LABBG = "#FBF3DC", C_BORDER = "#C9B98A", C_BORDER_DARK = "#B7A678",
-        C_HAIR = "#D8C99A", C_DIM = "#555555";
+    var C_INK = "#111111", C_HEAD = "#222222", C_PAPER = "#FFFEF6", C_BAND = "#EDDAA8",
+        C_LABBG = "#F5E9BF", C_BORDER = "#A68B45", C_BORDER_DARK = "#846E33",
+        C_HAIR = "#BBA55F", C_DIM = "#555555";
 
     function wrapLines(ctx, text, maxW) {
       if (!text) return [];
@@ -1246,7 +1246,7 @@
         y += mmf(2);
 
         /* header table */
-        var headPt = 10.5, headLh = ptPx(headPt) * 1.45;
+        var headPt = 11, headLh = ptPx(headPt) * 1.45;
         var lab1W = mmf(30), lab2W = mmf(18), staffW = mmf(42);
         var dateW = W - lab1W - lab2W - staffW;
         var cellPadX = mmf(2), cellPadY = mmf(1.2);
@@ -1314,8 +1314,8 @@
         }
 
         /* checklist sections */
-        var itemPt = 8.6, itemLh = ptPx(itemPt) * 1.4;
-        var secHeadH = ptPx(9.8) * 1.45 + mmf(2.2);
+        var itemPt = 9.0, itemLh = ptPx(itemPt) * 1.45;
+        var secHeadH = ptPx(10.4) * 1.45 + mmf(2.4);
         var secPadX = mmf(2);
         var itemTextW = colW - secPadX * 2 - mmf(4.8);
         function drawSection(secIdx, x, topS) {
@@ -1331,8 +1331,8 @@
             return { item: item, lines: lines, detailLines: detailLines };
           });
           var bodyH = mmf(1.2) + mmf(1.4);
-          laid.forEach(function (l) { bodyH += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.7); });
-          var wageH = secIdx === 5 ? ptPx(9.5) * 1.45 + mmf(2.4) + mmf(0.2) : 0;
+          laid.forEach(function (l) { bodyH += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.85); });
+          var wageH = secIdx === 5 ? ptPx(10.1) * 1.45 + mmf(2.4) + mmf(0.2) : 0;
           var total = secHeadH + bodyH + wageH;
           roundedRectPath(ctx, x, topS, colW, total, mmf(1.4));
           ctx.fillStyle = C_PAPER; ctx.fill();
@@ -1344,8 +1344,8 @@
           ctx.strokeStyle = C_BORDER; ctx.lineWidth = Math.max(1, mmf(0.3)); ctx.stroke();
           ctx.strokeStyle = C_BORDER;
           ctx.beginPath(); ctx.moveTo(x, topS + secHeadH); ctx.lineTo(x + colW, topS + secHeadH); ctx.stroke();
-          setFont(ctx, 700, 9.8); ctx.fillStyle = C_HEAD;
-          ctx.fillText(sec.title, x + mmf(2.2), topS + (secHeadH - ptPx(9.8) * 1.45) / 2 + (ptPx(9.8) * 0.45) / 2);
+          setFont(ctx, 700, 10.4); ctx.fillStyle = C_HEAD;
+          ctx.fillText(sec.title, x + mmf(2.2), topS + (secHeadH - ptPx(10.4) * 1.45) / 2 + (ptPx(10.4) * 0.45) / 2);
           var iy = topS + secHeadH + mmf(1.2);
           var boxSize = ptPx(itemPt) * 0.98;
           laid.forEach(function (l) {
@@ -1372,24 +1372,24 @@
                 ctx.fillText(i === 0 ? "→ " + line : line, textX + (i === 0 ? 0 : arrowW), detailTop + i * itemLh + (itemLh - ptPx(itemPt)) / 2);
               });
             }
-            iy += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.7);
+            iy += (l.lines.length + l.detailLines.length) * itemLh + mmf(0.85);
           });
           if (secIdx === 5) {
             var wageTop = topS + secHeadH + bodyH;
             ctx.strokeStyle = C_HAIR; ctx.lineWidth = Math.max(1, mmf(0.2));
             ctx.beginPath(); ctx.moveTo(x, wageTop); ctx.lineTo(x + colW, wageTop); ctx.stroke();
-            setFont(ctx, 700, 9.5); ctx.fillStyle = C_INK;
-            ctx.fillText("時給　" + model.wageLabel, x + mmf(2.2), wageTop + mmf(1.2) + (ptPx(9.5) * 0.45) / 2);
+            setFont(ctx, 700, 10.1); ctx.fillStyle = C_INK;
+            ctx.fillText("時給　" + model.wageLabel, x + mmf(2.2), wageTop + mmf(1.2) + (ptPx(10.1) * 0.45) / 2);
           }
           return total;
         }
         var colTop = y, leftH = 0, rightH = 0;
-        [0, 1, 2].forEach(function (secIdx, i) { if (i > 0) leftH += mmf(1.6); leftH += drawSection(secIdx, 0, colTop + leftH); });
-        [3, 4, 5, 6].forEach(function (secIdx, i) { if (i > 0) rightH += mmf(1.6); rightH += drawSection(secIdx, colW + colGap, colTop + rightH); });
+        [0, 1, 2, 6].forEach(function (secIdx, i) { if (i > 0) leftH += mmf(1.6); leftH += drawSection(secIdx, 0, colTop + leftH); });
+        [3, 4, 5].forEach(function (secIdx, i) { if (i > 0) rightH += mmf(1.6); rightH += drawSection(secIdx, colW + colGap, colTop + rightH); });
         y = colTop + Math.max(leftH, rightH) + mmf(2.6);
 
         /* 記入欄 */
-        var writePt = 9.8, writeLh = ptPx(writePt) * 1.45;
+        var writePt = 10.3, writeLh = ptPx(writePt) * 1.45;
         var wLabW = mmf(26), wPadX = mmf(2.2), wPadY = mmf(1);
         var halfValW = (W - wLabW * 2) / 2;
         var spanValW = W - wLabW;
@@ -1405,7 +1405,7 @@
         }
         function evalLayout(w) {
           setFont(ctx, 400, writePt);
-          var slot = mmf(5.2), slotGap = mmf(1.4), groupGap = mmf(4.5);
+          var slot = mmf(5.7), slotGap = mmf(1.4), groupGap = mmf(4.5);
           var rowH = Math.max(slot, writeLh);
           var placed = [], cx = 0, row = 0;
           EVAL_ITEMS.forEach(function (item) {
@@ -1417,10 +1417,10 @@
           });
           return { rows: placed, height: (row + 1) * rowH + writeLh };
         }
-        var memoFieldInfo = fieldInfo(model.memo, spanValW - wPadX * 2, writePt, 30);
-        var reasonFieldInfo = fieldInfo(model.reason, spanValW - wPadX * 2, writePt, 20);
-        var memoInfoH = Math.max(mmf(30), memoFieldInfo.h);
-        var reasonInfoH = Math.max(mmf(20), reasonFieldInfo.h);
+        var memoFieldInfo = fieldInfo(model.memo, spanValW - wPadX * 2, writePt, 26);
+        var reasonFieldInfo = fieldInfo(model.reason, spanValW - wPadX * 2, writePt, 17);
+        var memoInfoH = Math.max(mmf(26), memoFieldInfo.h);
+        var reasonInfoH = Math.max(mmf(17), reasonFieldInfo.h);
         var evalW = spanValW - wPadX * 2;
         var evalLay = evalLayout(evalW);
         var rows = [
@@ -1480,11 +1480,11 @@
         drawLabelCell("ワンオペ相談", 0, rt(3), wLabW, rows[3], writePt, C_LABBG);
         drawWriteText(model.oneopLabel, wLabW, rt(3), spanValW, rows[3]);
         drawLabelCell("メモ", 0, rt(4), wLabW, rows[4], writePt, C_LABBG);
-        drawWriteField(model.memo, wLabW, rt(4), spanValW, rows[4], 30);
+        drawWriteField(model.memo, wLabW, rt(4), spanValW, rows[4], 26);
         drawLabelCell("評価", 0, rt(5), wLabW, rows[5], writePt, C_LABBG);
         {
           var ex = wLabW + wPadX, ey = rt(5) + wPadY;
-          var slot = mmf(5.2), slotGap = mmf(1.4);
+          var slot = mmf(5.7), slotGap = mmf(1.4);
           var evalRowH = Math.max(slot, writeLh);
           evalLay.rows.forEach(function (placed) {
             var itemTop = ey + placed.row * evalRowH;
@@ -1517,7 +1517,7 @@
         drawLabelCell("結果連絡", wLabW + halfValW, rt(6), wLabW, rows[6], writePt, C_LABBG);
         drawWriteField(model.contact, wLabW * 2 + halfValW, rt(6), halfValW, rows[6], 7);
         drawLabelCell("判定理由・引き継ぎ", 0, rt(7), wLabW, rows[7], writePt, C_LABBG);
-        drawWriteField(model.reason, wLabW, rt(7), spanValW, rows[7], 20);
+        drawWriteField(model.reason, wLabW, rt(7), spanValW, rows[7], 17);
         ctx.strokeStyle = C_HAIR; ctx.lineWidth = Math.max(1, mmf(0.2));
         for (var i2 = 0; i2 < rows.length - 1; i2++) {
           var edge = rt(i2) + rows[i2];
