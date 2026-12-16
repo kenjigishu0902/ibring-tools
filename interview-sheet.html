@@ -361,7 +361,7 @@
       .ps-detail { display: block; padding-left: 4.8mm; text-indent: 0; font-size: 9pt; font-weight: 600; color: #111; }
       .ps-detail::before { content: "→ "; }
       .ps-wage { border-top: .8px solid #bba55f; padding: 1.2mm 2.2mm; font-size: 10.1pt; font-weight: 700; color: #111; }
-      .ps-box { border: 1.6px solid #846e33; border-radius: 1.6mm; overflow: hidden; margin-top: 2.6mm; background: #fffef6; }
+      .ps-box { border: 1.6px solid #846e33; border-radius: 1.6mm; overflow: hidden; margin-top: 2.6mm; background: #fffef6; break-before: page; page-break-before: always; }
       .ps-box-head { background: #eddaa8; color: #222; font-weight: 700; font-size: 11pt; padding: 1.1mm 2.6mm; border-bottom: 1.2px solid #846e33; letter-spacing: .12em; }
       .ps-write { width: 100%; border-collapse: collapse; }
       .ps-write td { border-top: .8px solid #bba55f; font-size: 10.3pt; color: #111; padding: 1mm 2.2mm; vertical-align: middle; }
@@ -1221,7 +1221,7 @@
       ctx.closePath();
     }
 
-    function renderSheetCanvas(data) {
+    function renderSheetCanvases(data) {
       var model = buildPrintModel(data);
       var W = mmf(194);
       var colGap = mmf(3);
@@ -1232,9 +1232,10 @@
       if (!sctx) throw new Error("PDFの準備ができていません");
       function setFont(ctx, weight, pt) { ctx.font = weight + " " + ptPx(pt) + "px " + PDF_FONT; }
 
-      function drawAll(ctx) {
+      function drawAll(ctx, part) {
         ctx.textBaseline = "top"; ctx.textAlign = "left";
         var y = 0;
+        if (part !== "write") {
         /* title */
         setFont(ctx, 700, 14);
         ctx.fillStyle = C_HEAD; ctx.textAlign = "center";
@@ -1244,6 +1245,7 @@
         ctx.strokeStyle = C_BORDER_DARK; ctx.lineWidth = Math.max(1.5, mmf(0.55));
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
         y += mmf(2);
+        }
 
         /* header table */
         var headPt = 11, headLh = ptPx(headPt) * 1.45;
@@ -1284,6 +1286,7 @@
             ctx.beginPath(); ctx.moveTo(edgeX, top); ctx.lineTo(edgeX, top + r1); ctx.stroke();
           });
         }
+        if (part !== "write") {
         {
           setFont(ctx, 400, headPt);
           var dateLines = wrapLines(ctx, model.dateLabel, dateW - cellPadX * 2);
@@ -1387,6 +1390,8 @@
         [0, 1, 2, 6].forEach(function (secIdx, i) { if (i > 0) leftH += mmf(1.6); leftH += drawSection(secIdx, 0, colTop + leftH); });
         [3, 4, 5].forEach(function (secIdx, i) { if (i > 0) rightH += mmf(1.6); rightH += drawSection(secIdx, colW + colGap, colTop + rightH); });
         y = colTop + Math.max(leftH, rightH) + mmf(2.6);
+        }
+        if (part === "head") return y;
 
         /* 記入欄 */
         var writePt = 10.3, writeLh = ptPx(writePt) * 1.45;
@@ -1532,16 +1537,19 @@
         return boxTop + boxTotal;
       }
 
-      var totalH = drawAll(sctx);
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.ceil(W);
-      canvas.height = Math.ceil(totalH);
-      var ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("PDFの準備ができていません");
-      ctx.fillStyle = C_PAPER;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawAll(ctx);
-      return canvas;
+      function makePage(part) {
+        var h = drawAll(sctx, part);
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(W);
+        canvas.height = Math.ceil(h);
+        var ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("PDFの準備ができていません");
+        ctx.fillStyle = C_PAPER;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawAll(ctx, part);
+        return canvas;
+      }
+      return { head: makePage("head"), write: makePage("write") };
     }
 </script>
     <script>
@@ -2054,19 +2062,24 @@
     function buildPdfBlob() {
       if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("jsPDF not loaded");
       var jsPDF = window.jspdf.jsPDF;
-      var canvas = renderSheetCanvas(E.data);
+      var pages = renderSheetCanvases(E.data);
       var pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
       var margin = 8;
       var contentW = 210 - margin * 2;
       var contentH = 297 - margin * 2;
-      /* Always exactly one page: the whole sheet is scaled to fit
-         inside the A4 content area, never sliced across pages. */
-      var naturalH = (canvas.height * contentW) / canvas.width;
-      var scale = Math.min(1, contentH / naturalH);
-      var imgW = contentW * scale;
-      var imgH = naturalH * scale;
-      var imgX = margin + (contentW - imgW) / 2;
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", imgX, margin, imgW, imgH);
+      /* Two pages: page 1 is the header table and the checklists,
+         page 2 is the write-in box. Each part is drawn at natural
+         size and scaled down only if it alone would overflow its
+         page; a part is never sliced across pages. */
+      [pages.head, pages.write].forEach(function (canvas, idx) {
+        if (idx > 0) pdf.addPage();
+        var naturalH = (canvas.height * contentW) / canvas.width;
+        var scale = Math.min(1, contentH / naturalH);
+        var imgW = contentW * scale;
+        var imgH = naturalH * scale;
+        var imgX = margin + (contentW - imgW) / 2;
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", imgX, margin, imgW, imgH);
+      });
       return pdf.output("blob");
     }
     function storePdf(blob, fileName) {
