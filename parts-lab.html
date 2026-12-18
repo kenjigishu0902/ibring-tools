@@ -10105,7 +10105,7 @@
     return n.replace(/[\s\-‐・]/g,'');
   }
 
-  function deviceKey(raw){
+  function deviceKeyLoose(raw){
     var mn=lookupModelNo(raw);
     if(mn) return mn;
     function titleTok(str){
@@ -10442,6 +10442,39 @@
     return out.join(' ');
   }
 
+  // Strict resolution (2026-12-18, Kenji's instruction: no ambiguous search).
+  // A model number must hit the model-number table exactly. A typed device
+  // name must parse to a device that is actually registered. Anything else
+  // returns '' (not found) -- a wrong device is never shown as the answer.
+  var KNOWN_DEVICE_KEYS=null;
+  function knownDeviceKeys(){
+    if(KNOWN_DEVICE_KEYS) return KNOWN_DEVICE_KEYS;
+    var s={};
+    try{
+      for(var part in PRICE_DATA){ var bySup=PRICE_DATA[part]; for(var sup in bySup){ for(var d in bySup[sup]) s[d]=true; } }
+    }catch(e){}
+    for(var mn in MODEL_NO) s[MODEL_NO[mn]]=true;
+    if(typeof OPENING!=='undefined'){ for(var ok2 in OPENING) s[ok2]=true; }
+    KNOWN_DEVICE_KEYS=s; return s;
+  }
+  function looksLikeModelNo(raw){
+    var v=(raw||'').trim();
+    if(!v||/\s/.test(v)) return false;
+    var n=halfWidth(v).toUpperCase().replace(/[\-]/g,'');
+    if(!/^[A-Z0-9]{4,14}$/.test(n)) return false;
+    if(!/[0-9]/.test(n)||!/[A-Z]/.test(n)) return false;
+    if(/^(IPHONE|IPAD|GALAXY|PIXEL|AQUOS|XPERIA|WATCH|MACBOOK)/.test(n)) return false;
+    return true;
+  }
+  function deviceKey(raw){
+    var mn=lookupModelNo(raw);
+    if(mn) return mn;
+    if(looksLikeModelNo(raw)) return '';
+    var cand=deviceKeyLoose(raw);
+    if(!cand) return '';
+    return knownDeviceKeys()[cand]?cand:'';
+  }
+
   function stockText(st){
     if(typeof st==='number') return '在庫 '+st.toLocaleString();
     if(st==='有') return '在庫あり';
@@ -10623,7 +10656,6 @@
           Object.keys(data[sup]).forEach(function(k){
             var nk=normForSearch(k);
             if(nk===nIn) exactKey=k;
-            else if(nIn.length>=3&&(nk.indexOf(nIn)===0||(nIn.length>=4&&nk.indexOf(nIn)!==-1))) famKeys[k]=true;
           });
         });
       }
@@ -10644,6 +10676,11 @@
             fh+=groupHtml('KKS','KKS',data.kks?data.kks[k]:null,partKey,k);
           });
           body.innerHTML=fh;
+          return;
+        }
+        if(!key){
+          setPpDevice('');
+          body.innerHTML='<p class="pp-empty"><strong>該当する機種が見つかりませんでした</strong>：入力した型番・機種名に一致する登録機種がありません。別の機種として表示することはありません。型番か機種名を確認してください。</p>';
           return;
         }
         setPpDevice(prettyDeviceName(key));
