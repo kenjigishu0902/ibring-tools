@@ -571,6 +571,16 @@ var CHARACTERS = [
 {title:"束縛を嫌う黒ひょう", animal:4},
 {title:"慈悲深い虎", animal:6}
 ];
+
+/* ===== キャラ固有の上書き（動物共通の説明とキャラ名が矛盾するもの） ===== */
+var CHARA_OVERRIDES = {
+14: {
+catch: "流されない、自分の考えを持つひつじ",
+keywords: ["自分の考えを持つ", "流されない", "周囲をよく観察", "気を配る"],
+essence: "名前の「協調性のない」は、人と協力できないという意味ではありません。もともとは人当たりが良く、相手の気持ちを読んだり場の空気を見たりするのが上手なタイプ。ただ、周りに合わせるだけでは満足せず、自分の考えや価値観を大切にして、納得できないことには流されません。人脈が広く洞察力もありますが、内側にはプライドと野心も持っています。協調性がないのではなく「協調しすぎない」ひつじです。"
+}
+};
+
 /* ===== 3グループ ===== */
 function groupOf(animal){
 if([1,7,4,10].indexOf(animal)>=0) return {name:"MOON", text:"MOONグループ（こじか・たぬき・黒ひょう・ひつじ）です。安心と信頼を大切にしやすく、人とのつながりの中で力を発揮するタイプです。"};
@@ -655,11 +665,15 @@ var face = document.getElementById("rFace");
 result.classList.add("show");
 
 function render() {
+var ov = CHARA_OVERRIDES[ch.no];
+var eaCatch = ov ? ov.catch : a.catch;
+var eaEssence = ov ? ov.essence : a.essence;
+var eaKeywords = ov ? ov.keywords : a.keywords;
 facePos(face, ch.animal);
 document.getElementById("rNo").textContent = "キャラクター No." + ch.no + " ／ " + b.y + "年" + b.m + "月" + b.d + "日生まれ";
 document.getElementById("rName").textContent = ch.title;
-document.getElementById("rCatch").textContent = a.catch;
-document.getElementById("rEssence").textContent = a.essence;
+document.getElementById("rCatch").textContent = eaCatch;
+document.getElementById("rEssence").textContent = eaEssence;
 document.getElementById("rColor").textContent = c.name + "グループ ― " + c.text;
 document.getElementById("rLove").textContent = a.love;
 var gv = document.getElementById("gender1").value;
@@ -669,7 +683,7 @@ document.getElementById("rLuckyColor").textContent = a.luckyColor;
 document.getElementById("rLuckyItem").textContent = a.luckyItem;
 var chips = document.getElementById("rChips");
 chips.innerHTML = "";
-a.keywords.forEach(function (k) {
+eaKeywords.forEach(function (k) {
 var li = document.createElement("li");
 li.textContent = k;
 chips.appendChild(li);
@@ -703,8 +717,8 @@ lastResultText =
 "\n" +
 b.y + "年" + b.m + "月" + b.d + "日生まれ\n" +
 "キャラクターNo." + ch.no + "：" + ch.title + "\n" +
-"― " + a.catch + " ―\n" +
-"キーワード：" + a.keywords.join("、") + "\n" +
+"― " + eaCatch + " ―\n" +
+"キーワード：" + eaKeywords.join("、") + "\n" +
 "ラッキーカラー：" + a.luckyColor + "／ラッキーアイテム：" + a.luckyItem;
 result.scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block: "start"});
 }
