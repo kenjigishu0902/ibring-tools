@@ -890,9 +890,12 @@ function allCodes(e){
   return arr;
 }
 function scoreEntry(e, qRaw, qNorm){
-  if(!qNorm && !qRaw) return 0;
+  if(!qNorm && !qRaw) return {score:0, hit:null, nameExact:false};
   var best = -1, hitCode = null;
-  allCodes(e).forEach(function(code){
+  var codes = [];
+  (e.c||[]).forEach(function(x){codes.push(x);});
+  (e.orders||[]).forEach(function(x){codes.push(x);});
+  codes.forEach(function(code){
     var cn = norm(code);
     var s = -1;
     if(cn === qNorm) s = 100;
@@ -901,11 +904,19 @@ function scoreEntry(e, qRaw, qNorm){
     else if(qNorm.length>=4 && qNorm.indexOf(cn)>-1 && cn.length>=4) s = 60;
     if(s>best){best=s;hitCode=code;}
   });
+  (e.id||[]).forEach(function(code){
+    if(norm(code) === qNorm && 100>best){best=100;hitCode=code;}
+  });
+  var nameExact = false;
+  e.n.split(" / ").forEach(function(nm){
+    var nn = norm(nm);
+    if(nn === qNorm){ nameExact = true; best = Math.max(best, 100); }
+    else if(qNorm.length>=2 && nn.indexOf(qNorm)===0) best = Math.max(best, 85);
+    else if(qNorm.length>=2 && nn.indexOf(qNorm)>-1) best = Math.max(best, 70);
+  });
   var nameN = norm(e.n), makerN = norm(e.m);
-  if(qNorm.length>=2 && nameN.indexOf(qNorm)>-1) best = Math.max(best, 55);
-  if(qRaw && e.n.toLowerCase().indexOf(qRaw.toLowerCase())>-1) best = Math.max(best, 55);
   if(qNorm.length>=2 && (makerN+" "+nameN).indexOf(qNorm)>-1) best = Math.max(best, 50);
-  return {score:best, hit:hitCode};
+  return {score:best, hit:hitCode, nameExact:nameExact};
 }
 function render(){
   var qRaw = state.query.trim();
@@ -937,7 +948,7 @@ function render(){
       var cls = (it.hit===code)?"code hit":"code";
       return '<button type="button" class="'+cls+'" data-copy="'+code.replace(/"/g,"")+'" title="タップでコピー">'+code+'</button>';
     }).join("");
-    var badge = it.score>=100 ? '<span class="badge exact">型番一致</span>' : (it.score>=60 && qNorm ? '<span class="badge part">部分一致</span>' : '');
+    var badge = (it.hit && norm(it.hit)===qNorm) ? '<span class="badge exact">型番一致</span>' : (it.score>=60 && qNorm && !it.nameExact ? '<span class="badge part">部分一致</span>' : '');
     var isDual = e.n.indexOf(" / ")>-1;
     var dualBadge = isDual ? '<span class="badge exact">2つの名前</span>' : '';
     var akaHtml = isDual ? '<p class="aka">同じ機種です：'+e.n.split(" / ").join(" ＝ ")+'</p>' : '';
