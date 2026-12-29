@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<script>var PAGE_VERSION="20261228-1726";</script>
+<script>var PAGE_VERSION="20261229-1512";</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -13328,6 +13328,13 @@
   })();
  var PRICE_NUBIA_1223={"backpanel":{"xgd":{"nubia Z60 Ultra":[["写真家版",8525,"有"],["シルバー",7040,"有"],["黒",7040,"有"]],"ZTE Nubia Z60 Ultra":[["写真家版",8525,"有"],["シルバー",7040,"有"],["黒",7040,"有"]]}},"dock":{"xgd":{"nubia Z80 Ultra":[["通常",6509,"寄"]],"nubia neo 2":[["通常",748,"寄"]],"ZTE Nubia neo 2":[["通常",748,"寄"]],"nubia Red Magic 5G":[["通常",4074,"寄"]],"ZTE Nubia Red Magic 5G（NX659J）":[["通常",4074,"寄"]]}},"panel":{"linxas":{"Nubia Flip2":[["再生品",30459,3]],"ZTE Nubia Flip2":[["再生品",30459,3]],"nubia Flip 5G":[["再生品",30459,3]],"ZTE Nubia Flip 5G":[["再生品",30459,3]]}}};
  (function(){ for(var pk in PRICE_NUBIA_1223){ if(!PRICE_DATA[pk]) PRICE_DATA[pk]={}; for(var sup in PRICE_NUBIA_1223[pk]){ if(!PRICE_DATA[pk][sup]) PRICE_DATA[pk][sup]={}; for(var dk in PRICE_NUBIA_1223[pk][sup]){ if(!PRICE_DATA[pk][sup][dk]) PRICE_DATA[pk][sup][dk]=PRICE_NUBIA_1223[pk][sup][dk]; } } } })();
+  (function(){
+    // 2026-12-29 XGD live check (logged in): nubia S 5G panel is a single XGD listing, 2,739 yen, out of stock.
+    if(PRICE_DATA['panel'] && PRICE_DATA['panel']['xgd']){
+      PRICE_DATA['panel']['xgd']['nubia S 5G']=[["（OLED再生／通常）",2739,"待"]];
+      delete PRICE_DATA['panel']['xgd']['ZTE Nubia S 5G'];
+    }
+  })();
   var MODEL_NO={
     'SH02M':'AQUOS sense3','SHV45':'AQUOS sense3','907SH':'AQUOS sense3',
     'SH54D':'AQUOS sense8','SHG11':'AQUOS sense8',
