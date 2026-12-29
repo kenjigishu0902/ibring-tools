@@ -37,7 +37,10 @@
           radial-gradient(circle at 88% 90%, rgba(255,120,140,.3) 0 110px, transparent 180px),
           repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 26px, transparent 26px 52px),
           linear-gradient(180deg, #8f0a20 0%, #b3122e 30%, #7c0a20 62%, #2a0714 100%);
-        background-attachment:fixed;
+        /* no background-attachment:fixed : on iOS it forces the
+           whole multi-gradient page background to repaint on every
+           scroll frame, one of the steady GPU loads behind the
+           Safari 「問題が繰り返し起きました」 crash loop */
         color:var(--ink);
         line-height:1.65;
         -webkit-font-smoothing:antialiased;
@@ -192,7 +195,11 @@
       .hero-art::before{
         content:""; position:absolute; inset:-4% -4% auto; height:96%;
         background:radial-gradient(ellipse at center, rgba(255,233,168,.85), rgba(255,183,201,.4) 55%, transparent 72%);
-        filter:blur(10px); animation:haloPulse 2.2s ease-in-out infinite;
+        /* the halo is STATIC now : animating a blur() filter makes
+           iOS re-run the blur on every frame, a heavy constant GPU
+           cost. The glow itself is unchanged, it just no longer
+           pulses (the framed art still floats). */
+        filter:blur(10px);
       }
       .hero-art img.hero-main{
         width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; display:block; position:relative; border-radius:22px;
@@ -256,14 +263,19 @@
           radial-gradient(circle at 88% 22%, rgba(255,183,201,.4) 0 100px, transparent 160px),
           radial-gradient(circle at 50% 108%, rgba(233,168,32,.4) 0 130px, transparent 210px),
           linear-gradient(155deg, #e0344a 0%, #c8102e 34%, #8f0a20 72%, #5f0615 100%);
-        background-size:100% 100%, 100% 100%, 100% 100%, 220% 220%;
-        animation:lotteryGlow 2.2s ease-in-out infinite, lotteryShift 7s ease-in-out infinite alternate;
-      }
-      @keyframes lotteryShift{ from{background-position:0 0, 0 0, 0 0, 0% 0%} to{background-position:0 0, 0 0, 0 0, 100% 100%} }
-      @keyframes lotteryGlow{
-        0%,100%{box-shadow:0 0 0 7px rgba(233,168,32,.35), 0 0 44px rgba(233,168,32,.65), 0 22px 44px rgba(0,0,0,.45)}
-        33%{box-shadow:0 0 0 7px rgba(255,120,140,.4), 0 0 54px rgba(200,16,46,.75), 0 22px 44px rgba(0,0,0,.45)}
-        66%{box-shadow:0 0 0 7px rgba(255,233,168,.35), 0 0 54px rgba(255,233,168,.55), 0 22px 44px rgba(0,0,0,.45)}
+        background-size:100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        /* STATIC glow and gradient : this panel used to animate its
+           box-shadow (lotteryGlow) and background-position
+           (lotteryShift) forever. Animating box-shadow /
+           background-position forces a full repaint of this big
+           panel on every frame — on iPhone that constant paint
+           load is a prime suspect in the Safari crash loop
+           (「問題が繰り返し起きました」) the owner hit while
+           drawing. The panel keeps the same rich gold glow, now
+           painted once. The blinking lights, spinning rays and
+           pulsing bags inside still move (transform/opacity only,
+           which the GPU composites cheaply). */
+        box-shadow:0 0 0 7px rgba(233,168,32,.35), 0 0 44px rgba(233,168,32,.6), 0 22px 44px rgba(0,0,0,.45);
       }
       .lottery::before{
         content:""; position:absolute; inset:9px; border-radius:20px; pointer-events:none;
@@ -301,7 +313,12 @@
         background:linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
         transform:rotate(12deg); animation:shine 2.8s ease-in-out infinite;
       }
-      @keyframes shine{ 0%,55%{left:-35%} 90%,100%{left:115%} }
+      /* the shine sweep runs on transform (composited) instead of
+         left (layout + repaint on every frame) — same sweep, far
+         cheaper on iOS. Start/end offsets match the old left-based
+         travel for all three users of this keyframe (prize card,
+         jackpot banner, draw button shine strips). */
+      @keyframes shine{ 0%,55%{transform:translateX(-30%) rotate(12deg)} 90%,100%{transform:translateX(390%) rotate(12deg)} }
       .prize-item.basic{background:linear-gradient(135deg,#e0344a, var(--aka-dark)); border:2px solid var(--gold-light); color:#fff}
       .prize-item.middle{background:linear-gradient(135deg,#fff8e1,#ffe9a8); border:2px solid var(--aka); color:#5f0615}
       .prize-item.middle .p-rank{color:var(--aka-dark)}
@@ -337,7 +354,11 @@
       .rays2{
         position:absolute; left:50%; top:46%; margin:-125px 0 0 -125px; width:250px; height:250px; border-radius:50%;
         background:repeating-conic-gradient(from 10deg, rgba(255,183,201,.35) 0deg 10deg, transparent 10deg 24deg);
-        animation:spin 11s linear infinite reverse;
+        /* static now : a rotating MASKED layer repaints its mask
+           every frame in WebKit. The main .rays layer still spins,
+           so the stage keeps its rotating-sunburst look at half
+           the paint cost. */
+        transform:rotate(14deg);
         -webkit-mask-image:radial-gradient(circle, #000 26%, transparent 66%);
         mask-image:radial-gradient(circle, #000 26%, transparent 66%);
       }
@@ -355,7 +376,7 @@
       .pop-ring.r2{border-color:rgba(255,120,140,.9); animation-delay:.08s}
       @keyframes ringExpand{ 0%{opacity:.95; transform:scale(.35)} 100%{opacity:0; transform:scale(2.1)} }
       @keyframes ringExpandBig{ 0%{opacity:1; transform:scale(.3) rotate(0deg)} 60%{opacity:.75} 100%{opacity:0; transform:scale(3.4) rotate(18deg)} }
-      .pop-particle{position:fixed; z-index:65; pointer-events:none; border-radius:2px; will-change:transform,opacity}
+      .pop-particle{position:fixed; z-index:65; pointer-events:none; border-radius:2px}
       @keyframes shake{
         0%{transform:rotate(0deg) translateY(0) scale(1.05)}
         25%{transform:rotate(-6deg) translateY(-8px) scale(1.08)}
@@ -377,12 +398,15 @@
         background:linear-gradient(100deg,#c8102e, #e9a820, #ffe9a8, #c8102e); background-size:300% 100%;
         border:3px solid #fff; border-radius:999px; cursor:pointer;
         box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 34px rgba(233,168,32,.65); transition:transform .08s, box-shadow .08s, opacity .2s;
-        animation:btnGlow 1.2s ease-in-out infinite, btnSlide 3.2s linear infinite, btnBounce 1.6s ease-in-out infinite;
+        /* only the transform bounce still animates : the old
+           btnGlow (box-shadow) and btnSlide (background-position)
+           animations repainted this wide button every frame —
+           same iOS paint-load problem as the lottery panel. The
+           gold gradient and glow stay, painted once. */
+        animation:btnBounce 1.6s ease-in-out infinite;
         text-shadow:0 2px 0 rgba(0,0,0,.3);
       }
-      @keyframes btnSlide{ from{background-position:0% 0} to{background-position:300% 0} }
       @keyframes btnBounce{ 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-4px) scale(1.02)} }
-      @keyframes btnGlow{ 0%,100%{box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 20px rgba(200,16,46,.5)} 50%{box-shadow:0 8px 0 rgba(0,0,0,.35), 0 0 48px rgba(233,168,32,.95)} }
       .draw-btn::after{
         content:""; position:absolute; top:-70%; left:-25%; width:35%; height:250%;
         background:linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent);
@@ -501,7 +525,7 @@
       .greeting{position:fixed; inset:0; z-index:68; overflow:hidden; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s;
         background:radial-gradient(circle at 50% 42%, #ffffff 0%, #fff6dd 42%, #ffe9a8 68%, #f7b733 100%)}
       .greeting.show{opacity:1; visibility:visible; pointer-events:auto}
-      .greeting-rays{position:absolute; left:50%; top:46%; width:190vmax; height:190vmax; margin:-95vmax 0 0 -95vmax; border-radius:50%;
+      .greeting-rays{position:absolute; left:50%; top:46%; width:125vmax; height:125vmax; margin:-62.5vmax 0 0 -62.5vmax; border-radius:50%;
         background:repeating-conic-gradient(from 0deg, rgba(200,16,46,.16) 0deg 10deg, rgba(233,168,32,.13) 10deg 16deg, transparent 16deg 24deg);
         -webkit-mask-image:radial-gradient(circle, #000 20%, transparent 66%); mask-image:radial-gradient(circle, #000 20%, transparent 66%)}
       .greeting.show .greeting-rays{animation:greetingRays 2.7s linear both}
@@ -780,7 +804,7 @@
       .cutin-text .l1{font-size:1.3em}
       .cutin-text .l2{font-size:.8em}
       /* ---------- 確定 phase visuals ---------- */
-      .cutin-rays{position:absolute; left:50%; top:50%; width:170vmin; height:170vmin; margin:-85vmin 0 0 -85vmin; border-radius:50%; opacity:0; z-index:0;
+      .cutin-rays{position:absolute; left:50%; top:50%; width:135vmin; height:135vmin; margin:-67.5vmin 0 0 -67.5vmin; border-radius:50%; opacity:0; z-index:0;
         background:repeating-conic-gradient(from 0deg, rgba(233,168,32,.5) 0deg 12deg, rgba(200,16,46,.28) 12deg 18deg, transparent 18deg 26deg);
         -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 68%); mask-image:radial-gradient(circle, #000 25%, transparent 68%)}
       .sheep-cutin.show .cutin-rays{animation:cutinRays 7s linear both}
@@ -880,6 +904,15 @@
       .sheep-cutin.static .cutin-frame{opacity:1}
       .greeting.static .greeting-feni{opacity:1}
       .greeting.static .g-spark{display:none}
+
+      /* While the page sits in the background, freeze every CSS
+         animation : a backgrounded webview that keeps compositing
+         dozens of glowing, shadowed layers is exactly what iOS
+         kills under memory pressure, and a killed page is what
+         greets the viewer as 「問題が繰り返し起きました」. The
+         jackpot watchdog settles any running show by wall clock,
+         so freezing a show mid-background loses nothing. */
+      body.page-hidden *, body.page-hidden *::before, body.page-hidden *::after{animation-play-state:paused !important}
 
       @media (prefers-reduced-motion: reduce){
         .flake{animation:none; display:none}
@@ -1207,11 +1240,23 @@
             snow.appendChild(f);
           }
         }
-        /* Confetti burst : bigger, star shapes, multi-wave, side cannons */
+        /* Confetti burst : star shapes, multi-wave, side cannons.
+           Counts were cut hard on 2026-12-29 : the old barrage
+           (130 per big burst, up to 7 bursts on jackpot dismiss =
+           900+ simultaneously-animating fixed layers, plus 110 per
+           bag pop) blew past the iPhone GPU / memory budget and
+           Safari killed the page mid-draw — the owner's screenshot
+           of 「問題が繰り返し起きました」. A live-particle cap
+           below also keeps overlapping waves from stacking past a
+           safe total, whatever fires them. */
+        var liveParticles = 0;
+        var MAX_LIVE_PARTICLES = 130;
         function burst(big, xPct, yPct){
           if(reduced) return;
           var colors = ['#c8102e','#e9a820','#ffe9a8','#ffffff','#ffb7c9','#1e6b3c','#ffd94d'];
-          var count = big ? 130 : 90;
+          var count = big ? 46 : 34;
+          count = Math.min(count, MAX_LIVE_PARTICLES - liveParticles);
+          if(count <= 0) return;
           for(var i=0;i<count;i++){
             var p = document.createElement('div');
             p.className = 'particle';
@@ -1230,6 +1275,7 @@
             p.style.left = (xPct == null ? 50 : xPct) + '%';
             p.style.top = (yPct == null ? 34 : yPct) + '%';
             document.body.appendChild(p);
+            liveParticles++;
             var ang = Math.random()*Math.PI*2;
             var dist = 140 + Math.random()*(big ? 460 : 320);
             var dx = Math.cos(ang)*dist;
@@ -1238,7 +1284,7 @@
               { transform:'translate(-50%,-50%) rotate(0deg) scale(1)', opacity:1 },
               { transform:'translate(' + dx + 'px,' + (dy+340) + 'px) rotate(' + (Math.random()*900-450) + 'deg) scale(.7)', opacity:0 }
             ], { duration: 1200 + Math.random()*900, easing:'cubic-bezier(.17,.67,.35,1)' });
-            (function(el){ setTimeout(function(){ el.remove(); }, 2300); })(p);
+            (function(el){ setTimeout(function(){ el.remove(); liveParticles = Math.max(0, liveParticles - 1); }, 2300); })(p);
           }
         }
         function flash(){
@@ -1256,7 +1302,9 @@
           var cx = rect.left + rect.width / 2;
           var cy = rect.top + rect.height * 0.38;
           var colors = ['#c8102e','#e9a820','#ffe9a8','#ffffff','#ffb7c9','#ffd94d','#ff5b5b'];
-          var count = big ? 110 : 52;
+          var count = big ? 40 : 26;
+          count = Math.min(count, MAX_LIVE_PARTICLES - liveParticles);
+          if(count <= 0) return;
           for(var i=0;i<count;i++){
             var p = document.createElement('div');
             p.className = 'pop-particle';
@@ -1279,6 +1327,7 @@
             p.style.left = cx + 'px';
             p.style.top = cy + 'px';
             document.body.appendChild(p);
+            liveParticles++;
             var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (big ? 1.9 : 1.6);
             if(i % 5 === 4) ang = Math.random() * Math.PI * 2;
             var dist = (big ? 150 : 95) + Math.random() * (big ? 300 : 175);
@@ -1291,7 +1340,7 @@
               { transform:'translate(calc(-50% + ' + (dx * 0.72) + 'px), calc(-50% + ' + (dy * 0.72 - 34) + 'px)) rotate(' + (rot * 0.6) + 'deg) scale(1.08)', opacity:1, offset:0.45 },
               { transform:'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + fall) + 'px)) rotate(' + rot + 'deg) scale(.65)', opacity:0 }
             ], { duration: (big ? 1050 : 850) + Math.random() * 550, easing:'cubic-bezier(.16,.72,.32,1)' });
-            (function(el, bigFlag){ setTimeout(function(){ el.remove(); }, bigFlag ? 1750 : 1500); })(p, big);
+            (function(el, bigFlag){ setTimeout(function(){ el.remove(); liveParticles = Math.max(0, liveParticles - 1); }, bigFlag ? 1750 : 1500); })(p, big);
           }
         }
 
@@ -1355,6 +1404,9 @@
            already passed is finished cleanly (and the BGM restored
            if the show had paused it). */
         document.addEventListener('visibilitychange', function(){
+          /* Freeze all CSS animation while backgrounded (see the
+             body.page-hidden rule) so iOS has nothing to kill. */
+          if(document.body) document.body.classList.toggle('page-hidden', !!document.hidden);
           if(document.hidden) return;
           var now = Date.now();
           var gr = document.getElementById('greeting');
@@ -1444,10 +1496,13 @@
           el.classList.remove('show','static','hold');
           jackpotActive = false;
           if(reduced) return;
+          /* Two waves, not four : the old 7-burst barrage was the
+             single heaviest moment on the page and a prime suspect
+             in the iOS crash loop. The live-particle cap would trim
+             it anyway ; firing fewer keeps the celebration rich
+             without the spike. */
           flash(); burst(true); burst(true, 22, 58);
-          setTimeout(function(){ burst(true, 6, 88); burst(true, 94, 88); }, 400);
-          setTimeout(function(){ burst(true, 50, 18); flash(); }, 950);
-          setTimeout(function(){ burst(true, 22, 58); burst(true, 78, 58); }, 1550);
+          setTimeout(function(){ burst(true, 50, 18); flash(); }, 650);
         }
         /* One tap handler for the whole cut-in : a tap while the
            show is still running skips straight to the held final
