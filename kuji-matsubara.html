@@ -232,7 +232,7 @@
       @keyframes decoSwing{ 0%,100%{transform:rotate(-10deg) translateY(0)} 50%{transform:rotate(12deg) translateY(-7px)} }
       /* marquee ribbon */
       .marquee{background:linear-gradient(90deg,var(--aka-dark),var(--aka),var(--aka-dark)); color:#fff; overflow:hidden; white-space:nowrap; border-block:4px solid var(--gold); box-shadow:0 0 24px rgba(200,16,46,.6)}
-      .marquee-track{display:inline-block; padding:9px 0; font-weight:800; font-size:1.08rem; animation:marquee 16s linear infinite; text-shadow:0 0 10px rgba(255,233,168,.8)}
+      .marquee-track{display:inline-block; padding:9px 0; font-weight:800; font-size:1.08rem; animation:marquee 34s linear infinite; text-shadow:0 0 10px rgba(255,233,168,.8)}
       @keyframes marquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
       /* every hero text block and panel sits in a high layer
@@ -500,7 +500,7 @@
          for about 2.5s before the sheep Kenji cut-in tears in. ---- */
       .greeting{position:fixed; inset:0; z-index:68; overflow:hidden; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s;
         background:radial-gradient(circle at 50% 42%, #ffffff 0%, #fff6dd 42%, #ffe9a8 68%, #f7b733 100%)}
-      .greeting.show{opacity:1; visibility:visible}
+      .greeting.show{opacity:1; visibility:visible; pointer-events:auto}
       .greeting-rays{position:absolute; left:50%; top:46%; width:190vmax; height:190vmax; margin:-95vmax 0 0 -95vmax; border-radius:50%;
         background:repeating-conic-gradient(from 0deg, rgba(200,16,46,.16) 0deg 10deg, rgba(233,168,32,.13) 10deg 16deg, transparent 16deg 24deg);
         -webkit-mask-image:radial-gradient(circle, #000 20%, transparent 66%); mask-image:radial-gradient(circle, #000 20%, transparent 66%)}
@@ -561,7 +561,7 @@
          picture. One run is about 7 seconds. The BGM is silenced for
          the whole jackpot show — see showJackpotShow. ---------- */
       .sheep-cutin{position:fixed; inset:0; z-index:70; overflow:hidden; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s; background:#000}
-      .sheep-cutin.show{opacity:1; visibility:visible}
+      .sheep-cutin.show{opacity:1; visibility:visible; pointer-events:auto}
       /* Jackpot HOLD : when the cut-in finishes, sheep Kenji is NOT
          put away — the torn-open final frame (anime sheep Kenji,
          sheep Feni, the 確定！！ stamp and his lines) stays on
@@ -570,6 +570,27 @@
          「大当たりの時は最後に羊の俺を出したままにして」. */
       .sheep-cutin.hold{pointer-events:auto; cursor:pointer}
       .sheep-cutin.hold .cutin-frame{opacity:1}
+      /* HOLD must never be a black screen : the final frame is
+         FORCED here, not left to the 7s animations. If an
+         animation stalls or pauses (background tab, low-power
+         mode, in-app webview), the solid-black shades used to
+         stay shut over the picture and the viewer was stuck on
+         pure black with no way out but reloading the page —
+         the reported 「画面黒くなって最初からやり直し」 bug.
+         In hold, every element is pinned to its final state
+         with animations off, so sheep Kenji is always actually
+         visible and a tap always reaches the result. */
+      .sheep-cutin.hold .cutin-stage, .sheep-cutin.hold .cutin-img,
+      .sheep-cutin.hold .cutin-words, .sheep-cutin.hold .cutin-kakutei,
+      .sheep-cutin.hold .cutin-feni, .sheep-cutin.hold .cutin-kenji,
+      .sheep-cutin.hold .cutin-frame{animation:none !important}
+      .sheep-cutin.hold .cutin-shade{display:none}
+      .sheep-cutin.hold .cutin-img-strain{display:none}
+      .sheep-cutin.hold .cutin-rays, .sheep-cutin.hold .cutin-flash,
+      .sheep-cutin.hold .cutin-star, .sheep-cutin.hold .cutin-coin{display:none}
+      .sheep-cutin.hold .cutin-words{opacity:1}
+      .sheep-cutin.hold .cutin-kakutei{opacity:1; transform:scale(1) rotate(-6deg)}
+      .sheep-cutin.hold .cutin-feni, .sheep-cutin.hold .cutin-kenji{opacity:1}
       .cutin-tap-hint{position:absolute; left:0; right:0; bottom:1.2%; z-index:6; text-align:center; opacity:0; pointer-events:none;
         font-weight:800; font-size:.92rem; letter-spacing:.14em; color:#fff;
         text-shadow:0 2px 0 rgba(0,0,0,.45), 0 0 14px rgba(233,168,32,.8)}
@@ -832,9 +853,8 @@
       }
       .cutin-frame{position:absolute; inset:0; z-index:4; opacity:0; pointer-events:none;
         border:7px solid var(--gold); box-shadow:inset 0 0 38px rgba(233,168,32,.85), 0 0 26px rgba(233,168,32,.7)}
-      .sheep-cutin.show .cutin-frame{animation:cutinFrameIn 7s linear both, cutinHue .45s linear 2.5s infinite}
+      .sheep-cutin.show .cutin-frame{animation:cutinFrameIn 7s linear both}
       @keyframes cutinFrameIn{ 0%,35.7%{opacity:0} 38.5%,96%{opacity:1} 100%{opacity:0} }
-      @keyframes cutinHue{ from{filter:hue-rotate(0deg)} to{filter:hue-rotate(360deg)} }
       @media (max-width:560px){
         .cutin-words{bottom:4%}
         .cutin-text{font-size:clamp(1.35rem,6.4vw,1.9rem); line-height:1.35}
@@ -1191,7 +1211,7 @@
         function burst(big, xPct, yPct){
           if(reduced) return;
           var colors = ['#c8102e','#e9a820','#ffe9a8','#ffffff','#ffb7c9','#1e6b3c','#ffd94d'];
-          var count = big ? 250 : 150;
+          var count = big ? 130 : 90;
           for(var i=0;i<count;i++){
             var p = document.createElement('div');
             p.className = 'particle';
@@ -1320,6 +1340,7 @@
            it was playing — a BGM that was off stays off), and the
            draw bells are stopped outright. */
         var showBgmWasPlaying = false;
+        var jackpotActive = false;
         var cutinSoundTimer = null;
         var cutinZunTimers = [];
         var cutinEndTimer = null;
@@ -1343,15 +1364,33 @@
           var el = document.getElementById('sheepCutin');
           if(el && el.classList.contains('show') && !el.classList.contains('hold') && cutinStartedAt && now - cutinStartedAt > 8000){
             /* The show's deadline passed while the tab was away :
-               settle into the HOLD frame (sheep Kenji stays out)
-               instead of vanishing, and restore the BGM. */
-            el.classList.add('hold');
-            if(showBgmWasPlaying && bgmOn){
-              try{ clipBgm._wanted = true; var vp = clipBgm.play(); if(vp && vp.catch) vp.catch(function(){}); }catch(e){}
-            }
-            showBgmWasPlaying = false;
+               settle into the HOLD frame (sheep Kenji stays out,
+               final frame forced by the .hold CSS) instead of
+               leaving the black shades shut, and restore the BGM. */
+            holdJackpotShow();
           }
         });
+        /* Watchdog : the same deadline checks as above, but on a
+           plain interval, so a show whose timers or animations
+           stall while the page stays in front (heavy jank, an
+           in-app webview pausing CSS animations, a throttled
+           setTimeout) still settles — the greeting always comes
+           down, and the cut-in always lands in the forced HOLD
+           frame instead of sitting on pure black. */
+        setInterval(function(){
+          var now = Date.now();
+          var gr = document.getElementById('greeting');
+          var el = document.getElementById('sheepCutin');
+          if(gr && gr.classList.contains('show') && greetingStartedAt && now - greetingStartedAt > 3400){
+            gr.classList.remove('show','static');
+            if(jackpotActive && el && !el.classList.contains('show') && !reduced){
+              showSheepCutin();
+            }
+          }
+          if(el && el.classList.contains('show') && !el.classList.contains('hold') && cutinStartedAt && now - cutinStartedAt > 8000){
+            holdJackpotShow();
+          }
+        }, 1000);
 
         /* Reduced-motion jackpot : the SAME two phases, held as
            still pictures (greeting, then the torn-open cut-in with
@@ -1403,17 +1442,33 @@
           var el = document.getElementById('sheepCutin');
           if(!el || !el.classList.contains('hold')) return;
           el.classList.remove('show','static','hold');
+          jackpotActive = false;
           if(reduced) return;
           flash(); burst(true); burst(true, 22, 58);
-          setTimeout(function(){ burst(true, 6, 88); burst(true, 94, 88); }, 350);
-          setTimeout(function(){ burst(true); flash(); }, 850);
-          setTimeout(function(){ burst(true, 6, 88); burst(true, 94, 88); burst(true, 50, 18); }, 1500);
-          setTimeout(function(){ burst(true, 22, 58); burst(true, 78, 58); flash(); }, 2150);
+          setTimeout(function(){ burst(true, 6, 88); burst(true, 94, 88); }, 400);
+          setTimeout(function(){ burst(true, 50, 18); flash(); }, 950);
+          setTimeout(function(){ burst(true, 22, 58); burst(true, 78, 58); }, 1550);
+        }
+        /* One tap handler for the whole cut-in : a tap while the
+           show is still running skips straight to the held final
+           frame, and a tap on the held frame dismisses it. The
+           overlay also captures every tap while it is on screen
+           (pointer-events:auto on .show), so a stray tap can no
+           longer fall through to the bags underneath and start a
+           second draw over the show — the overlap that used to
+           desync the timers and strand the black shades shut. */
+        function onCutinTap(){
+          var el = document.getElementById('sheepCutin');
+          if(!el || !el.classList.contains('show')) return;
+          if(el.classList.contains('hold')){ dismissJackpotShow(); return; }
+          if(cutinEndTimer){ clearTimeout(cutinEndTimer); cutinEndTimer = null; }
+          holdJackpotShow();
         }
         var sheepCutinEl = document.getElementById('sheepCutin');
-        if(sheepCutinEl) sheepCutinEl.addEventListener('click', dismissJackpotShow);
+        if(sheepCutinEl) sheepCutinEl.addEventListener('click', onCutinTap);
 
         function showJackpotShow(){
+          jackpotActive = true;
           if(reduced){ showJackpotStatic(); return; }
           stopDrawSound();
           showBgmWasPlaying = false;
@@ -1439,6 +1494,10 @@
 
         function showSheepCutin(){
           if(reduced) return;
+          /* Never fire for a draw that was superseded : a stale
+             greeting timer from an earlier jackpot must not throw
+             the black cut-in over a later, non-jackpot result. */
+          if(!jackpotActive) return;
           var el = document.getElementById('sheepCutin');
           if(!el) return;
           el.classList.remove('show');
@@ -1896,6 +1955,18 @@
         function draw(boxKey, boxEl){
           if(drawing) return;
           drawing = true;
+          /* Cancel every jackpot-show timer still pending from a
+             previous draw, so nothing from an old show can fire
+             into this one (a leftover greeting timer throwing the
+             black cut-in over a non-jackpot result was one half
+             of the black-screen bug). */
+          jackpotActive = false;
+          if(greetingTimer){ clearTimeout(greetingTimer); greetingTimer = null; }
+          if(greetingEndTimer){ clearTimeout(greetingEndTimer); greetingEndTimer = null; }
+          if(cutinEndTimer){ clearTimeout(cutinEndTimer); cutinEndTimer = null; }
+          if(cutinSoundTimer){ clearTimeout(cutinSoundTimer); cutinSoundTimer = null; }
+          for(var ci=0; ci<cutinZunTimers.length; ci++){ clearTimeout(cutinZunTimers[ci]); }
+          cutinZunTimers = [];
           primeAudio();
           primeResultSounds();
           playTap();
