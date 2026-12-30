@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<script>var PAGE_VERSION="20261230-1421";</script>
+<script>var PAGE_VERSION="20261230-1522";</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -19276,6 +19276,10 @@
     for(var c in PRICE_MERGEKEYS_1230){ if(!PRICE_DATA[c]) PRICE_DATA[c]={}; for(var s in PRICE_MERGEKEYS_1230[c]){ if(!PRICE_DATA[c][s]) PRICE_DATA[c][s]={}; for(var k in PRICE_MERGEKEYS_1230[c][s]) PRICE_DATA[c][s][k]=PRICE_MERGEKEYS_1230[c][s][k]; } }
     DELETE_MERGEKEYS_1230.forEach(function(d){ if(PRICE_DATA[d[0]]&&PRICE_DATA[d[0]][d[1]]) delete PRICE_DATA[d[0]][d[1]][d[2]]; });
   })();
+  /* 3DS game card tray (XGD) added 2026-12-30, verified on the live site */
+  (function(){var D={"3DS":[["ゲームカードトレー",1232,7]],"3DS LL":[["ゲームカードトレー",1232,7]],"New 3DS":[["ゲームカードトレー（基板無し）",1056,2]],"New 3DS LL":[["ゲームカードトレー（取り外し品）",1122,"待"],["ゲームカードトレー（基板無し）",1056,2]]};
+  if(!PRICE_DATA.other)PRICE_DATA.other={}; if(!PRICE_DATA.other.xgd)PRICE_DATA.other.xgd={};
+  for(var k in D){var a=PRICE_DATA.other.xgd[k]||(PRICE_DATA.other.xgd[k]=[]); D[k].forEach(function(r){a.push(r);});}})();
   var MODEL_NO={
     'SH02M':'AQUOS sense3','SHV45':'AQUOS sense3','907SH':'AQUOS sense3',
     'SH54D':'AQUOS sense8','SHG11':'AQUOS sense8',
