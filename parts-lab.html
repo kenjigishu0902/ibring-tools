@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<script>var PAGE_VERSION="20261229-1917";</script>
+<script>var PAGE_VERSION="20261230-1353";</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -330,7 +330,7 @@
         <div class="pd-part" id="ppDevicePart"></div>
       </div>
       <div id="ppBody"></div>
-      <p class="pp-legend">在庫：数字＝在庫数／有＝在庫あり／切＝在庫切れ／待＝入荷待ち／寄＝取り寄せ。合計＝原価（税込）＋利益（加算表で自動）＋送料800円（固定）で、100円単位に切り上げています。</p>
+      <p class="pp-legend">在庫：数字＝在庫数／有＝在庫あり／切・表記なし＝在庫なし／待＝入荷待ち／寄＝取り寄せ。合計＝原価（税込）＋利益（加算表で自動）＋送料800円（固定）で、100円単位に切り上げています。</p>
     </div>
     </div>
   </section>
@@ -20134,13 +20134,17 @@
     return deviceKey._nm[n]||'';
   }
 
+  // Confirmed unavailable at all 3 suppliers (checked individually):
+  // show 在庫なし instead of 価格未登録 for these device+part pairs.
+  var NO_STOCK_PARTS={'panel':{'DIGNO BX2':true}};
+
   function stockText(st){
-    if(typeof st==='number') return '在庫 '+st.toLocaleString();
+    if(typeof st==='number') return st>0 ? '在庫 '+st.toLocaleString() : '在庫なし';
     if(st==='有') return '在庫あり';
-    if(st==='切') return '在庫切れ';
+    if(st==='切') return '在庫なし';
     if(st==='待') return '入荷待ち';
     if(st==='寄') return '取り寄せ';
-    return '';
+    return '在庫なし';
   }
 
   // LINXAS iPhone panel grades only: show OLED as 有機EL with a color tag,
@@ -20343,7 +20347,11 @@
           return;
         }
         setPpDevice(prettyDeviceName(key));
-        body.innerHTML='<p class="pp-empty"><strong>価格未登録</strong>：この機種・パーツの原価はまだ登録されていません。</p>';
+        if(typeof NO_STOCK_PARTS!=='undefined'&&NO_STOCK_PARTS[partKey]&&NO_STOCK_PARTS[partKey][key]){
+          body.innerHTML='<p class="pp-empty"><strong>在庫なし</strong>：この機種・パーツは仕入先3社とも取り扱いがありません。</p>';
+        } else {
+          body.innerHTML='<p class="pp-empty"><strong>価格未登録</strong>：この機種・パーツの原価はまだ登録されていません。</p>';
+        }
         return;
       }
     }
